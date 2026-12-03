@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepo Babies — Interactive Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7c6bb8; --purple-dark: #5f4fa1; --purple-light: #e3def5;
+    --teal: #3f9d9a; --teal-dark: #2d7c79; --teal-light: #d4ebea;
+    --coral: #e8705f; --coral-dark: #c55444; --coral-light: #fae0dc;
+    --ink: #2b2b3a; --soft: #f4f6f9; --bg: #f8f9fc;
+    --success: #5cb85c; --error: #d9534f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', 'Segoe UI', -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; padding-bottom: 150px; -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal); text-decoration: none; }
+
+  .header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(124,107,184,0.1); padding: 12px 24px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 20px rgba(124,107,184,0.04); }
+  .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .brand .logo { width: 44px; height: 44px; }
+  .brand .brand-text { line-height: 1.2; }
+  .brand .brand-text b { display: block; color: var(--purple); font-size: 18px; font-weight: 800; }
+  .brand .brand-text span { display: block; color: var(--teal); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; flex: 1 1 auto; }
+  .nav a { padding: 6px 14px; border-radius: 999px; background: var(--soft); color: var(--purple); font-weight: 600; font-size: 13px; transition: all 0.2s ease; white-space: nowrap; }
+  .nav a:hover { background: var(--purple); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,107,184,0.2); }
+  .nav a.links-btn { background: var(--teal-light); color: var(--teal-dark); }
+  .nav a.links-btn:hover { background: var(--teal); color: #fff; }
+  .progress-wrap { display: flex; align-items: center; gap: 12px; flex-shrink: 0; margin-left: auto; }
+  .progress-bar { width: 140px; height: 8px; background: var(--purple-light); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--teal)); width: 0%; transition: width 0.5s ease; }
+  .score-badge { background: var(--purple); color: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+  .cover-wrap { padding: 24px 24px 12px; }
+  .cover-card { max-width: 880px; margin: 0 auto; background: #fff; border-radius: 24px; overflow: hidden; border: 1px solid rgba(124,107,184,0.08); box-shadow: 0 12px 40px rgba(124,107,184,0.08); height: 400px; display: flex; flex-direction: column; }
+  .cover-img { height: 62%; background: #cfc9ec; flex: 0 0 62%; }
+  .cover-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
+  .cover-text { height: 38%; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 16px 32px; text-align: center; background: #fff; }
+  .cover-brand { color: var(--teal); font-weight: 800; font-size: 14px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .cover-text h1 { color: var(--purple); font-size: 40px; font-weight: 800; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+  .cover-text p { color: #6b7280; font-size: 16px; margin: 0; font-weight: 500; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 24px; }
+  .section { margin-bottom: 48px; scroll-margin-top: 100px; position: relative; }
+  .section-title { font-size: 24px; font-weight: 800; color: var(--purple); margin-bottom: 20px; display: flex; align-items: center; gap: 14px; letter-spacing: -0.02em; }
+  .section-title .num { background: var(--purple); color: #fff; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; flex-shrink: 0; }
+  .section-banner { margin: 16px 0 20px; }
+  .banner, svg.banner { width: 100%; height: auto; display: block; border-radius: 20px; }
+  .instruction { background: var(--teal-light); border-left: 4px solid var(--teal); padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-size: 15px; color: var(--teal-dark); font-weight: 500; }
+
+  .card { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 24px rgba(124,107,184,0.06); margin-bottom: 24px; border: 1px solid rgba(124,107,184,0.08); }
+  .card.warm { border-left: 5px solid var(--coral); }
+  .card h3 { color: var(--teal); font-size: 19px; font-weight: 700; margin-bottom: 16px; }
+  .card.correct { border-color: var(--success); box-shadow: 0 4px 24px rgba(92,184,92,0.1); }
+  .card.incorrect { border-color: var(--error); box-shadow: 0 4px 24px rgba(217,83,79,0.1); }
+  .card-actions { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed rgba(124,107,184,0.2); flex-wrap: wrap; }
+  .btn { padding: 10px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s ease; font-family: inherit; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-small { padding: 8px 16px; font-size: 13.5px; border-radius: 10px; }
+  .btn-check { background: var(--teal); color: #fff; }
+  .btn-check:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(63,157,154,0.3); }
+  .btn-resetcard { background: var(--coral-light); color: var(--coral-dark); }
+  .btn-resetcard:hover { background: var(--coral); color: #fff; transform: translateY(-2px); }
+  .btn-showanswers { background: var(--soft); color: var(--purple); border: 1px solid rgba(124,107,184,0.15); }
+  .btn-showanswers:hover { background: var(--purple-light); transform: translateY(-2px); }
+  .btn-showanswers.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .card-score { margin-left: auto; font-weight: 700; font-size: 14px; color: var(--purple); }
+  .card-score.good { color: var(--success); }
+  .card-score.bad { color: var(--error); }
+
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .links a { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 600; font-size: 14px; transition: all 0.2s ease; }
+  .links a:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(63,157,154,0.25); }
+  .links a.alt { background: var(--coral); }
+  .links a.pur { background: var(--purple); }
+
+  .idea-box { width: 100%; min-height: 120px; border: 2px solid var(--purple-light); border-radius: 14px; padding: 14px 16px; font: inherit; font-size: 15px; outline: none; resize: vertical; background: #fff; color: var(--ink); transition: border-color 0.2s; }
+  .idea-box:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(124,107,184,0.1); }
+
+  /* ВСТРОЕННЫЕ ВИДЕО-ПЛЕЕРЫ */
+  .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid rgba(124,107,184,0.15); background: #101018; box-shadow: 0 6px 24px rgba(124,107,184,0.10); margin: 0 0 12px; }
+  .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
+  @supports not (aspect-ratio: 16 / 9) {
+    .video-frame { height: 0; padding-bottom: 56.25%; }
+  }
+
+  .bank { border: 2px dashed rgba(63,157,154,0.3); background: var(--teal-light); border-radius: 16px; padding: 16px; margin-bottom: 20px; min-height: 70px; display: flex; flex-wrap: wrap; gap: 10px; transition: background 0.2s; }
+  .bank.drag-over { background: #b8e0df; border-style: solid; }
+  .chip { background: #fff; color: var(--teal); border: 1.5px solid var(--teal); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: grab; user-select: none; transition: all 0.2s ease; touch-action: none; box-shadow: 0 2px 8px rgba(63,157,154,0.08); }
+  .chip:hover { background: var(--teal); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(63,157,154,0.2); }
+  .chip.dragging { opacity: 0.4; }
+  .chip.ghost { position: fixed; pointer-events: none; z-index: 1000; box-shadow: 0 8px 24px rgba(0,0,0,0.15); transform: scale(1.05); }
+  .chip.correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .chip.incorrect { background: var(--error); color: #fff; border-color: var(--error); }
+  .chip .remove { margin-left: 6px; cursor: pointer; opacity: 0.65; font-weight: 900; }
+  .chip .remove:hover { opacity: 1; }
+  .chip.selected, .match-item.selected { outline: 3px solid var(--coral); outline-offset: 2px; transform: scale(1.05); box-shadow: 0 4px 12px rgba(232,112,95,0.3); }
+
+  .sentence { padding: 14px 18px; margin-bottom: 12px; background: var(--soft); border-radius: 14px; font-size: 16px; line-height: 1.7; overflow-wrap: break-word; }
+  .dz { display: inline-block; min-width: 110px; min-height: 32px; background: rgba(255,255,255,0.8); border: 2px dashed var(--purple); border-radius: 10px; padding: 2px 10px; margin: 0 4px; vertical-align: middle; transition: all 0.2s ease; position: relative; }
+  .dz.drag-over { background: var(--purple-light); border-style: solid; transform: scale(1.05); }
+  .dz .chip { font-size: 13px; padding: 4px 10px; }
+  .dz.correct { background: #e8f5e8; border-color: var(--success); border-style: solid; }
+  .dz.incorrect { background: #fbe9e7; border-color: var(--error); border-style: solid; }
+
+  .wordorder { margin-bottom: 20px; }
+  .wo-num { font-weight: 700; color: var(--purple); font-size: 15px; display: block; margin-bottom: 8px; }
+  .wordorder .bank { margin-bottom: 10px; }
+  .wo-target { min-height: 56px; border: 2px dashed var(--purple); border-radius: 14px; background: #fff; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; transition: all 0.2s ease; }
+  .wo-target.drag-over { background: var(--purple-light); border-style: solid; }
+  .wordorder.correct .wo-target { border-color: var(--success); background: #e8f5e8; }
+  .wordorder.incorrect .wo-target { border-color: var(--error); background: #fbe9e7; }
+  .wordorder .answer-key { display: block; margin: 10px 0 0; white-space: normal; font-size: 14px; }
+
+  .answer-key { display: inline-block; margin-left: 6px; background: var(--success); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; vertical-align: middle; box-shadow: 0 2px 6px rgba(92,184,92,0.3); animation: popIn 0.25s ease; }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+  .match-target .answer-key { margin-left: auto; font-size: 12px; padding: 2px 8px; white-space: normal; text-align: right; }
+
+  /* BLANK: авторасширение по длине текста */
+  .blank { 
+    min-width: 60px; width: auto; border: none; border-bottom: 2px solid var(--teal); background: transparent;
+    font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); outline: none; text-align: center;
+    padding: 2px 6px; border-radius: 4px 4px 0 0; vertical-align: baseline; transition: all 0.2s;
+    box-sizing: content-box; max-width: 100%;
+  }
+  .blank:focus { background: var(--teal-light); border-radius: 8px; }
+  .blank.correct { border-color: var(--success); background: #e8f5e8; color: var(--teal-dark); border-radius: 8px; }
+  .blank.incorrect { border-color: var(--error); background: #fbe9e7; border-radius: 8px; }
+
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px){ .match-grid { grid-template-columns: 1fr; } }
+  .match-col h4 { font-size: 13px; color: var(--coral); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; font-weight: 700; }
+  .match-item { background: var(--coral-light); border: 1.5px solid var(--coral); padding: 12px 16px; border-radius: 12px; margin-bottom: 10px; cursor: grab; font-size: 14.5px; font-weight: 600; transition: all 0.2s ease; touch-action: none; }
+  .match-item:hover { background: var(--coral); color: #fff; transform: translateX(4px); }
+  .match-item.dragging { opacity: 0.4; }
+  .match-item.matched { display: none; }
+  .match-item.ghost { position: fixed; pointer-events: none; z-index: 1000; display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .match-target { background: #fff; border: 2px dashed rgba(124,107,184,0.3); padding: 12px 16px; border-radius: 12px; margin-bottom: 10px; min-height: 48px; font-size: 14.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: all 0.2s; flex-wrap: wrap; }
+  .match-target .term { font-weight: 600; color: var(--purple); }
+  .match-target.drag-over { background: var(--purple-light); border-style: solid; }
+  .match-target.filled { background: var(--purple-light); border-style: solid; }
+  .match-target .matched-label { background: var(--coral); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .match-target.correct { background: #e8f5e8; border-color: var(--success); }
+  .match-target.incorrect { background: #fbe9e7; border-color: var(--error); }
+
+  /* HINT-INPUT: буква склеена с полем + авторасширение */
+  .hint-input { display: inline-flex; align-items: stretch; margin: 0 4px; vertical-align: middle; max-width: calc(100% - 8px); }
+  .hint-input .first-letter { background: var(--purple); color: #fff; font-weight: 700; padding: 6px 10px; border-radius: 8px 0 0 8px; font-size: 15px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .hint-input input { border: 2px solid rgba(124,107,184,0.2); border-left: none; border-radius: 0 8px 8px 0; padding: 6px 10px; font-size: 15px; font-family: inherit; font-weight: 600; min-width: 40px; width: auto; flex: 0 1 auto; box-sizing: border-box; outline: none; transition: border-color 0.2s, width 0.15s ease; }
+  .hint-input input:focus { border-color: var(--purple); }
+  .hint-input .answer-key { white-space: normal; }
+  .hint-input.correct input { border-color: var(--success); background: #e8f5e8; }
+  .hint-input.incorrect input { border-color: var(--error); background: #fbe9e7; }
+
+  details.text-details { background: var(--soft); border-radius: 16px; padding: 8px 20px; border: 1px solid rgba(124,107,184,0.1); }
+  details.text-details summary { cursor: pointer; font-weight: 700; color: var(--purple); padding: 12px 0; font-size: 16px; }
+  details.text-details[open] summary { border-bottom: 1px dashed rgba(124,107,184,0.2); margin-bottom: 16px; }
+  details.text-details p { font-size: 16px; text-align: justify; margin-bottom: 16px; line-height: 1.7; }
+  details.text-details .sub { font-weight: 800; color: var(--ink); margin: 22px 0 10px; font-size: 16.5px; }
+  b.v { color: var(--purple); font-weight: 700; }
+
+  /* КАРТИНКИ-ПОСТЫ: клик = открыть в новой вкладке */
+  .post-link { display: block; cursor: zoom-in; }
+  .post-link img { transition: all 0.2s ease; }
+  .post-link:hover img { opacity: 0.92; outline: 3px solid var(--purple-light); outline-offset: -3px; }
+  .post-img { width: 100%; max-width: 100%; display: block; margin: 4px 0 0; border-radius: 14px 14px 0 0; border: 1px solid rgba(124,107,184,0.15); border-bottom: none; background: #fff; }
+  .post-caption { text-align: center; font-size: 15.5px; line-height: 1.9; padding: 10px 16px 18px; background: var(--soft); border-radius: 0 0 14px 14px; margin: 0 0 18px; border: 1px solid rgba(124,107,184,0.08); border-top: none; }
+
+  .set-group { background: var(--soft); border-radius: 16px; padding: 16px 20px; margin-bottom: 16px; border-left: 4px solid var(--purple); }
+  .set-group p { font-size: 15.5px; line-height: 1.7; margin-bottom: 8px; }
+  .set-group p:last-child { margin-bottom: 0; }
+  .set-blank { display: inline-block; min-width: 90px; border-bottom: 2px solid var(--ink); margin: 0 4px; vertical-align: baseline; }
+  .set-dz { min-width: 150px; min-height: 38px; background: rgba(255,255,255,0.8); border: 2px dashed var(--purple); border-radius: 10px; padding: 4px 12px; margin: 0 0 14px; display: inline-block; vertical-align: middle; transition: all 0.2s ease; }
+  .set-dz.drag-over { background: var(--purple-light); border-style: solid; transform: scale(1.05); }
+  .set-dz .chip { font-size: 13px; padding: 4px 10px; }
+  .set-dz.correct { background: #e8f5e8; border-color: var(--success); border-style: solid; }
+  .set-dz.incorrect { background: #fbe9e7; border-color: var(--error); border-style: solid; }
+
+  .actions { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 999px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 8px 32px rgba(124,107,184,0.15), 0 2px 8px rgba(124,107,184,0.08); z-index: 100; max-width: calc(100vw - 32px); border: 1px solid rgba(124,107,184,0.1); }
+  .actions .btn { padding: 12px 24px; font-size: 15px; }
+  .actions .ic { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-primary { background: var(--purple); color: #fff; box-shadow: 0 4px 16px rgba(124,107,184,0.3); }
+  .btn-primary:hover { background: var(--purple-dark); transform: translateY(-2px); }
+  .btn-secondary, .btn-tertiary { background: #fff; color: var(--purple); border: 1px solid rgba(124,107,184,0.2); }
+  .btn-secondary:hover, .btn-tertiary:hover { background: var(--soft); transform: translateY(-2px); }
+  .btn-tertiary.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  .result-banner { display: none; padding: 20px; border-radius: 16px; margin: 0 0 24px; text-align: center; font-weight: 700; font-size: 18px; }
+  .result-banner.show { display: block; animation: slideIn 0.5s ease; }
+  .result-banner.excellent { background: linear-gradient(135deg, var(--success), #4cae4c); color: #fff; }
+  .result-banner.good { background: linear-gradient(135deg, var(--teal), var(--purple)); color: #fff; }
+  .result-banner.try-again { background: linear-gradient(135deg, var(--coral), var(--coral-dark)); color: #fff; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .footer { text-align: center; padding: 16px 24px 40px; }
+  .footer .foot-emblem { height: 160px; width: auto; margin: 0 auto 12px; display: block; opacity: 0.9; }
+  .footer .copy { font-size: 14px; color: #9a93b5; font-weight: 500; }
+
+  @media (pointer: coarse){
+    .chip { padding: 12px 18px; font-size: 15px; }
+    .match-item { padding: 14px 16px; font-size: 15px; }
+    .match-target { min-height: 56px; font-size: 15px; }
+    .dz { min-width: 120px; min-height: 40px; }
+    .dz .chip { font-size: 14px; }
+    .blank { min-width: 50px; font-size: 16px; }
+    .hint-input input { min-width: 50px; font-size: 16px; padding: 7px 10px; }
+    .hint-input .first-letter { font-size: 16px; padding: 7px 10px; }
+    .btn { padding: 14px 24px; font-size: 15px; }
+    .btn-small { padding: 12px 18px; font-size: 14px; }
+    .wo-target { min-height: 64px; }
+    .section-title { font-size: 22px; }
+    .card h3 { font-size: 18px; }
+    .sentence { font-size: 15.5px; line-height: 1.7; }
+    .instruction { font-size: 15px; }
+    .cover-card { height: auto; min-height: 280px; }
+    .cover-img { height: 200px; flex: 0 0 200px; }
+    .cover-text { height: auto; flex: 1 1 auto; padding: 14px 20px 18px; gap: 6px; }
+    .cover-brand { font-size: 12px; letter-spacing: 0.15em; }
+    .cover-text h1 { font-size: 26px; }
+    .cover-text p { font-size: 14px; }
+    .set-dz { min-width: 180px; min-height: 46px; }
+    .match-target { flex-direction: column; align-items: stretch; gap: 8px; }
+    .match-target .term { font-size: 15px; }
+    .match-target .matched-label { display: block; width: 100%; text-align: center; white-space: normal; padding: 8px 12px; box-sizing: border-box; }
+    .match-target .answer-key { display: block; margin: 0; white-space: normal; text-align: left; width: 100%; font-size: 13px; padding: 6px 10px; box-sizing: border-box; }
+    .video-frame { border-radius: 12px; }
+  }
+
+  @media (max-width: 760px){
+    .header { padding: 10px 12px; gap: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .header::-webkit-scrollbar { display: none; }
+    .brand { flex-shrink: 0; }
+    .brand .brand-text span { display: none; }
+    .brand .logo { width: 36px; height: 36px; }
+    .brand .brand-text b { font-size: 15px; }
+    .progress-wrap { flex-shrink: 0; }
+    .progress-bar { width: 60px; }
+    .nav { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; }
+    .nav a { font-size: 12px; padding: 6px 12px; white-space: nowrap; }
+    .actions { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: calc(100vw - 24px); padding: 8px; gap: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .actions::-webkit-scrollbar { display: none; }
+    .actions .btn { flex: 0 0 auto; padding: 10px 14px; font-size: 12px; white-space: nowrap; }
+    .actions .ic { width: 14px; height: 14px; }
+    .cover-card { height: auto; min-height: 300px; }
+    .cover-img { height: 180px; flex: 0 0 180px; }
+    .cover-text { height: auto; flex: 1 1 auto; padding: 14px 22px 20px; gap: 6px; }
+    .cover-text h1 { font-size: 26px; }
+    .cover-text p { font-size: 14px; }
+    .hint-input { max-width: calc(100% - 4px); }
+    .hint-input input { min-width: 40px; font-size: 15px; padding: 6px 8px; }
+    .hint-input .first-letter { font-size: 14px; padding: 6px 8px; }
+    .match-target { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 12px; }
+    .match-target .term { font-size: 14px; }
+    .match-target .matched-label { display: block; width: 100%; text-align: center; white-space: normal; padding: 6px 10px; font-size: 12px; box-sizing: border-box; }
+    .match-target .answer-key { display: block; margin: 0; white-space: normal; text-align: left; width: 100%; font-size: 12px; padding: 5px 8px; box-sizing: border-box; }
+    .match-item { font-size: 13.5px; padding: 10px 14px; }
+    .sentence { word-break: break-word; overflow-wrap: anywhere; }
+    .links a { font-size: 13px; padding: 9px 14px; }
+    /* ВИДЕО: масштабирование */
+    .video-frame { aspect-ratio: 4 / 3; min-height: 300px; }
+    .video-frame iframe { width: 160%; height: 160%; transform: scale(0.625); transform-origin: top left; }
+  }
+
+  @media (max-width: 480px){
+    .video-frame { aspect-ratio: auto; height: 340px; min-height: 0; }
+    .video-frame iframe { width: 200%; height: 200%; transform: scale(0.5); transform-origin: top left; }
+  }
+
+  /* ЛАНДШАФТ: меню и кнопки в одну строку */
+  @media (max-height: 520px) and (orientation: landscape){
+    body { padding-bottom: 90px; }
+    .header { padding: 6px 12px; gap: 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .header::-webkit-scrollbar { display: none; }
+    .brand { flex-shrink: 0; }
+    .brand .brand-text span { display: none; }
+    .brand .logo { width: 32px; height: 32px; }
+    .brand .brand-text b { font-size: 14px; }
+    .nav { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; }
+    .nav a { font-size: 11.5px; padding: 5px 10px; white-space: nowrap; }
+    .progress-wrap { flex-shrink: 0; }
+    .progress-bar { width: 60px; }
+    .score-badge { font-size: 11.5px; padding: 4px 10px; }
+    .actions { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: calc(100vw - 24px); padding: 6px; gap: 8px; bottom: 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .actions::-webkit-scrollbar { display: none; }
+    .actions .btn { flex: 0 0 auto; padding: 8px 14px; font-size: 12px; white-space: nowrap; }
+    .actions .ic { width: 14px; height: 14px; }
+    .video-frame { aspect-ratio: 16 / 9; min-height: 0; height: auto; }
+    .video-frame iframe { width: 100%; height: 100%; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <g id="footerArt">
+    <path d="M170 30 C100 30 30 75 30 130 C30 190 95 232 175 232 C230 232 260 205 300 205 C340 205 370 230 425 230 C505 230 570 185 570 130 C570 75 505 30 428 30 C370 30 340 55 300 55 C260 55 230 30 170 30 Z" fill="#7263b3"/>
+    <circle cx="170" cy="130" r="78" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M170 78 C182 90 188 106 188 120 C188 132 184 142 178 150 L162 150 C156 142 152 132 152 120 C152 106 158 90 170 78 Z"/>
+      <circle cx="170" cy="112" r="9"/>
+      <path d="M152 132 L138 150 L152 150"/><path d="M188 132 L202 150 L188 150"/><path d="M148 158 q11 10 22 0 q11 10 22 0"/>
+    </g>
+    <path id="fArc" d="M100 152 A78 78 0 0 0 240 152" fill="none"/>
+    <text fill="#ffffff" font-size="17" font-weight="700" letter-spacing="1" font-family="Inter, Segoe UI, Arial, sans-serif">
+      <textPath href="#fArc" startOffset="50%" text-anchor="middle">Advanced Booster</textPath>
+    </text>
+    <g fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="29">
+      <text x="305" y="108">@daria_talanova</text>
+      <text x="305" y="148">© Daria Talanova</text>
+      <text x="305" y="188">dariatalanova.com</text>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-width="3.5">
+      <circle cx="515" cy="62" r="13"/><ellipse cx="515" cy="62" rx="23" ry="6.5" transform="rotate(-18 515 62)"/>
+    </g>
+    <g fill="#ffffff"><circle cx="262" cy="95" r="3.5"/><circle cx="282" cy="170" r="3.5"/><circle cx="520" cy="122" r="3.5"/><circle cx="430" cy="202" r="3.5"/></g>
+  </g>
+</svg>
+
+<header class="header">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-label="Advanced Booster logo">
+      <circle cx="50" cy="50" r="48" fill="#7c6bb8"/>
+      <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 20 C59 29 63 40 63 49 C63 57 60 64 55 69 L45 69 C40 64 37 57 37 49 C37 40 41 29 50 20 Z"/>
+        <circle cx="50" cy="45" r="6"/>
+        <path d="M37 53 L27 65 L37 65"/><path d="M63 53 L73 65 L63 65"/>
+        <path d="M42 76 q4 4 8 0 q4 4 8 0"/>
+      </g>
+    </svg>
+    <div class="brand-text"><b>Advanced Booster</b><span>by Daria Talanova</span></div>
+  </div>
+  <nav class="nav">
+    <a class="links-btn" href="#links">🔗 Links</a>
+    <a href="#video">Video</a>
+    <a href="#text">Text</a>
+    <a href="#vocabulary">Vocabulary</a>
+    <a href="#vocabulary2">Vocabulary 2</a>
+    <a href="#revision">Revision</a>
+    <a href="#speaking">Speaking</a>
+  </nav>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="score-badge" id="scoreBadge">0 / 0</div>
+  </div>
+</header>
+
+<div class="cover-wrap">
+  <div class="cover-card">
+    <div class="cover-img"><img src="img-cover.png" alt="Nepo Babies — cover"></div>
+    <div class="cover-text">
+      <span class="cover-brand">Advanced Booster</span>
+      <h1>Nepo Babies</h1>
+      <p>Hollywood dynasties and the illusion of the American Dream</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <section class="section" id="links" style="margin-bottom:26px">
+    <div class="card">
+      <h3>Lesson links</h3>
+      <div class="links">
+        <a href="https://drive.google.com/file/d/1C-pg1X4ibPKermCE6Hr0Y2FDQ-PvD2Rw/preview" target="_blank">▶ Lesson video</a>
+        <a class="pur" href="https://drive.google.com/file/d/1o-uLt9riVO-t4Tz37I8lxZc7FrQTBVat/preview" target="_blank">📄 Vocabulary PDF</a>
+        <a class="alt" href="https://quizlet.com/ru/1153049711/nepo-babies-week-3-flash-cards/?i=zxpms&x=1jqt" target="_blank">🃏 Quizlet</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="result-banner" id="resultBanner"></div>
+
+  <section class="section" id="video">
+    <div class="section-title"><span class="num">1</span> Video</div>
+    <div class="card">
+      <h3>1.1 Watch the video</h3>
+      <p class="sentence" style="font-style:italic; color:var(--purple); margin-bottom:16px;">Nepo babies: why we love to hate them — and what they tell us about ourselves.</p>
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1C-pg1X4ibPKermCE6Hr0Y2FDQ-PvD2Rw/preview" loading="lazy" allow="autoplay; fullscreen" allowfullscreen title="Lesson video"></iframe>
+      </div>
+      <div class="links" style="margin:0;">
+        <a class="pur" href="https://drive.google.com/file/d/1C-pg1X4ibPKermCE6Hr0Y2FDQ-PvD2Rw/preview" target="_blank">🎬 Open the video in a new tab</a>
+        <a class="alt" href="https://www.youtube.com/watch?v=dyKgxB188es&t=1s" target="_blank">▶ Watch on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="text">
+    <div class="section-title"><span class="num">2</span> Text</div>
+    <div class="card">
+      <h3>2.1 Look through the text to make sure you got everything</h3>
+      <details class="text-details">
+        <summary>📖 Read the text (click to expand)</summary>
+        <div class="sub">Why we're shocked to discover an actor is a nepo baby</div>
+        <p>Nepo babies are everywhere in Entertainment these days. From Maude Apatow, to Dakota Johnson, to Nicholas Cage. One of your favorite actors is probably related to the Hollywood elite. A nepotism baby is the child of wealthy, well-connected parents who are famous or highly successful in the entertainment industry. And the nepo baby experiences <b class="v">an expeditious assent</b> to fame, wealth, and success. At least in part thanks to their family's connections and status.</p>
+        <p>"I kind of fell into acting, it was never something that I sort of <b class="v">set out</b> to do. And I was at this <b class="v">gig</b>, this lady came up to me, and she was like 'I love your look' She knew my mom."</p>
+        <p>For some, the nepo baby is <b class="v">an opulent fantasy</b>. It's easy to imagine the delights of growing up as this figure with all their advantages and iconic connections. For others, discovering another nepo baby feels like <b class="v">a betrayal</b>, more proof that America's meritocracy is broken.</p>
+        <p>"I don't really agree with that obviously, because it takes away opportunities for other very talented actors that just don't have the, y'know the same influence in the industry."</p>
+        <p>What do these stars really say about inequality and entertainment and in America more broadly? Here's our take on why the nepo baby inspires such strong feelings, and what they tell us about ourselves.</p>
+        <p>"His viral, 'not viral' videos being his <b class="v">big break</b>, or we can take into account his parents decade-long experience in the theater scene."</p>
+        <div class="sub">So how do nepo babies get in the door?</div>
+        <p>Being born into a wealthy family comes with innumerable perks like <b class="v">a robust safety net</b>, a massive elite professional network, and an effortlessly glamorous lifestyle. But <b class="v">nepotism babies</b> aren't a new phenomenon, they've been around for longer than Hollywood itself. The earliest moving images captured by the Lumiere brothers, featured their own kids, the first literal nepo babies; and the child actors of the silent film era were often related to industry insiders. Take the solax kid Magda Foy, who was the daughter of two stock actors at the Solak studio. Even some modern-day nepo babies can <b class="v">trace their roots back to</b> early Hollywood. Drew Barrymore is the grandchild of silent film star John Barrymore, and Zoe Kazan is the granddaughter of Elia Kazan, a legendary director from the classical Hollywood era.</p>
+        <p>"He knew himself that he was the person he answered to, and I think all of that is a really good example in terms of being an artist."</p>
+        <p>So, the Nepo babies of today are part of a long tradition of successful artists lifting up their relatives to create Hollywood dynasties. People like Maude Apatow, Sam Levinson, Billy Lourd, Kate Hudson, Jake and Maggie Gyllenhaal; these stars are all genuinely talented, but it's impossible to separate their success from their family. In addition, to all their connections, nepo baby's names have a distinct commercial value.</p>
+        <p>"When my agent called up, when I hadn't done any work yet, and they said to a casting director 'I have a young actress here and she's Kazan's daughter.', I think they're more willing to see me."</p>
+        <p>Jamie Lee Curtis went through a long audition process for her breakout hit Halloween and gave an acclaimed iconic performance in it, but she's very open about how her family helped her get the role.</p>
+        <p>"Given that John and Debra were such fans of psycho, to have Janet Lee's daughter as one of the two; obviously it <b class="v">tipped it my way</b>."</p>
+        <p>Many of these stars make the <b class="v">counterpoint</b> that while their names may <b class="v">have got them in the door</b>, that didn't take them all the way, and they still had to earn their ultimate success.</p>
+        <p>"So I definitely think it like, cracked open the door a tiny bit but no more than that. There's an opportunity for people who <b class="v">feel slighted</b> in their own lives to look at me and just say well that's nepotism."</p>
+        <p>So perhaps one of the biggest benefits of being a nepo baby is the informal education these kids get from being raised by parents who are at the absolute top of their field. Maude Apatow grew up on film sets and <b class="v">cut her teeth</b> as an actress in Hollywood movies directed by her dad. That's a kind of learning environment most kids can only dream about.</p>
+        <p>"He knows how to talk to me and direct me well."</p>
+        <p>Euphoria creator Sam Levinson's knowledge of cinematography and storytelling is no doubt informed by the fact that his father is the academy award-winning director of Rain Man Barry Levinson. Most film students have to <b class="v">pay an arm and a leg</b> for <b class="v">top-notch</b> training in the craft and even when they do, if they're not Sophia Coppola, they'd never get access to the knowledge and insights of a Francis Ford Coppola.</p>
+        <p>"I was lucky to have such a great teacher and he and he gave me a book as a teenager; it was the encyclopedia of poetics, and he always talked about film as being poetry."</p>
+        <p>Jennifer Lopez's child is a naturally gifted singer, and it's great that they get to share their love of music with their mom but for most kids, that means singing together at a talent show and for Emmy Muniz, that means singing on stage at the Super Bowl.</p>
+        <p>Zoe Kazan didn't just benefit from the Kazan name, she learned about the craft of acting from her screenwriter parents.</p>
+        <p>"I was given plays to read and movies to watch, they would talk to me about acting, above all, it's a family of artists."</p>
+        <p>With all these privileges it's no wonder TikTok is full of people fantasizing about being a nepo baby; but others <b class="v">feel let down</b> when they learn their idols came from less than humble origins.</p>
+        <div class="sub">The dark side of nepo baby backlash</div>
+        <p>So many opportunities in life are about <b class="v">being at the right place at the right time</b> so it can be frustrating to see nepotism babies who are born in the right place and constantly provided with the right times, especially when they refuse to admit they were put on a path to success by their families.</p>
+        <p>"The nepotism thing is ridiculous, it's like no one ever got a television show, because their mother was like, you know, an alternative art figure in the 1980s and 90s."</p>
+        <p>Some nepo babies are aware of, and acknowledge their <b class="v">leg up</b> along with the responsibilities that brings.</p>
+        <p>"I'm self-realized enough to understand someone would have thought 'once the movie gets made and we have to go out and sell it, having Janet Lee's daughter playing Lori Strode will help us'."</p>
+        <p>But others try to sell a misleading image that hustling and working hard alone got them to where they are today.</p>
+        <p>"I have the best advice for women in business: Get your ass up and work, it seems like nobody wants to work these days."</p>
+        <p>This <b class="v">amplifies</b> that feeling of being let down when a fan discovers their role model <b class="v">has nepo baby origins</b>. When someone has been presenting an image of themselves climbing up a pure meritocracy, it can change your whole view of them to discover they were actually born at the top.</p>
+        <p>"Just acknowledge it one time, just say 'yes my parents are famous and I'm very grateful for the opportunities it has obviously afforded me'."</p>
+        <p>People also feel betrayed by nepo babies if they don't consider those people talented or hard-working enough to deserve their level of success.</p>
+        <p>"You have parents who are two A-listers. You grew up in the industry you go to like sets to visit your parents and you come out <b class="v">mediocre</b>."</p>
+        <p>It can also seem like nepo babies get endless chances to try and fail before they find their groove. Another thing that's great for them but exceedingly rare for everyone else. On the other hand, the <b class="v">scrutiny</b> around nepo babies can get a little harsh for example when actors and creators who, despite their privileged starts, have proven themselves on their own merits are headlined simply as nepo babies. This can seem <b class="v">a tad vicious</b>.</p>
+        <p>"In order to also hear the nepotism comments I had to be really confident in like my own skills and abilities and that no I put in the time."</p>
+        <p>The nepo baby may feel like they can't take risks and make mistakes without being subject to hyper-intense criticism. In fact, some genuinely talented nepo babies have changed their names to distance themselves from their famous relative and avoid the constant comparisons.</p>
+        <p>"I changed my name because I was doing a little movie called Fast Times at Ridgemont High and I was still Nicholas Coppola and people would not stop saying things like 'I love the smell of Nicholas in the morning.' because of Apocalypse Now."</p>
+        <p>On social media, some people sort nepo babies into two distinct categories, the deserving and the undeserving. We want to know which stars truly earned their success. But maybe we're asking the wrong question because what does it even mean to deserve your success? Can we truly judge that? And is that framing actually useful?</p>
+        <div class="sub">Which nepo babies really deserve their success?</div>
+        <p>The deeper reason critics of the nepo baby feel betrayed is because nepotism <b class="v">shatters the illusion</b> of the American Dream. America is supposed to be the land of opportunity, where anyone can be anything if they work hard enough. Nepo babies are proof that isn't true.</p>
+        <p>"These systems should be meritocracies and nepotism babies are a problem because they generationally keep the rich and privileged in power."</p>
+        <p>But perhaps it was pretty naive that we ever expected it to be true in the first place. Even when they're not Hollywood nepo babies. Lots of celebrated talents in our culture today came from social and economic privilege. Taylor Swift's father was a wealthy financial advisor at Merrill and he invested 300000 in the label that Taylor was signed to at the start of her career. That's an investment that is impossible for most families. My dad's the one who's like 'I have this crazy idea.' or you know he's the daydreamer. Ariana Grande and Lady Gaga came from similarly affluent backgrounds. Their families didn't have a direct tie to the music industry but Gaga's family sent her to a famous private school known for its well-connected alumni and Ariana's parents could afford to let her live in Los Angeles to pursue her dreams at the age of 14.</p>
+        <p>"We were in your house and we had a long conversation and we said we're gonna work real hard and put this music down and our goal was to get you the number one album in the country."</p>
+        <p>Hollywood dynasties may be a particularly visible instance of inequity but they're far from the only reason the entertainment industries aren't meritocracies. The American dream has never been real. Success in America has always been <b class="v">tangled up</b> in race gender and generational wealth. Interestingly, when the American dream was first coined, it didn't even refer to the idea that anyone could <b class="v">go from rags to riches</b>. The phrase came to prominence thanks to progressive-era reformers. Their dream wasn't to build a country where everyone had an equal shot of rising to the top of an unequal system, but to build a better more equitable system. So if nepo babies are the latest example shattering an outdated illusion about equality in America, maybe that means it's time to update our American Dream to <b class="v">fixate</b> less <b class="v">on taking down a few high-profile individuals</b> and focus more on evaluating the broader system around them. Does it really matter so much if a few particular nepo babies deserve their success? Or does it matter what they do with it?</p>
+        <p>"To be a leader and a role model I just hope to make people feel like they can be themselves."</p>
+        <p>Favoritism and nepotism have always been a part of Hollywood.</p>
+        <div class="sub">How nepo babies are doing good by the world</div>
+        <p>And pretty much all industries and they're not going anywhere. But for as long as the nepo baby has existed there have been privileged stars who have used their platform to <b class="v">advocate for</b> the real American dream, a more equitable and just society.</p>
+        <p>"I will continue to fight every day to spread a message that's actually quite simple, be kind."</p>
+        <p>Jane Fonda daughter of Henry Fonda <b class="v">leveraged</b> her strong Hollywood connections to take politically unpopular stands for social issues that some of her peers could not take without risking their careers. So although the bombs are falling on Vietnam, it's an American tragedy. It's going to take the American people many, many years to undo the damage. She used her father's network to advance her career but she lifted others up with her. For example, she made the iconic feminist comedy 9-5 after learning about working conditions for secretaries from a labor organizer.</p>
+        <p>"She would tell me stories that were just terrifying of how these women were treated so my producing partner Bruce Gilbert and I decided we wanted to make a movie about it."</p>
+        <p>Another nepo baby Mia Faroes and Woody Allen's son Ronan Farrow used his platform and connections to aid his journalistic investigation of the abuses committed by celebrated Hollywood producer Harvey Weinstein.</p>
+        <p>"I don't think most people are aware of the exotic and extreme tools at the disposal of the most powerful and wealthy men in America."</p>
+        <p>These nepo babies walked a short road to success. Their success is proof that America isn't fair but they've used their privilege to fight for fairness and that's an American dream we can get behind.</p>
+        <p>"There was a petition for the Equality Act which basically just says we all deserve equal rights under the law."</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="vocabulary">
+    <div class="section-title"><span class="num">3</span> Vocabulary</div>
+    <div class="section-banner">
+      <svg class="banner" viewBox="0 0 1600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vocabulary">
+        <rect width="1600" height="320" fill="#f4f2fb"/>
+        <ellipse cx="300" cy="60" rx="260" ry="70" fill="#e3def5" opacity=".9"/>
+        <ellipse cx="1250" cy="270" rx="300" ry="80" fill="#d4ebea" opacity=".9"/>
+        <ellipse cx="800" cy="300" rx="240" ry="60" fill="#fae0dc" opacity=".8"/>
+        <g transform="translate(120,110)"><rect x="0" y="60" width="150" height="26" rx="6" fill="#7c6bb8"/><rect x="10" y="32" width="150" height="26" rx="6" fill="#3f9d9a"/><rect x="4" y="4" width="150" height="26" rx="6" fill="#e8705f"/></g>
+        <g transform="translate(360,90)" stroke="#5f4fa1" stroke-width="6" fill="#fff" stroke-linejoin="round"><path d="M0 40 q60 -26 110 0 l0 90 q-50 -26 -110 0 z"/><path d="M220 40 q-60 -26 -110 0 l0 90 q50 -26 110 0 z"/><line x1="110" y1="40" x2="110" y2="128"/></g>
+        <g transform="translate(640,80)"><rect x="0" y="0" width="26" height="150" rx="12" fill="#e8705f" transform="rotate(18 13 75)"/><path d="M60 150 l14 -34 l20 20 z" fill="#f4c37a"/></g>
+        <g transform="translate(820,90)" fill="#7c6bb8"><path d="M60 0 q50 0 60 40 q30 6 30 34 q0 30 -34 34 l-8 26 l-16 -26 q-40 -2 -48 -34 q-8 -34 16 -74z" opacity=".9"/><path d="M40 60 q20 -18 40 0 M40 84 q20 18 40 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+        <g transform="translate(1060,90)" fill="#3f9d9a"><circle cx="60" cy="52" r="44"/><rect x="52" y="92" width="16" height="34" rx="8"/><path d="M60 20 q-16 20 0 34 q16 -14 0 -34z" fill="#fff"/></g>
+        <g transform="translate(1280,100)" fill="#e8705f"><path d="M0 40 q0 -40 50 -40 q50 0 50 40 q0 34 -50 34 l-16 14 l2 -14 q-36 -6 -36 -34z"/><path d="M120 70 q0 -30 38 -30 q38 0 38 30 q0 26 -38 26 l-12 11 l1 -11 q-27 -5 -27 -26z" fill="#7c6bb8"/></g>
+        <g fill="#3f9d9a"><path d="M520 40 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1180 250 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+        <g fill="#e8705f"><path d="M980 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M240 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/></g>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h3>3.1 Study the vocabulary (link to PDF file)</h3>
+      <div class="links"><a href="https://drive.google.com/file/d/1o-uLt9riVO-t4Tz37I8lxZc7FrQTBVat/preview" target="_blank">Follow the link</a></div>
+      <h3 style="margin-top:20px">3.2 Quizlet</h3>
+      <div class="links"><a class="alt" href="https://quizlet.com/ru/1153049711/nepo-babies-week-3-flash-cards/?i=zxpms&x=1jqt" target="_blank">Follow the link</a></div>
+    </div>
+
+    <div class="card" data-task="match" data-id="v3-3">
+      <h3>3.3 Match the parts of collocations</h3>
+      <div class="instruction">💡 Drag each ending to the matching beginning (or tap the ending, then tap the beginning). Click the coral label to unmatch.</div>
+      <div class="match-grid">
+        <div class="match-col">
+          <h4>Column A</h4>
+          <div class="match-target" data-answer="glamorous lifestyle"><span class="term">effortlessly</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="director|director-2" data-answertext="director"><span class="term">a legendary</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="talented stars"><span class="term">genuinely</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="ultimate success"><span class="term">earn</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="director|director-2" data-answertext="director"><span class="term">award-winning</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="gifted singer"><span class="term">a naturally</span><span class="matched-label" style="display:none"></span></div>
+        </div>
+        <div class="match-col">
+          <h4>Column B</h4>
+          <div class="bank" style="display:block">
+            <div class="match-item" data-word="director-2" data-show="director">director</div>
+            <div class="match-item" data-word="ultimate success">ultimate success</div>
+            <div class="match-item" data-word="glamorous lifestyle">glamorous lifestyle</div>
+            <div class="match-item" data-word="gifted singer">gifted singer</div>
+            <div class="match-item" data-word="talented stars">talented stars</div>
+            <div class="match-item" data-word="director">director</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-3">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-3">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-3">↻ Reset</button>
+        <span class="card-score" data-score="v3-3"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="dragfill" data-id="v3-4">
+      <h3>3.4 Fill in the gaps</h3>
+      <div class="instruction">💡 Drag each phrase from the word bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="a robust safety net">a robust safety net</div>
+        <div class="chip" data-word="betrayal">betrayal</div>
+        <div class="chip" data-word="trace their roots back to">trace their roots back to</div>
+        <div class="chip" data-word="gig">gig</div>
+        <div class="chip" data-word="backlash">backlash</div>
+        <div class="chip" data-word="an opulent fantasy">an opulent fantasy</div>
+        <div class="chip" data-word="counterpoint">counterpoint</div>
+        <div class="chip" data-word="nepotism babies">nepotism babies</div>
+        <div class="chip" data-word="a big break">a big break</div>
+      </div>
+      <ul style="list-style:none; padding-left:0;">
+        <li class="sentence">1. While some argue they still need talent, a compelling <span class="dz" data-answer="counterpoint"></span> is that they wouldn't have been given the chance to show it without their famous name.</li>
+        <li class="sentence">2. The increasing visibility of these connections has led to a <span class="dz" data-answer="backlash"></span> from audiences demanding a more level playing field.</li>
+        <li class="sentence">3. While unknowns wait tables between auditions, a nepo baby can land their first <span class="dz" data-answer="gig"></span> on their parent's prestigious TV show.</li>
+        <li class="sentence">4. Critics argue that nepo babies are out of touch, using their platform to sell <span class="dz" data-answer="an opulent fantasy"></span> while ignoring the struggles of everyday people.</li>
+        <li class="sentence">5. Seeing unqualified people get ahead feels like a <span class="dz" data-answer="betrayal"></span> of the idea that hard work is what truly matters.</li>
+        <li class="sentence">6. For most, <span class="dz" data-answer="a big break"></span> is a stroke of luck after years of struggle; for a nepotistic baby, it's often just the first job their parents get them.</li>
+        <li class="sentence">7. Unlike aspiring artists who risk financial ruin, nepo babies always have <span class="dz" data-answer="a robust safety net"></span> to fall back on.</li>
+        <li class="sentence">8. The term <span class="dz" data-answer="nepotism babies"></span> has become a flashpoint in the cultural conversation about fairness and opportunity.</li>
+        <li class="sentence">9. Many of today's most famous actors can <span class="dz" data-answer="trace their roots back to"></span> Hollywood royalty.</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-4">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-4">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-4">↻ Reset</button>
+        <span class="card-score" data-score="v3-4"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="dragfill" data-id="v3-5">
+      <h3>3.5 Fill in the gaps</h3>
+      <div class="instruction">💡 Drag each phrase from the word bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="feel slighted">feel slighted</div>
+        <div class="chip" data-word="an expeditious assent">an expeditious assent</div>
+        <div class="chip" data-word="take down">take down</div>
+        <div class="chip" data-word="at the right place at the right time">at the right place at the right time</div>
+        <div class="chip" data-word="sets out">sets out</div>
+        <div class="chip" data-word="pay an arm and a leg">pay an arm and a leg</div>
+        <div class="chip" data-word="fixate on">fixate on</div>
+        <div class="chip" data-word="let down">let down</div>
+        <div class="chip" data-word="top-notch">top-notch</div>
+        <div class="chip" data-word="advocate for">advocate for</div>
+      </div>
+      <ul style="list-style:none; padding-left:0;">
+        <li class="sentence">1. For many working-class actors, success is a slow climb, but for a nepo baby, it's often <span class="dz" data-answer="an expeditious assent"></span> to the top.</li>
+        <li class="sentence">2. When a young actor with family connections <span class="dz" data-answer="sets out"></span> to make it in Hollywood, they rarely have to worry about paying rent.</li>
+        <li class="sentence">3. It's easy to <span class="dz" data-answer="feel slighted"></span> when you've been auditioning for a decade and lose a role to a newcomer whose main qualification is their last name.</li>
+        <li class="sentence">4. Many critics <span class="dz" data-answer="advocate for"></span> more transparency in casting and funding to ensure opportunities are based on merit.</li>
+        <li class="sentence">5. Regular people often <span class="dz" data-answer="pay an arm and a leg"></span> for the headshots and acting classes that nepo babies get for free from their parents' contacts.</li>
+        <li class="sentence">6. There's no denying that many nepo babies are talented and receive <span class="dz" data-answer="top-notch"></span> training from the best in the business from day one.</li>
+        <li class="sentence">7. A truly fair system would happily <span class="dz" data-answer="take down"></span> <b>a few high-profile individuals</b> if it meant opening doors for thousands of others.</li>
+        <li class="sentence">8. The public tends to <span class="dz" data-answer="fixate on"></span> the most famous examples, but this dynamic plays out across many industries.</li>
+        <li class="sentence">9. For nepo babies, they don't need to <b>be</b> <span class="dz" data-answer="at the right place at the right time"></span>, their parents simply create the right place for them.</li>
+        <li class="sentence">10. When a nepo baby gives a flat performance, the public doesn't just critique the acting, they feel <span class="dz" data-answer="let down"></span> by the system that put them there.</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-5">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-5">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-5">↻ Reset</button>
+        <span class="card-score" data-score="v3-5"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="wordorder" data-id="v3-6">
+      <h3>3.6 Put the words in the correct order</h3>
+      <div class="instruction">💡 Drag the words from the word bank into the empty area in the correct order (or tap a word, then tap the target area). Click a word in the answer area to send it back.</div>
+
+      <div class="wordorder" data-answer="He|got|a gig|playing|guitar|at a local|coffee|shop.">
+        <span class="wo-num">1/5</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="He">He</div><div class="chip" data-word="guitar">guitar</div><div class="chip" data-word="at a local">at a local</div><div class="chip" data-word="got">got</div><div class="chip" data-word="coffee">coffee</div><div class="chip" data-word="shop.">shop.</div><div class="chip" data-word="a gig">a gig</div><div class="chip" data-word="playing">playing</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="They|can|trace|their|roots|back|to Ireland.">
+        <span class="wo-num">2/5</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="They">They</div><div class="chip" data-word="trace">trace</div><div class="chip" data-word="to Ireland.">to Ireland.</div><div class="chip" data-word="can">can</div><div class="chip" data-word="their">their</div><div class="chip" data-word="roots">roots</div><div class="chip" data-word="back">back</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="She|started|to feel|slighted|when|no one|texted|her back.">
+        <span class="wo-num">3/5</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="texted">texted</div><div class="chip" data-word="to feel">to feel</div><div class="chip" data-word="no one">no one</div><div class="chip" data-word="She">She</div><div class="chip" data-word="slighted">slighted</div><div class="chip" data-word="started">started</div><div class="chip" data-word="her back.">her back.</div><div class="chip" data-word="when">when</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="The|food|at|that|restaurant|is|top-notch.">
+        <span class="wo-num">4/5</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="is">is</div><div class="chip" data-word="food">food</div><div class="chip" data-word="The">The</div><div class="chip" data-word="that">that</div><div class="chip" data-word="top-notch.">top-notch.</div><div class="chip" data-word="restaurant">restaurant</div><div class="chip" data-word="at">at</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="His|work|is|under|scrutiny|by|his boss.">
+        <span class="wo-num">5/5</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="under">under</div><div class="chip" data-word="work">work</div><div class="chip" data-word="scrutiny">scrutiny</div><div class="chip" data-word="by">by</div><div class="chip" data-word="His">His</div><div class="chip" data-word="is">is</div><div class="chip" data-word="his boss.">his boss.</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-6">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-6">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-6">↻ Reset</button>
+        <span class="card-score" data-score="v3-6"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="dragfill" data-id="v3-7">
+      <h3>3.7 Fill in the gaps</h3>
+      <div class="instruction">💡 Drag each phrase from the word bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="shatter the illusion">shatter the illusion</div>
+        <div class="chip" data-word="tangled up">tangled up</div>
+        <div class="chip" data-word="leverage">leverage</div>
+        <div class="chip" data-word="a tad vicious">a tad vicious</div>
+        <div class="chip" data-word="go from rags to riches">go from rags to riches</div>
+        <div class="chip" data-word="mediocre">mediocre</div>
+        <div class="chip" data-word="scrutiny">scrutiny</div>
+        <div class="chip" data-word="amplify">amplify</div>
+        <div class="chip" data-word="nepo baby">nepo baby</div>
+      </div>
+      <ul style="list-style:none; padding-left:0;">
+        <li class="sentence">1. Having a famous parent can dramatically <span class="dz" data-answer="amplify"></span> a young actor's early success, turning a small role into a major talking point.</li>
+        <li class="sentence">2. It's becoming increasingly common to examine the career of a rising star and uncover their <span class="dz" data-answer="nepo baby"></span> <b>background</b>.</li>
+        <li class="sentence">3. The real issue arises when <span class="dz" data-answer="mediocre"></span> talent is propped up by powerful connections, taking opportunities from more skilled individuals.</li>
+        <li class="sentence">4. Because of their privileged path, the work of these celebrities is often under intense <span class="dz" data-answer="scrutiny"></span>.</li>
+        <li class="sentence">5. While some online criticism is valid, some of it can be <span class="dz" data-answer="a tad vicious"></span>, attacking the person for their parentage rather than their performance.</li>
+        <li class="sentence">6. When you find out your favorite actor's dad is a famous director, it can really <span class="dz" data-answer="shatter the illusion"></span> that they are a self-made success.</li>
+        <li class="sentence">7. Their professional achievements are often completely <span class="dz" data-answer="tangled up"></span> with their family connections, making it hard to judge them solely on merit.</li>
+        <li class="sentence">8. The classic Hollywood dream is <b>to</b> <span class="dz" data-answer="go from rags to riches"></span>, a narrative that feels hollow when applied to those who were born in the "riches."</li>
+        <li class="sentence">9. A nepo baby's entire career strategy is often about how to best <span class="dz" data-answer="leverage"></span> their famous surname for professional gain.</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-7">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-7">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-7">↻ Reset</button>
+        <span class="card-score" data-score="v3-7"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.8 Write your own sentences using vocabulary you liked <i>(Optional)</i></h3>
+      <textarea class="idea-box" placeholder="Write your sentences here..."></textarea>
+    </div>
+  </section>
+
+  <section class="section" id="vocabulary2">
+    <div class="section-title"><span class="num">4</span> Vocabulary 2</div>
+    <div class="card" data-task="typeblank" data-id="v4-1">
+      <h3>4.1 Complete the hidden words</h3>
+      <div class="instruction">💡 Look at each image and type the hidden word(s) into the blanks below it. Click any image to open it full-size in a new tab.</div>
+
+      <a class="post-link" href="1.jpg" target="_blank" title="Open image in a new tab"><img class="post-img" src="1.jpg" alt="Image 1"></a>
+      <div class="post-caption"><input class="blank" data-answer="advocate"> <input class="blank" data-answer="for"></div>
+
+      <a class="post-link" href="2.jpg" target="_blank" title="Open image in a new tab"><img class="post-img" src="2.jpg" alt="Image 2"></a>
+      <div class="post-caption"><input class="blank" data-answer="scrutiny"></div>
+
+      <a class="post-link" href="3.jpg" target="_blank" title="Open image in a new tab"><img class="post-img" src="3.jpg" alt="Image 3"></a>
+      <div class="post-caption"><input class="blank" data-answer="mediocre"></div>
+
+      <a class="post-link" href="4.jpg" target="_blank" title="Open image in a new tab"><img class="post-img" src="4.jpg" alt="Image 4"></a>
+      <div class="post-caption"><input class="blank" data-answer="leverage"></div>
+
+      <a class="post-link" href="5.jpg" target="_blank" title="Open image in a new tab"><img class="post-img" src="5.jpg" alt="Image 5"></a>
+      <div class="post-caption">from <input class="blank" data-answer="rags"> to <input class="blank" data-answer="riches"></div>
+
+      <a class="post-link" href="6.jpg" target="_blank" title="Open image in a new tab"><img class="post-img" src="6.jpg" alt="Image 6"></a>
+      <div class="post-caption"><input class="blank" data-answer="trace"> <input class="blank" data-answer="your"> <input class="blank" data-answer="roots"></div>
+
+      <a class="post-link" href="7.jpg" target="_blank" title="Open image in a new tab"><img class="post-img" src="7.jpg" alt="Image 7"></a>
+      <div class="post-caption"><input class="blank" data-answer="gigs"></div>
+
+      <a class="post-link" href="8.jpg" target="_blank" title="Open image in a new tab"><img class="post-img" src="8.jpg" alt="Image 8"></a>
+      <div class="post-caption"><input class="blank" data-answer="opulent"></div>
+
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v4-1">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v4-1">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v4-1">↻ Reset</button>
+        <span class="card-score" data-score="v4-1"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="revision">
+    <div class="section-title"><span class="num">5</span> Revision</div>
+
+    <div class="card" data-task="typehint" data-id="r5-1">
+      <h3>5.1 Complete the gaps</h3>
+      <div class="instruction">💡 Type the complete word into each gap. The purple letter before the gap is just a hint — it is NOT part of your answer.</div>
+      <div class="sentence">1. He <b>went from rags to</b> <span class="hint-input"><span class="first-letter">r</span><input type="text" data-answer="riches"></span> and became a millionaire.</div>
+      <div class="sentence">2. Don't <span class="hint-input"><span class="first-letter">f</span><input type="text" data-answer="fixate"></span> <b>on</b> your mistakes.</div>
+      <div class="sentence">3. She works <b>to</b> <span class="hint-input"><span class="first-letter">a</span><input type="text" data-answer="advocate"></span> <b>for</b> animal rights.</div>
+      <div class="sentence">4. He used his connections <b>to</b> <span class="hint-input"><span class="first-letter">l</span><input type="text" data-answer="leverage"></span> a better deal.</div>
+      <div class="sentence">5. The movie was just <span class="hint-input"><span class="first-letter">m</span><input type="text" data-answer="mediocre"></span>, not great but not terrible.</div>
+      <div class="sentence">6. Telling my secret was <b>a</b> <span class="hint-input"><span class="first-letter">b</span><input type="text" data-answer="betrayal"></span> of our friendship.</div>
+      <div class="sentence">7. There was <b>a</b> <span class="hint-input"><span class="first-letter">b</span><input type="text" data-answer="backlash"></span> from fans when the show ended.</div>
+      <div class="sentence">8. I just happened <b>to be at the</b> <span class="hint-input"><span class="first-letter">r</span><input type="text" data-answer="right"></span> <b>place at the right</b> <span class="hint-input"><span class="first-letter">t</span><input type="text" data-answer="time"></span> when they needed someone.</div>
+      <div class="sentence">9. Her mentor helped <b>give her a</b> <span class="hint-input"><span class="first-letter">l</span><input type="text" data-answer="leg"></span> <b>up</b> in her career.</div>
+      <div class="sentence">10. Those actors are just <span class="hint-input"><span class="first-letter">n</span><input type="text" data-answer="nepotism"></span> <b>babies</b> whose parents are famous.</div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="r5-1">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="r5-1">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="r5-1">↻ Reset</button>
+        <span class="card-score" data-score="r5-1"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="setfill" data-id="r5-2">
+      <h3>5.2 Complete each set of three sentences with the same vocabulary item from the list</h3>
+      <div class="instruction">💡 Drag the phrase that fits ALL three sentences of the set into the dashed box (or tap the phrase, then tap the box). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="betrayal">betrayal</div>
+        <div class="chip" data-word="feel slighted">feel slighted</div>
+        <div class="chip" data-word="scrutiny">scrutiny</div>
+        <div class="chip" data-word="gig">gig</div>
+        <div class="chip" data-word="tangled up">tangled up</div>
+        <div class="chip" data-word="go from rags to riches">go from rags to riches</div>
+        <div class="chip" data-word="leverage">leverage</div>
+        <div class="chip" data-word="a tad vicious">a tad vicious</div>
+        <div class="chip" data-word="advocate for">advocate for</div>
+        <div class="chip" data-word="let down">let down</div>
+        <div class="chip" data-word="amplify">amplify</div>
+        <div class="chip" data-word="mediocre">mediocre</div>
+        <div class="chip" data-word="pay an arm and a leg">pay an arm and a leg</div>
+        <div class="chip" data-word="an opulent fantasy">an opulent fantasy</div>
+        <div class="chip" data-word="counterpoint">counterpoint</div>
+        <div class="chip" data-word="top-notch">top-notch</div>
+        <div class="chip" data-word="backlash">backlash</div>
+        <div class="chip" data-word="at the right place at the right time">at the right place at the right time</div>
+        <div class="chip" data-word="shatter the illusion">shatter the illusion</div>
+        <div class="chip" data-word="fixate on">fixate on</div>
+      </div>
+
+      <div class="set-group" data-answer="gig"><span class="set-dz"></span>
+        <p>My first paid music <span class="set-blank"></span> was playing the piano at a small, half-empty restaurant downtown.</p>
+        <p>She landed a <span class="set-blank"></span> as a freelance graphic designer for a tech startup, which perfectly fit her flexible schedule.</p>
+        <p>The comedian's <span class="set-blank"></span> in the city was sold out months in advance, a testament to his skyrocketing popularity.</p>
+      </div>
+      <div class="set-group" data-answer="an opulent fantasy"><span class="set-dz"></span>
+        <p>The movie's depiction of ancient Rome was less of a historical account and more of an <span class="set-blank"></span>, filled with gold and excess.</p>
+        <p>For a moment, she allowed herself to indulge in an <span class="set-blank"></span> where she lived in a castle and wore designer gowns every day.</p>
+        <p>The party was an <span class="set-blank"></span> come to life, with crystal chandeliers, flowing champagne, and a live orchestra.</p>
+      </div>
+      <div class="set-group" data-answer="betrayal"><span class="set-dz"></span>
+        <p>For the environmentalist, the company's decision to dump waste in the river was a <span class="set-blank"></span> of everything they claimed to stand for.</p>
+        <p>Learning that his best friend had shared his secret felt like a <span class="set-blank"></span> he would never be able to forgive.</p>
+        <p>Historians view the general's decision to switch sides during the war as a <span class="set-blank"></span> of his country.</p>
+      </div>
+      <div class="set-group" data-answer="counterpoint"><span class="set-dz"></span>
+        <p>The bright, modern furniture was a perfect <span class="set-blank"></span> to the room's dark, antique wooden walls.</p>
+        <p>Her argument for stricter regulations provided an interesting <span class="set-blank"></span> to his defense of complete corporate freedom.</p>
+        <p>As a <span class="set-blank"></span> to the tragic main story, the director included several scenes of gentle, humorous domestic life.</p>
+      </div>
+      <div class="set-group" data-answer="feel slighted"><span class="set-dz"></span>
+        <p>She began to <span class="set-blank"></span> when her colleagues went out for lunch without inviting her.</p>
+        <p>It's easy to <span class="set-blank"></span> when your boss presents your idea to the team without giving you any credit.</p>
+        <p>He didn't mean to make anyone <span class="set-blank"></span>; he simply forgot to add them to the group chat.</p>
+      </div>
+      <div class="set-group" data-answer="pay an arm and a leg"><span class="set-dz"></span>
+        <p>You don't have to <span class="set-blank"></span> for a good haircut; there are excellent stylists at reasonable prices.</p>
+        <p>We had to <span class="set-blank"></span> for last-minute flights home for the holidays.</p>
+        <p>While the restaurant was fancy, we knew we would <span class="set-blank"></span> for even a simple meal.</p>
+      </div>
+      <div class="set-group" data-answer="top-notch"><span class="set-dz"></span>
+        <p>The hotel provided <span class="set-blank"></span> service, anticipating our every need before we even asked.</p>
+        <p>Her research was <span class="set-blank"></span>, using the latest technology and the most reliable sources available.</p>
+        <p>To compete at this level, an athlete needs <span class="set-blank"></span> physical conditioning and mental focus.</p>
+      </div>
+      <div class="set-group" data-answer="let down"><span class="set-dz"></span>
+        <p>When the star player was injured right before the championship game, the whole team felt <span class="set-blank"></span>.</p>
+        <p>He promised he would be there to help me move, but he <span class="set-blank"></span> me <span class="set-blank"></span> at the last minute.</p>
+        <p>The movie's ending was a huge <span class="set-blank"></span> after such an exciting build-up.</p>
+      </div>
+      <div class="set-group" data-answer="backlash"><span class="set-dz"></span>
+        <p>The company's new advertising campaign provoked a <span class="set-blank"></span> from customers who found it offensive.</p>
+        <p>There was an immediate <span class="set-blank"></span> against the politician's controversial comments on social media.</p>
+        <p>After the unpopular law was passed, a <span class="set-blank"></span> was inevitable, with protests planned in every major city.</p>
+      </div>
+      <div class="set-group" data-answer="at the right place at the right time"><span class="set-dz"></span>
+        <p>Getting that job was pure luck; I just happened to be <span class="set-blank"></span>.</p>
+        <p>Success is often about preparation meeting opportunity — you have to be ready when you are <span class="set-blank"></span>.</p>
+        <p>The photographer captured the award-winning shot simply because he was <span class="set-blank"></span> when the meteor streaked across the sky.</p>
+      </div>
+      <div class="set-group" data-answer="amplify"><span class="set-dz"></span>
+        <p>Social media can <span class="set-blank"></span> both positive messages and harmful rumors with equal speed.</p>
+        <p>The mayor used the press conference to <span class="set-blank"></span> her message about the city's economic recovery.</p>
+        <p>The cold concrete walls of the empty room seemed to <span class="set-blank"></span> every little sound we made.</p>
+      </div>
+      <div class="set-group" data-answer="mediocre"><span class="set-dz"></span>
+        <p>The restaurant received mixed reviews, with most critics calling the food <span class="set-blank"></span> and uninspired.</p>
+        <p>He was a bright student who was bored in school, which often led to <span class="set-blank"></span> grades on his report card.</p>
+        <p>She refused to settle for a <span class="set-blank"></span> performance, pushing herself and her team to be the best.</p>
+      </div>
+      <div class="set-group" data-answer="scrutiny"><span class="set-dz"></span>
+        <p>The politician's personal life came under intense <span class="set-blank"></span> after he announced his run for president.</p>
+        <p>The company's financial records were subjected to close <span class="set-blank"></span> by government auditors.</p>
+        <p>She felt uncomfortable under the constant <span class="set-blank"></span> of her overbearing boss.</p>
+      </div>
+      <div class="set-group" data-answer="a tad vicious"><span class="set-dz"></span>
+        <p>The debate started off civil, but towards the end, their arguments became <span class="set-blank"></span>.</p>
+        <p>My dog is usually very gentle, but he can be <span class="set-blank"></span> when protecting his food bowl.</p>
+        <p>Her comment about his haircut was <span class="set-blank"></span>, and you could tell it really hurt his feelings.</p>
+      </div>
+      <div class="set-group" data-answer="shatter the illusion"><span class="set-dz"></span>
+        <p>The director's use of a handheld camera was meant to <span class="set-blank"></span> of a perfect, cinematic world.</p>
+        <p>Finding out that their childhood hero had a dark side served to <span class="set-blank"></span> they had held for so long.</p>
+        <p>The sudden, loud noise of the fire alarm was enough to <span class="set-blank"></span> of the peaceful scene on stage.</p>
+      </div>
+      <div class="set-group" data-answer="tangled up"><span class="set-dz"></span>
+        <p>The kite flew away when its string became <span class="set-blank"></span> in a tree branch.</p>
+        <p>His personal feelings and professional responsibilities were so <span class="set-blank"></span> that he couldn't make a clear decision.</p>
+        <p>The story's many subplots and characters often get <span class="set-blank"></span>, making it difficult to follow the main narrative.</p>
+      </div>
+      <div class="set-group" data-answer="go from rags to riches"><span class="set-dz"></span>
+        <p>The classic American dream is to <span class="set-blank"></span> through hard work and determination.</p>
+        <p>Her autobiography tells the inspiring story of how she <span class="set-blank"></span> <i>(Past)</i>, starting as a homeless teen and becoming a successful CEO.</p>
+        <p>The novel is a classic tale of a young man who <span class="set-blank"></span>, only to find that money doesn't buy happiness.</p>
+      </div>
+      <div class="set-group" data-answer="fixate on"><span class="set-dz"></span>
+        <p>It's unhealthy to <span class="set-blank"></span> your past mistakes; you need to learn from them and move on.</p>
+        <p>The media tends to <span class="set-blank"></span> the celebrity's appearance rather than her charitable work.</p>
+        <p>Don't <span class="set-blank"></span> the small details right now; let's focus on the big picture first.</p>
+      </div>
+      <div class="set-group" data-answer="advocate for"><span class="set-dz"></span>
+        <p>As a member of the student council, she promised to <span class="set-blank"></span> better mental health resources on campus.</p>
+        <p>The non-profit organization works globally to <span class="set-blank"></span> the rights of indigenous peoples.</p>
+        <p>It is important for doctors to <span class="set-blank"></span> their patients' needs within a complex hospital system.</p>
+      </div>
+      <div class="set-group" data-answer="leverage"><span class="set-dz"></span>
+        <p>The company hopes to <span class="set-blank"></span> its popular brand name to break into new international markets.</p>
+        <p>She used her past experience as a teacher to <span class="set-blank"></span> a higher starting salary at the educational software company.</p>
+        <p>The negotiator tried to <span class="set-blank"></span> the threat of a strike to get a better contract for the workers.</p>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="r5-2">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="r5-2">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="r5-2">↻ Reset</button>
+        <span class="card-score" data-score="r5-2"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="speaking">
+    <div class="section-title"><span class="num">6</span> Speaking</div>
+    <div class="section-banner">
+      <svg class="banner" viewBox="0 0 1600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Speaking">
+        <rect width="1600" height="320" fill="#eef7f6"/>
+        <ellipse cx="350" cy="70" rx="280" ry="70" fill="#d4ebea" opacity=".9"/>
+        <ellipse cx="1200" cy="260" rx="300" ry="80" fill="#e3def5" opacity=".9"/>
+        <ellipse cx="800" cy="40" rx="220" ry="50" fill="#fae0dc" opacity=".8"/>
+        <g transform="translate(140,90)"><path d="M0 60 q0 -60 80 -60 q80 0 80 60 q0 60 -80 60 l-30 26 l4 -26 q-54 -10 -54 -60z" fill="#7c6bb8"/><circle cx="50" cy="60" r="8" fill="#fff"/><circle cx="80" cy="60" r="8" fill="#fff"/><circle cx="110" cy="60" r="8" fill="#fff"/></g>
+        <g transform="translate(380,120)"><path d="M0 50 q0 -50 66 -50 q66 0 66 50 q0 50 -66 50 l-24 22 l3 -22 q-45 -8 -45 -50z" fill="#3f9d9a"/><circle cx="42" cy="50" r="7" fill="#fff"/><circle cx="66" cy="50" r="7" fill="#fff"/><circle cx="90" cy="50" r="7" fill="#fff"/></g>
+        <g transform="translate(620,80)" fill="#e8705f"><rect x="40" y="0" width="36" height="80" rx="18"/><path d="M20 60 q0 40 38 40 q38 0 38 -40" fill="none" stroke="#e8705f" stroke-width="10" stroke-linecap="round"/><line x1="58" y1="100" x2="58" y2="140" stroke="#e8705f" stroke-width="10" stroke-linecap="round"/></g>
+        <g transform="translate(840,110)"><circle cx="50" cy="40" r="34" fill="#b9a6e0"/><path d="M10 120 q40 -40 80 0 l0 20 l-80 0z" fill="#b9a6e0"/></g>
+        <g transform="translate(980,110)"><circle cx="50" cy="40" r="34" fill="#8fd0c8"/><path d="M10 120 q40 -40 80 0 l0 20 l-80 0z" fill="#8fd0c8"/></g>
+        <g transform="translate(1160,90)" fill="#d9cdef"><path d="M0 50 q0 -50 70 -50 q70 0 70 50 q0 50 -70 50 l-26 22 l3 -22 q-47 -9 -47 -50z"/></g>
+        <g transform="translate(1360,130)" fill="#bfe3e0"><path d="M0 40 q0 -40 56 -40 q56 0 56 40 q0 40 -56 40 l-20 18 l2 -18 q-38 -7 -38 -40z"/></g>
+        <g fill="#e8705f"><path d="M560 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1120 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+        <g fill="#7c6bb8"><path d="M300 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1480 60 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+      </svg>
+    </div>
+
+    <div class="card warm">
+      <h3>Thursday</h3>
+      <p class="sentence">According to the video, what is a "<b class="v">nepo baby</b>" and what advantages do <b class="v">nepo babies</b> have besides direct family connections in the industry?</p>
+      <h3>Friday</h3>
+      <p class="sentence">Do you believe that in your chosen field, success is more about hard work or catching that one <b class="v">big break</b>?<br>
+      <b>Or</b><br>
+      When you see a <b class="v">nepo baby</b> in a film or show, what is your immediate, honest reaction? Do you see their talent first, or their privilege?</p>
+    </div>
+
+    <div class="card">
+      <h3>Study Buddy</h3>
+      <p class="sentence">1. The video highlights <b class="v">nepo babies</b> like Jane Fonda and Ronan Farrow who used their privilege for advocacy. Think about a famous person you follow. Regardless of how they got famous, do they use their platform in a way you consider "good"? Does that affect your support of them?</p>
+      <p class="sentence">2. What is one product or service that you're willing to <b class="v">pay an arm and a leg</b> for because the quality is just that good?</p>
+      <p class="sentence">3. Describe a situation in your life where you truly felt you were <b class="v">at the right place at the right time</b>.</p>
+      <p class="sentence">4. Is there a popular trend or opinion that you find to be <b class="v">a tad vicious</b>, even if others see it as harmless fun?</p>
+      <p class="sentence">5. What was a moment in your life that completely <b class="v">shattered the illusion</b> you had about how the world works?</p>
+      <p class="sentence">6. What is a goal or material item that people tend to <b class="v">fixate on</b> that you personally find overrated?</p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <svg class="foot-emblem" viewBox="0 0 600 260" role="img" aria-label="Advanced Booster — Daria Talanova"><use href="#footerArt"/></svg>
+  <div class="copy">© Daria Talanova · Advanced Booster · dariatalanova.com</div>
+</footer>
+
+<div class="actions">
+  <button class="btn btn-primary" id="checkBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Check all answers
+  </button>
+  <button class="btn btn-tertiary" id="showAllBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M1 8 q7 -7 14 0 q-7 7 -14 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.6" fill="currentColor"/></svg>
+    <span class="lbl">Show all answers</span>
+  </button>
+  <button class="btn btn-secondary" id="resetBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M13 8 a5 5 0 1 1 -2 -4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 1.5 v3 h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Reset all
+  </button>
+</div>
+
+<script>
+const norm=s=>(s||'').trim().toLowerCase();
+const isCoarse=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches;
+let selected=null;
+function select(el){
+  if(selected)selected.classList.remove('selected');
+  selected=el||null;
+  if(selected)selected.classList.add('selected');
+}
+function returnChip(chip,sourceZone){
+  chip.innerHTML=chip.dataset.word;
+  chip.classList.remove('correct','incorrect','selected','matched');
+  chip.style.display='';
+  let bank;
+  if(sourceZone&&sourceZone.classList.contains('wo-target'))bank=sourceZone.closest('.wordorder').querySelector('.wo-bank');
+  else bank=chip.closest('.card').querySelector('.bank');
+  bank.appendChild(chip);
+  if(selected===chip)select(null);
+}
+function placeChip(dz,chip){
+  const existing=dz.querySelector('.chip');
+  if(existing&&existing!==chip)returnChip(existing,dz);
+  dz.appendChild(chip);
+  chip.innerHTML=chip.dataset.word+' <span class="remove">×</span>';
+  select(null);
+}
+function placeSetChip(dz,chip){
+  const existing=dz.querySelector('.chip');
+  if(existing&&existing!==chip)returnChip(existing,dz);
+  dz.appendChild(chip);
+  chip.innerHTML=chip.dataset.word+' <span class="remove">×</span>';
+  select(null);
+}
+function assignMatch(mt,item){
+  const label=mt.querySelector('.matched-label');
+  if(label.dataset.word){
+    const prev=document.querySelector('.match-item[data-word="'+CSS.escape(label.dataset.word)+'"]');
+    if(prev){prev.classList.remove('matched');prev.style.display='';}
+  }
+  label.dataset.word=item.dataset.word;
+  label.textContent=(item.dataset.show||item.dataset.word)+' ×';
+  label.style.display='inline-block';
+  mt.classList.add('filled');
+  item.classList.add('matched');
+  item.style.display='none';
+  select(null);
+}
+function unmatch(mt){
+  const label=mt.querySelector('.matched-label');
+  if(!label.dataset.word)return;
+  const item=document.querySelector('.match-item[data-word="'+CSS.escape(label.dataset.word)+'"]');
+  if(item){item.classList.remove('matched');item.style.display='';}
+  label.textContent='';label.style.display='none';delete label.dataset.word;
+  mt.classList.remove('filled');
+}
+
+const state={dragging:null,ghost:null,offsetX:0,offsetY:0,currentOver:null,isDragging:false,startX:0,startY:0};
+function pointerPos(e){return{x:e.clientX,y:e.clientY};}
+function makeDraggable(el,type){
+  if(isCoarse)return;
+  const start=e=>{
+    if(el.classList.contains('matched'))return;
+    state.startX=e.clientX;state.startY=e.clientY;state.isDragging=false;
+    const pos=pointerPos(e),rect=el.getBoundingClientRect();
+    state.offsetX=pos.x-rect.left;state.offsetY=pos.y-rect.top;
+    state.dragging={el,type,origin:el.parentElement};
+    el.classList.add('dragging');
+    const ghost=el.cloneNode(true);
+    ghost.classList.add('ghost');ghost.style.width=rect.width+'px';
+    ghost.style.left=(pos.x-state.offsetX)+'px';ghost.style.top=(pos.y-state.offsetY)+'px';
+    document.body.appendChild(ghost);state.ghost=ghost;
+    select(null);
+  };
+  el.addEventListener('mousedown',start);
+}
+function onMove(e){
+  if(!state.dragging)return;
+  if(!state.isDragging&&(Math.abs(e.clientX-state.startX)>5||Math.abs(e.clientY-state.startY)>5)){state.isDragging=true;}
+  if(state.isDragging){
+    e.preventDefault();
+    const pos=pointerPos(e);
+    if(state.ghost){state.ghost.style.left=(pos.x-state.offsetX)+'px';state.ghost.style.top=(pos.y-state.offsetY)+'px';state.ghost.style.display='none';}
+    const target=document.elementFromPoint(pos.x,pos.y);
+    if(state.ghost)state.ghost.style.display='';
+    if(state.currentOver)state.currentOver.classList.remove('drag-over');
+    const drop=target&&target.closest?target.closest('.dz,.bank,.match-target,.wo-target,.set-dz'):null;
+    if(drop){drop.classList.add('drag-over');state.currentOver=drop;}else state.currentOver=null;
+  }
+}
+function onEnd(e){
+  if(!state.dragging)return;
+  if(!state.isDragging){
+    if(state.ghost){state.ghost.remove();state.ghost=null;}
+    state.dragging.el.classList.remove('dragging');
+    state.dragging=null;
+    return;
+  }
+  const pos=pointerPos(e);
+  if(state.ghost)state.ghost.style.display='none';
+  const target=document.elementFromPoint(pos.x,pos.y);
+  if(state.ghost){state.ghost.remove();state.ghost=null;}
+  state.dragging.el.classList.remove('dragging');
+  if(state.currentOver)state.currentOver.classList.remove('drag-over');
+  const drop=target&&target.closest?target.closest('.dz,.bank,.match-target,.wo-target,.set-dz'):null;
+  const{el,type,origin}=state.dragging;
+  if(type==='chip'){
+    if(drop&&drop.classList.contains('set-dz'))placeSetChip(drop,el);
+    else if(drop&&drop.classList.contains('dz'))placeChip(drop,el);
+    else if(drop&&drop.classList.contains('wo-target')){drop.appendChild(el);el.innerHTML=el.dataset.word;}
+    else if(drop&&drop.classList.contains('bank')){drop.appendChild(el);el.innerHTML=el.dataset.word;}
+    else{origin.appendChild(el);el.innerHTML=el.dataset.word;}
+  }else if(type==='match'){
+    if(drop&&drop.classList.contains('match-target'))assignMatch(drop,el);
+  }
+  state.dragging=null;state.currentOver=null;
+}
+document.addEventListener('mousemove',onMove);
+document.addEventListener('mouseup',onEnd);
+document.querySelectorAll('.chip').forEach(el=>makeDraggable(el,'chip'));
+document.querySelectorAll('.match-item').forEach(el=>makeDraggable(el,'match'));
+
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('remove')){
+    const chip=e.target.closest('.chip');
+    returnChip(chip,chip.parentElement);
+    return;
+  }
+  if(e.target.classList.contains('matched-label')){
+    unmatch(e.target.closest('.match-target'));
+    return;
+  }
+  const chip=e.target.closest('.chip');
+  if(chip){
+    const parent=chip.parentElement;
+    if(parent.classList.contains('bank')||parent.classList.contains('wo-bank')){
+      select(chip.classList.contains('selected')?null:chip);
+      return;
+    }
+    if(parent.classList.contains('dz')||parent.classList.contains('wo-target')||parent.classList.contains('set-dz')){
+      returnChip(chip,parent);
+      return;
+    }
+  }
+  const mitem=e.target.closest('.match-item');
+  if(mitem){
+    select(mitem.classList.contains('selected')?null:mitem);
+    return;
+  }
+  if(selected){
+    const sdz=e.target.closest('.set-dz');
+    if(sdz&&selected.classList.contains('chip')){placeSetChip(sdz,selected);return;}
+    const dz=e.target.closest('.dz');
+    if(dz&&selected.classList.contains('chip')){placeChip(dz,selected);return;}
+    const wot=e.target.closest('.wo-target');
+    if(wot&&selected.classList.contains('chip')){wot.appendChild(selected);selected.innerHTML=selected.dataset.word;select(null);return;}
+    const mt=e.target.closest('.match-target');
+    if(mt&&selected.classList.contains('match-item')){assignMatch(mt,selected);return;}
+  }
+});
+
+const cardResults={};
+function clearCard(card){
+  card.querySelectorAll('.dz,.hint-input,.match-target,.chip,.blank,.wordorder,.wo-target,.set-dz').forEach(el=>el.classList.remove('correct','incorrect','answer-revealed'));
+  card.querySelectorAll('.chip.selected,.match-item.selected').forEach(el=>el.classList.remove('selected'));
+  if(selected&&card.contains(selected))selected=null;
+  card.querySelectorAll('.answer-key').forEach(el=>el.remove());
+  card.classList.remove('correct','incorrect','show-answers');
+  const btn=card.querySelector('.btn-showanswers');
+  if(btn){btn.classList.remove('active');btn.textContent='👁 Show answers';}
+}
+function evaluateCard(card){
+  clearCard(card);
+  let correct=0,total=0;
+  const task=card.dataset.task;
+  if(task==='dragfill'){
+    card.querySelectorAll('.dz[data-answer]').forEach(dz=>{
+      total++;
+      const chip=dz.querySelector('.chip');
+      if(chip&&chip.dataset.word===dz.dataset.answer){dz.classList.add('correct');chip.classList.add('correct');correct++;}
+      else{dz.classList.add('incorrect');if(chip)chip.classList.add('incorrect');}
+    });
+  }else if(task==='match'){
+    card.querySelectorAll('.match-target[data-answer]').forEach(mt=>{
+      total++;
+      const label=mt.querySelector('.matched-label');
+      if(label&&mt.dataset.answer.split('|').includes(label.dataset.word)){mt.classList.add('correct');correct++;}
+      else mt.classList.add('incorrect');
+    });
+  }else if(task==='typehint'){
+    card.querySelectorAll('.hint-input input[data-answer]').forEach(inp=>{
+      total++;
+      const wrap=inp.closest('.hint-input');
+      if(norm(inp.value)===norm(inp.dataset.answer)){wrap.classList.add('correct');correct++;}
+      else wrap.classList.add('incorrect');
+    });
+  }else if(task==='typeblank'){
+    card.querySelectorAll('input.blank[data-answer]').forEach(inp=>{
+      total++;
+      if(norm(inp.value)===norm(inp.dataset.answer)){inp.classList.add('correct');correct++;}
+      else inp.classList.add('incorrect');
+    });
+  }else if(task==='setfill'){
+    card.querySelectorAll('.set-group[data-answer]').forEach(group=>{
+      total++;
+      const dz=group.querySelector('.set-dz');
+      const chip=dz&&dz.querySelector('.chip');
+      if(chip&&chip.dataset.word===group.dataset.answer){dz.classList.add('correct');chip.classList.add('correct');correct++;}
+      else{dz.classList.add('incorrect');if(chip)chip.classList.add('incorrect');}
+    });
+  }else if(task==='wordorder'){
+    card.querySelectorAll('.wordorder').forEach(wo=>{
+      total++;
+      const seq=[...wo.querySelectorAll('.wo-target .chip')].map(c=>c.dataset.word).join('|');
+      if(seq===wo.dataset.answer){wo.classList.add('correct');correct++;}
+      else wo.classList.add('incorrect');
+    });
+  }
+  cardResults[card.dataset.id]={correct,total};
+  card.classList.add(correct===total?'correct':'incorrect');
+  const sc=card.querySelector('.card-score');
+  if(sc){sc.textContent='✓ '+correct+' / '+total;sc.className='card-score '+(correct===total?'good':'bad');}
+  updateGlobal();
+}
+function showAnswers(card){
+  hideAnswers(card);
+  const task=card.dataset.task;
+  if(task==='dragfill'){
+    card.querySelectorAll('.dz[data-answer]').forEach(dz=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+dz.dataset.answer;
+      dz.appendChild(exp);
+    });
+  }else if(task==='match'){
+    card.querySelectorAll('.match-target[data-answer]').forEach(mt=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='→ '+(mt.dataset.answertext||mt.dataset.answer.split('|')[0]);
+      mt.appendChild(exp);
+    });
+  }else if(task==='typehint'){
+    card.querySelectorAll('.hint-input input[data-answer]').forEach(inp=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+inp.dataset.answer;
+      inp.closest('.hint-input').appendChild(exp);
+    });
+  }else if(task==='typeblank'){
+    card.querySelectorAll('input.blank[data-answer]').forEach(inp=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+inp.dataset.answer;
+      inp.parentElement.insertBefore(exp,inp.nextSibling);
+    });
+  }else if(task==='setfill'){
+    card.querySelectorAll('.set-group[data-answer]').forEach(group=>{
+      const dz=group.querySelector('.set-dz');
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+group.dataset.answer;
+      if(dz)dz.appendChild(exp);
+    });
+  }else if(task==='wordorder'){
+    card.querySelectorAll('.wordorder').forEach(wo=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';
+      exp.textContent='✓ '+wo.dataset.answer.replace(/\|/g,' ');
+      wo.appendChild(exp);
+    });
+  }
+  card.classList.add('show-answers');
+}
+function hideAnswers(card){
+  card.querySelectorAll('.answer-key').forEach(el=>el.remove());
+  card.classList.remove('show-answers');
+}
+function resetCard(card){
+  clearCard(card);
+  card.querySelectorAll('.dz .chip').forEach(chip=>returnChip(chip,chip.parentElement));
+  card.querySelectorAll('.set-dz .chip').forEach(chip=>returnChip(chip,chip.parentElement));
+  card.querySelectorAll('.wo-target .chip').forEach(chip=>returnChip(chip,chip.parentElement));
+  card.querySelectorAll('.match-target').forEach(mt=>unmatch(mt));
+  card.querySelectorAll('.hint-input input').forEach(i=>{i.value='';});
+  card.querySelectorAll('input.blank').forEach(i=>{i.value='';});
+  delete cardResults[card.dataset.id];
+  const sc=card.querySelector('.card-score');if(sc){sc.textContent='';sc.className='card-score';}
+  updateGlobal();
+  setTimeout(sizeAllInputs,0);
+}
+function updateGlobal(){
+  let c=0,t=0;
+  Object.values(cardResults).forEach(r=>{c+=r.correct;t+=r.total;});
+  document.getElementById('scoreBadge').textContent=c+' / '+t;
+  document.getElementById('progressFill').style.width=(t?Math.round(c/t*100):0)+'%';
+}
+function getCard(id){return document.querySelector('.card[data-id="'+id+'"]');}
+document.querySelectorAll('.btn-check').forEach(b=>b.addEventListener('click',()=>evaluateCard(getCard(b.dataset.card))));
+document.querySelectorAll('.btn-resetcard').forEach(b=>b.addEventListener('click',()=>resetCard(getCard(b.dataset.card))));
+document.querySelectorAll('.btn-showanswers').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const card=getCard(b.dataset.card);
+    if(card.classList.contains('show-answers')){
+      hideAnswers(card);
+      b.classList.remove('active');
+      b.textContent='👁 Show answers';
+    }else{
+      showAnswers(card);
+      b.classList.add('active');
+      b.textContent='👁 Hide answers';
+    }
+  });
+});
+
+const banner=document.getElementById('resultBanner');
+document.getElementById('checkBtn').addEventListener('click',()=>{
+  let c=0,t=0;
+  document.querySelectorAll('.card[data-task]').forEach(card=>{
+    evaluateCard(card);
+    c+=cardResults[card.dataset.id].correct;t+=cardResults[card.dataset.id].total;
+  });
+  const pct=t?Math.round(c/t*100):0;
+  banner.className='result-banner show '+(pct>=90?'excellent':pct>=60?'good':'try-again');
+  banner.innerHTML=pct>=90?'🎉 Excellent! '+c+'/'+t+' — no nepotism needed, pure talent!'
+    :pct>=60?'👍 Good job! '+c+'/'+t+' — use "Show answers" to see the correct ones.'
+    :'💪 Keep going! '+c+'/'+t+' — use "Show answers" to check the correct ones.';
+  banner.scrollIntoView({behavior:'smooth',block:'center'});
+});
+const showAllBtn=document.getElementById('showAllBtn');
+const showAllLbl=showAllBtn.querySelector('.lbl');
+showAllBtn.addEventListener('click',()=>{
+  const anyShown=[...document.querySelectorAll('.card.show-answers')].length>0;
+  document.querySelectorAll('.card[data-task]').forEach(card=>{
+    const btn=card.querySelector('.btn-showanswers');
+    if(anyShown){
+      hideAnswers(card);
+      if(btn){btn.classList.remove('active');btn.textContent='👁 Show answers';}
+    }else{
+      showAnswers(card);
+      if(btn){btn.classList.add('active');btn.textContent='👁 Hide answers';}
+    }
+  });
+  if(anyShown){showAllBtn.classList.remove('active');showAllLbl.textContent='Show all answers';}
+  else{showAllBtn.classList.add('active');showAllLbl.textContent='Hide all answers';}
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Reset all answers?'))return;
+  document.querySelectorAll('.card[data-task]').forEach(resetCard);
+  banner.className='result-banner';
+  showAllBtn.classList.remove('active');
+  showAllLbl.textContent='Show all answers';
+});
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+}));
+
+/* ==== АВТО-РАСШИРЕНИЕ ВСЕХ ПОЛЕЙ ВВОДА ==== */
+function sizeHintInput(inp){
+  const len=(inp.value||'').length;
+  inp.style.width=Math.max(9,len+2)+'ch';
+}
+function sizeBlankInput(inp){
+  const len=(inp.value||'').length;
+  inp.style.width=Math.max(6,len+2)+'ch';
+}
+function sizeAllInputs(){
+  document.querySelectorAll('.hint-input input').forEach(sizeHintInput);
+  document.querySelectorAll('input.blank').forEach(sizeBlankInput);
+}
+document.addEventListener('input',e=>{
+  if(e.target&&e.target.matches){
+    if(e.target.matches('.hint-input input'))sizeHintInput(e.target);
+    else if(e.target.matches('input.blank'))sizeBlankInput(e.target);
+  }
+});
+window.addEventListener('load',sizeAllInputs);
+sizeAllInputs();
+document.querySelectorAll('.btn-resetcard, #resetBtn').forEach(b=>b.addEventListener('click',()=>setTimeout(sizeAllInputs,0)));
+</script>
+</body>
+</html>
