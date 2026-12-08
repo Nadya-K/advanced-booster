@@ -1292,6 +1292,307 @@ document.addEventListener('input',e=>{
 window.addEventListener('load',sizeAllInputs);
 sizeAllInputs();
 document.querySelectorAll('.btn-resetcard, #resetBtn').forEach(b=>b.addEventListener('click',()=>setTimeout(sizeAllInputs,0)));
+
+// ===== СОХРАНЕНИЕ ПРОГРЕССА В LOCALSTORAGE =====
+const STORAGE_KEY = 'lesson-progress-' + window.location.pathname;
+
+function saveProgress() {
+  const state = {
+    cards: {},
+    globalScore: { c: 0, t: 0 }
+  };
+  
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const cardId = card.dataset.id;
+    const task = card.dataset.task;
+    state.cards[cardId] = { task, data: {} };
+    
+    if (task === 'dragfill') {
+      const chips = [];
+      card.querySelectorAll('.dz[data-answer]').forEach(dz => {
+        const chip = dz.querySelector('.chip');
+        if (chip) {
+          chips.push({ answer: dz.dataset.answer, word: chip.dataset.word });
+        }
+      });
+      state.cards[cardId].data.chips = chips;
+    }
+    
+    if (task === 'match') {
+      const matches = [];
+      card.querySelectorAll('.match-target[data-answer]').forEach(mt => {
+        const label = mt.querySelector('.matched-label');
+        if (label && label.dataset.word) {
+          matches.push({ answer: mt.dataset.answer, word: label.dataset.word });
+        }
+      });
+      state.cards[cardId].data.matches = matches;
+    }
+    
+    if (task === 'colsort') {
+      const cols = [];
+      card.querySelectorAll('.col-zone[data-answer]').forEach(zone => {
+        const chips = [...zone.querySelectorAll('.col-items .chip')].map(c => c.dataset.word);
+        cols.push({ answer: zone.dataset.answer, chips });
+      });
+      state.cards[cardId].data.cols = cols;
+    }
+    
+    if (task === 'wordorder') {
+      const orders = [];
+      card.querySelectorAll('.wordorder').forEach(wo => {
+        const chips = [...wo.querySelectorAll('.wo-target .chip')].map(c => c.dataset.word);
+        orders.push({ answer: wo.dataset.answer, chips });
+      });
+      state.cards[cardId].data.orders = orders;
+    }
+    
+    if (task === 'typehint') {
+      const inputs = [];
+      card.querySelectorAll('.hint-input input[data-answer]').forEach(inp => {
+        inputs.push({ answer: inp.dataset.answer, value: inp.value });
+      });
+      state.cards[cardId].data.inputs = inputs;
+    }
+    
+    if (task === 'typeblank') {
+      const inputs = [];
+      card.querySelectorAll('input.blank[data-answer]').forEach(inp => {
+        inputs.push({ answer: inp.dataset.answer, value: inp.value });
+      });
+      state.cards[cardId].data.inputs = inputs;
+    }
+    
+    if (task === 'radio') {
+      const selections = [];
+      card.querySelectorAll('.dz-radio[data-answer]').forEach(dz => {
+        if (dz.dataset.selected) {
+          selections.push({ answer: dz.dataset.answer, selected: dz.dataset.selected });
+        }
+      });
+      state.cards[cardId].data.selections = selections;
+    }
+    
+    if (task === 'select') {
+      const selections = [];
+      card.querySelectorAll('.select-wrap select[data-answer]').forEach(sel => {
+        selections.push({ answer: sel.dataset.answer, value: sel.value });
+      });
+      state.cards[cardId].data.selections = selections;
+    }
+  });
+  
+  let c = 0, t = 0;
+  Object.values(cardResults).forEach(r => { c += r.correct; t += r.total; });
+  state.globalScore = { c, t };
+  
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn('Could not save progress:', e);
+  }
+}
+
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    
+    const state = JSON.parse(saved);
+    
+    Object.entries(state.cards).forEach(([cardId, cardState]) => {
+      const card = document.querySelector(`.card[data-id="${cardId}"]`);
+      if (!card) return;
+      
+      const task = cardState.task;
+      const data = cardState.data;
+      
+      if (task === 'dragfill' && data.chips) {
+        data.chips.forEach(({ answer, word }) => {
+          const dz = card.querySelector(`.dz[data-answer="${answer}"]`);
+          const bank = card.querySelector('.bank');
+          if (dz && bank) {
+            const chip = bank.querySelector(`.chip[data-word="${word}"]`);
+            if (chip) {
+              placeChip(dz, chip);
+            }
+          }
+        });
+      }
+      
+      if (task === 'match' && data.matches) {
+        data.matches.forEach(({ answer, word }) => {
+          const mt = card.querySelector(`.match-target[data-answer="${answer}"]`);
+          const item = card.querySelector(`.match-item[data-word="${word}"]`);
+          if (mt && item && !item.classList.contains('matched')) {
+            assignMatch(mt, item);
+          }
+        });
+      }
+      
+      if (task === 'colsort' && data.cols) {
+        data.cols.forEach(({ answer, chips }) => {
+          const zone = card.querySelector(`.col-zone[data-answer="${answer}"]`);
+          const bank = card.querySelector('.bank');
+          if (zone && bank) {
+            chips.forEach(word => {
+              const chip = bank.querySelector(`.chip[data-word="${word}"]`);
+              if (chip) {
+                placeColChip(zone, chip);
+              }
+            });
+          }
+        });
+      }
+      
+      if (task === 'wordorder' && data.orders) {
+        data.orders.forEach(({ answer, chips }) => {
+          const wo = card.querySelector(`.wordorder[data-answer="${answer}"]`);
+          if (wo) {
+            chips.forEach(word => {
+              const chip = wo.querySelector(`.chip[data-word="${word}"]`);
+              const target = wo.querySelector('.wo-target');
+              if (chip && target) {
+                target.appendChild(chip);
+                chip.innerHTML = chip.dataset.word;
+              }
+            });
+          }
+        });
+      }
+      
+      if (task === 'typehint' && data.inputs) {
+        data.inputs.forEach(({ answer, value }) => {
+          const inp = card.querySelector(`.hint-input input[data-answer="${answer}"]`);
+          if (inp) {
+            inp.value = value;
+            sizeHintInput(inp);
+          }
+        });
+      }
+      
+      if (task === 'typeblank' && data.inputs) {
+        data.inputs.forEach(({ answer, value }) => {
+          const inp = card.querySelector(`input.blank[data-answer="${answer}"]`);
+          if (inp) {
+            inp.value = value;
+            sizeBlankInput(inp);
+          }
+        });
+      }
+      
+      if (task === 'radio' && data.selections) {
+        data.selections.forEach(({ answer, selected }) => {
+          const dz = card.querySelector(`.dz-radio[data-answer="${answer}"]`);
+          const sent = dz?.closest('.sentence');
+          if (sent) {
+            const opt = sent.querySelector(`.option[data-value="${selected}"]`);
+            if (opt) {
+              opt.classList.add('selected');
+              dz.dataset.selected = selected;
+            }
+          }
+        });
+      }
+      
+      if (task === 'select' && data.selections) {
+        data.selections.forEach(({ answer, value }) => {
+          const sel = card.querySelector(`.select-wrap select[data-answer="${answer}"]`);
+          if (sel) {
+            sel.value = value;
+          }
+        });
+      }
+    });
+    
+    if (state.globalScore) {
+      cardResults = {};
+      document.querySelectorAll('.card[data-task]').forEach(card => {
+        evaluateCard(card);
+      });
+    }
+  } catch (e) {
+    console.warn('Could not load progress:', e);
+  }
+}
+
+// Сохранять прогресс при каждом действии
+const originalEvaluateCard = evaluateCard;
+evaluateCard = function(card) {
+  originalEvaluateCard(card);
+  saveProgress();
+};
+
+const originalPlaceChip = placeChip;
+placeChip = function(dz, chip) {
+  originalPlaceChip(dz, chip);
+  saveProgress();
+};
+
+const originalPlaceColChip = placeColChip;
+placeColChip = function(zone, chip) {
+  originalPlaceColChip(zone, chip);
+  saveProgress();
+};
+
+const originalAssignMatch = assignMatch;
+assignMatch = function(mt, item) {
+  originalAssignMatch(mt, item);
+  saveProgress();
+};
+
+const originalUnmatch = unmatch;
+unmatch = function(mt) {
+  originalUnmatch(mt);
+  saveProgress();
+};
+
+const originalReturnChip = returnChip;
+returnChip = function(chip, sourceZone) {
+  originalReturnChip(chip, sourceZone);
+  saveProgress();
+};
+
+// Сохранять при вводе текста
+document.addEventListener('input', e => {
+  if (e.target.matches('.hint-input input') || e.target.matches('input.blank')) {
+    saveProgress();
+  }
+});
+
+// Сохранять при клике на опции (radio/select)
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('option')) {
+    setTimeout(saveProgress, 0);
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.matches('.select-wrap select')) {
+    saveProgress();
+  }
+});
+
+// Загрузить прогресс при открытии страницы
+window.addEventListener('load', () => {
+  loadProgress();
+});
+
+// Очистить прогресс при сбросе
+const originalResetCard = resetCard;
+resetCard = function(card) {
+  originalResetCard(card);
+  saveProgress();
+};
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  setTimeout(() => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+  }, 100);
+});
+
 </script>
 </body>
 </html>
