@@ -1304,6 +1304,185 @@ function checkStreamStatus() {
 }
 checkStreamStatus();
 setInterval(checkStreamStatus, 60 * 60 * 1000);
+
+/* ==== AUTO-SAVE LESSON PROGRESS IN THIS BROWSER ==== */
+const progressStorageKey = 'advancedBoosterProgress:' + location.pathname;
+let isRestoringProgress = false;
+let progressSaveTimer = null;
+
+function collectLessonProgress() {
+  const cards = {};
+
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const chipPositions = [...card.querySelectorAll('.chip[data-word]')].map((chip, index) => {
+      const parent = chip.parentElement;
+      let parentType = null;
+      let parentIndex = -1;
+
+      for (const selector of ['.dz', '.bank', '.wo-target', '.wo-bank']) {
+        if (parent.matches(selector)) {
+          parentType = selector;
+          parentIndex = [...card.querySelectorAll(selector)].indexOf(parent);
+          break;
+        }
+      }
+
+      return { word: chip.dataset.word, parentType, parentIndex };
+    });
+
+    cards[card.dataset.id] = {
+      chips: chipPositions,
+      matches: [...card.querySelectorAll('.match-target .matched-label')]
+        .map(label => label.dataset.word || ''),
+      inputs: [...card.querySelectorAll('input, textarea, select')].map(el => ({
+        value: el.value,
+        checked: el.type === 'checkbox' || el.type === 'radio' ? el.checked : undefined
+      })),
+      radioSelections: [...card.querySelectorAll('.dz-radio')].map(el => el.dataset.selected || ''),
+      checked: Object.prototype.hasOwnProperty.call(cardResults, card.dataset.id),
+      showAnswers: card.classList.contains('show-answers')
+    };
+  });
+
+  return {
+    cards,
+    textareas: [...document.querySelectorAll('textarea')].map(el => el.value),
+    showAll: showAllBtn.classList.contains('active'),
+    banner: { className: banner.className, html: banner.innerHTML }
+  };
+}
+
+function saveLessonProgress() {
+  if (isRestoringProgress) return;
+  clearTimeout(progressSaveTimer);
+  progressSaveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(progressStorageKey, JSON.stringify(collectLessonProgress()));
+    } catch (error) {
+      console.warn('Lesson progress could not be saved:', error);
+    }
+  }, 150);
+}
+
+function restoreLessonProgress() {
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(progressStorageKey) || 'null');
+  } catch (error) {
+    return;
+  }
+  if (!saved) return;
+
+  isRestoringProgress = true;
+  try {
+    document.querySelectorAll('.card[data-id]').forEach(card => {
+      const data = saved.cards && saved.cards[card.dataset.id];
+      if (!data) return;
+
+      // Restore text fields and dropdowns.
+      const controls = [...card.querySelectorAll('input, textarea, select')];
+      (data.inputs || []).forEach((item, index) => {
+        const control = controls[index];
+        if (!control) return;
+        control.value = typeof item === 'object' ? item.value : item;
+        if (typeof item === 'object' && item.checked !== undefined) control.checked = item.checked;
+      });
+
+      // Restore the positions of draggable words.
+      const chips = [...card.querySelectorAll('.chip[data-word]')];
+      (data.chips || []).forEach(item => {
+        const chip = chips.find(el => el.dataset.word === item.word);
+        if (!chip || !item.parentType || item.parentIndex < 0) return;
+        const parents = [...card.querySelectorAll(item.parentType)];
+        const parent = parents[item.parentIndex];
+        if (!parent) return;
+        parent.appendChild(chip);
+        chip.innerHTML = chip.dataset.word;
+        chip.classList.remove('correct', 'incorrect', 'selected');
+        chip.style.display = '';
+      });
+
+      // Restore matching exercises.
+      (data.matches || []).forEach((word, index) => {
+        if (!word) return;
+        const target = card.querySelectorAll('.match-target')[index];
+        const item = [...card.querySelectorAll('.match-item')]
+          .find(el => el.dataset.word === word);
+        if (target && item) assignMatch(target, item);
+      });
+
+      // Restore selected multiple-choice answers.
+      (data.radioSelections || []).forEach((value, index) => {
+        if (!value) return;
+        const dz = card.querySelectorAll('.dz-radio')[index];
+        if (!dz) return;
+        dz.dataset.selected = value;
+        const option = dz.closest('.sentence')?.querySelector('.option[data-value="' + CSS.escape(value) + '"]');
+        if (option) option.classList.add('selected');
+      });
+
+      if (data.checked) evaluateCard(card);
+      if (data.showAnswers) {
+        showAnswers(card);
+        const button = card.querySelector('.btn-showanswers');
+        if (button) {
+          button.classList.add('active');
+          button.textContent = '👁 Hide answers';
+        }
+      }
+    });
+
+    // Restore written responses, including optional response boxes.
+    const textareas = [...document.querySelectorAll('textarea')];
+    (saved.textareas || []).forEach((value, index) => {
+      if (textareas[index]) textareas[index].value = value;
+    });
+
+    if (saved.showAll) {
+      showAllBtn.classList.add('active');
+      showAllLbl.textContent = 'Hide all answers';
+    } else {
+      showAllBtn.classList.remove('active');
+      showAllLbl.textContent = 'Show all answers';
+    }
+
+    if (saved.banner) {
+      banner.className = saved.banner.className || 'result-banner';
+      banner.innerHTML = saved.banner.html || '';
+    }
+
+    updateGlobal();
+    sizeAllInputs();
+  } finally {
+    isRestoringProgress = false;
+  }
+}
+
+// Save after typing, selecting, dragging, checking, revealing, or resetting.
+document.addEventListener('input', saveLessonProgress);
+document.addEventListener('change', saveLessonProgress);
+document.addEventListener('click', () => setTimeout(saveLessonProgress, 0));
+
+// DOM changes also catch drag-and-drop operations and programmatic updates.
+const lessonProgressObserver = new MutationObserver(saveLessonProgress);
+lessonProgressObserver.observe(document.body, {
+  subtree: true,
+  childList: true,
+  characterData: true,
+  attributes: true,
+  attributeFilter: ['class', 'style', 'value', 'data-selected', 'data-word']
+});
+
+// Restore only after all lesson functions and controls have been initialized.
+restoreLessonProgress();
+window.addEventListener('beforeunload', saveLessonProgress);
+
+// Reset all also removes the saved copy from this browser.
+document.getElementById('resetBtn').addEventListener('click', () => {
+  setTimeout(() => {
+    try { localStorage.removeItem(progressStorageKey); } catch (error) {}
+  }, 300);
+});
 </script>
 </body>
 </html>
