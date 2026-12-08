@@ -1581,6 +1581,9 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
   banner.className='result-banner';
   showAllBtn.classList.remove('active');
   showAllLbl.textContent='Show all answers';
+try {
+  localStorage.removeItem(progressStorageKey);
+} catch (error) {}
 });
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
@@ -1611,6 +1614,204 @@ document.addEventListener('input',e=>{
 window.addEventListener('load',sizeAllInputs);
 sizeAllInputs();
 document.querySelectorAll('.btn-resetcard, #resetBtn').forEach(b=>b.addEventListener('click',()=>setTimeout(sizeAllInputs,0)));
+
+
+/* ==== СОХРАНЕНИЕ ПРОГРЕССА В БРАУЗЕРЕ ==== */
+
+// У каждой страницы будет своё хранилище
+const progressStorageKey = 'advancedBoosterProgress:' + location.pathname;
+
+
+// Собираем текущее состояние страницы
+function collectProgress() {
+  const cards = {};
+
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    // Запоминаем расположение слов в упражнениях
+    const chips = [...card.querySelectorAll('.chip[data-word]')].map(chip => {
+      const parent = chip.parentElement;
+      const type = ['dz', 'wo-target', 'bank', 'wo-bank']
+        .find(cls => parent.classList.contains(cls));
+
+      const targets = [...card.querySelectorAll('.' + (type || 'bank'))];
+
+      return {
+        word: chip.dataset.word,
+        parentType: type || 'bank',
+        parentIndex: Math.max(0, targets.indexOf(parent))
+      };
+    });
+
+    // Запоминаем ответы в упражнениях на соответствие
+    const matches = [...card.querySelectorAll('.match-target')].map(target => {
+      const label = target.querySelector('.matched-label');
+      return label?.dataset.word || '';
+    });
+
+    cards[card.dataset.id] = {
+      chips,
+      matches,
+
+      // Запоминаем введённые ответы и выбранные варианты
+      inputs: [...card.querySelectorAll('input, textarea, select')]
+        .map(el => el.value),
+
+      // Проверено ли упражнение
+      checked: !!cardResults[card.dataset.id],
+
+      // Были ли показаны правильные ответы
+      showAnswers: card.classList.contains('show-answers')
+    };
+  });
+
+  return {
+    cards,
+
+    // Запоминаем текст в полях вне карточек
+    textareas: [...document.querySelectorAll('textarea:not(.card textarea)')]
+      .map(el => el.value),
+
+    // Запоминаем состояние кнопки показа всех ответов
+    showAll: showAllBtn.classList.contains('active')
+  };
+}
+
+
+// Сохраняем прогресс в localStorage
+let saveProgressTimer;
+
+function saveProgress() {
+  clearTimeout(saveProgressTimer);
+
+  saveProgressTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(
+        progressStorageKey,
+        JSON.stringify(collectProgress())
+      );
+    } catch (error) {
+      console.warn('Could not save lesson progress:', error);
+    }
+  }, 120);
+}
+
+
+// Восстанавливаем сохранённый прогресс
+function restoreProgress() {
+  let saved;
+
+  try {
+    saved = JSON.parse(
+      localStorage.getItem(progressStorageKey) || 'null'
+    );
+  } catch (error) {
+    return;
+  }
+
+  if (!saved) return;
+
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const data = saved.cards?.[card.dataset.id];
+    if (!data) return;
+
+    // Восстанавливаем расположение слов
+    (data.chips || []).forEach(item => {
+      const chip = [...card.querySelectorAll('.chip[data-word]')]
+        .find(el => el.dataset.word === item.word);
+
+      if (!chip) return;
+
+      const targets = [...card.querySelectorAll('.' + item.parentType)];
+      const parent = targets[item.parentIndex];
+
+      if (parent) {
+        parent.appendChild(chip);
+        chip.innerHTML = chip.dataset.word;
+        chip.style.display = '';
+      }
+    });
+
+    // Восстанавливаем ответы на соответствие
+    (data.matches || []).forEach((word, index) => {
+      if (!word) return;
+
+      const target = card.querySelectorAll('.match-target')[index];
+
+      const item = [...card.querySelectorAll('.match-item')]
+        .find(el => el.dataset.word === word);
+
+      if (target && item) assignMatch(target, item);
+    });
+
+    // Восстанавливаем введённые ответы и выбранные варианты
+    const controls = [...card.querySelectorAll('input, textarea, select')];
+
+    (data.inputs || []).forEach((value, index) => {
+      if (controls[index]) controls[index].value = value;
+    });
+
+    // Восстанавливаем проверку упражнения
+    if (data.checked) evaluateCard(card);
+
+    // Восстанавливаем показ правильных ответов
+    if (data.showAnswers) {
+      showAnswers(card);
+
+      const button = card.querySelector('.btn-showanswers');
+
+      if (button) {
+        button.classList.add('active');
+        button.textContent = '👁 Hide answers';
+      }
+    }
+  });
+
+  // Восстанавливаем текст в полях вне карточек
+  const textareas = [
+    ...document.querySelectorAll('textarea:not(.card textarea)')
+  ];
+
+  (saved.textareas || []).forEach((value, index) => {
+    if (textareas[index]) textareas[index].value = value;
+  });
+
+  if (saved.showAll) {
+    showAllBtn.classList.add('active');
+    showAllLbl.textContent = 'Hide all answers';
+  }
+
+  updateGlobal();
+  sizeAllInputs();
+}
+
+
+// Автоматическое сохранение при вводе текста и выборе вариантов
+document.addEventListener('input', saveProgress);
+document.addEventListener('change', saveProgress);
+
+
+// Отслеживаем перетаскивание слов, проверку и показ ответов
+const progressObserver = new MutationObserver(saveProgress);
+
+document.querySelectorAll('.card[data-id]').forEach(card => {
+  progressObserver.observe(card, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ['class', 'style', 'value', 'data-word']
+  });
+});
+
+
+// Восстанавливаем прогресс при открытии страницы
+restoreProgress();
+
+
+// Дополнительно сохраняем данные перед закрытием страницы
+window.addEventListener('beforeunload', saveProgress);
+
+
 </script>
 </body>
 </html>
