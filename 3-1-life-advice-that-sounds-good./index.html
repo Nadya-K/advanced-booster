@@ -283,7 +283,7 @@
       <path d="M152 132 L138 150 L152 150"/><path d="M188 132 L202 150 L188 150"/><path d="M148 158 q11 10 22 0 q11 10 22 0"/>
     </g>
     <path id="fArc" d="M100 152 A78 78 0 0 0 240 152" fill="none"/>
-    <text fill="#ffffff" font-size="19" font-weight="700" letter-spacing="1" font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text fill="#ffffff" font-size="17" font-weight="700" letter-spacing="1" font-family="Inter, Segoe UI, Arial, sans-serif">
       <textPath href="#fArc" startOffset="50%" text-anchor="middle">Advanced Booster</textPath>
     </text>
     <g fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="29">
@@ -370,6 +370,7 @@
       </div>
       <div class="links" style="margin:0;">
         <a class="pur" href="https://drive.google.com/file/d/1sAZZPY5rVz3atOnjr67xTiwjzaV2_EIH/preview" target="_blank">🎬 Open the video in a new tab</a>
+        <a class="alt" href="https://www.youtube.com/watch?v=Uiz2XSNUPec" target="_blank">▶ Watch on YouTube</a>
       </div>
     </div>
     <div class="card">
@@ -429,7 +430,7 @@
 
     <div class="card" data-task="dragfill" data-id="v3-3">
       <h3>3.3 Fill in the gaps</h3>
-      <div class="instruction">💡 Drag each phrase from the bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
+      <div class="instruction">💡 Drag each phrase from the word bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
       <div class="bank">
         <div class="chip" data-word="a sweet spot">a sweet spot</div>
         <div class="chip" data-word="intricately thought out">intricately thought out</div>
@@ -504,7 +505,7 @@
 
     <div class="card" data-task="dragfill" data-id="v3-5">
       <h3>3.5 Fill in the gaps</h3>
-      <div class="instruction">💡 Drag each word from the bank into the correct gap (or tap the word, then tap the gap). Click × on a chip to return it.</div>
+      <div class="instruction">💡 Drag each word from the word bank into the correct gap (or tap the word, then tap the gap). Click × on a chip to return it.</div>
       <div class="bank">
         <div class="chip" data-word="meticulously">meticulously</div>
         <div class="chip" data-word="game">game</div>
@@ -624,7 +625,7 @@
 
     <div class="card" data-task="dragfill" data-id="r4-2">
       <h3>4.2 Complete the dialogue between a mentor (A) and a mentee (B)</h3>
-      <div class="instruction">💡 Drag each phrase from the bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
+      <div class="instruction">💡 Drag each phrase from the word bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
       <div class="bank">
         <div class="chip" data-word="it's meticulously designed">it's meticulously designed</div>
         <div class="chip" data-word="give that a shot">give that a shot</div>
@@ -654,7 +655,7 @@
 
     <div class="card" data-task="dragfill" data-id="r4-3">
       <h3>4.3 Fill in the gaps</h3>
-      <div class="instruction">💡 Drag each word from the bank into the correct gap (or tap the word, then tap the gap). Click × on a chip to return it.</div>
+      <div class="instruction">💡 Drag each word from the word bank into the correct gap (or tap the word, then tap the gap). Click × on a chip to return it.</div>
       <div class="bank">
         <div class="chip" data-word="orbit">orbit</div>
         <div class="chip" data-word="bleak">bleak</div>
@@ -1086,6 +1087,7 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
   banner.className='result-banner';
   showAllBtn.classList.remove('active');
   showAllLbl.textContent='Show all answers';
+  try { localStorage.removeItem(progressStorageKey); } catch (error) {}
 });
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
@@ -1114,6 +1116,187 @@ document.addEventListener('input',e=>{
 window.addEventListener('load',sizeAllInputs);
 sizeAllInputs();
 document.querySelectorAll('.btn-resetcard, #resetBtn').forEach(b=>b.addEventListener('click',()=>setTimeout(sizeAllInputs,0)));
+
+/* ==== СОХРАНЕНИЕ ПРОГРЕССА В БРАУЗЕРЕ ==== */
+const progressStorageKey = 'advancedBoosterProgress:' + location.pathname;
+
+function collectProgress() {
+  const cards = {};
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const task = card.dataset.task;
+    const data = {};
+
+    // Чипы (dragfill / colsort / wordorder / match — все через .chip[data-word])
+    const chips = [...card.querySelectorAll('.chip[data-word]')].map(chip => {
+      const parent = chip.parentElement;
+      const type = ['dz', 'set-dz', 'col-items', 'wo-target', 'bank', 'wo-bank']
+        .find(cls => parent.classList.contains(cls));
+      const targets = [...card.querySelectorAll('.' + (type || 'bank'))];
+      return {
+        word: chip.dataset.word,
+        parentType: type || 'bank',
+        parentIndex: Math.max(0, targets.indexOf(parent))
+      };
+    });
+    if (chips.length) data.chips = chips;
+
+    // Match (collocations / halves)
+    const matches = [...card.querySelectorAll('.match-target')].map(target => {
+      const label = target.querySelector('.matched-label');
+      return label?.dataset.word || '';
+    });
+    if (matches.some(Boolean)) data.matches = matches;
+
+    // PicMatch (картинка + слово)
+    const pics = [...card.querySelectorAll('.pic-match-item')].map(pm => {
+      const label = pm.querySelector('.pic-label');
+      return label?.dataset.word || '';
+    });
+    if (pics.some(Boolean)) data.pics = pics;
+
+    // Radio
+    const radios = [...card.querySelectorAll('.dz-radio')].map(dz => dz.dataset.selected || '');
+    if (radios.some(Boolean)) data.radios = radios;
+
+    // Select / input / textarea
+    const inputs = [...card.querySelectorAll('input, textarea, select')].map(el => el.value);
+    if (inputs.some(v => v !== '')) data.inputs = inputs;
+
+    data.checked = !!cardResults[card.dataset.id];
+    data.showAnswers = card.classList.contains('show-answers');
+
+    cards[card.dataset.id] = data;
+  });
+
+  return {
+    cards,
+    textareas: [...document.querySelectorAll('textarea:not(.card textarea)')].map(el => el.value),
+    showAll: typeof showAllBtn !== 'undefined' ? showAllBtn.classList.contains('active') : false
+  };
+}
+
+let saveProgressTimer;
+function saveProgress() {
+  clearTimeout(saveProgressTimer);
+  saveProgressTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(progressStorageKey, JSON.stringify(collectProgress()));
+    } catch (e) {
+      console.warn('Could not save lesson progress:', e);
+    }
+  }, 120);
+}
+
+function restoreProgress() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(progressStorageKey) || 'null'); }
+  catch (e) { return; }
+  if (!saved) return;
+
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const data = saved.cards?.[card.dataset.id];
+    if (!data) return;
+
+    // 1. Чипы (dragfill / setfill / wordorder / colsort)
+    (data.chips || []).forEach(item => {
+      const chip = [...card.querySelectorAll('.chip[data-word]')]
+        .find(el => el.dataset.word === item.word);
+      if (!chip) return;
+      const targets = [...card.querySelectorAll('.' + item.parentType)];
+      const parent = targets[item.parentIndex];
+      if (parent) {
+        parent.appendChild(chip);
+        chip.innerHTML = (item.parentType === 'dz' || item.parentType === 'set-dz')
+          ? chip.dataset.word + ' <span class="remove">×</span>'
+          : chip.dataset.word;
+        chip.style.display = '';
+      }
+    });
+
+    // 2. Match (text)
+    (data.matches || []).forEach((word, index) => {
+      if (!word) return;
+      const target = card.querySelectorAll('.match-target')[index];
+      const item = [...card.querySelectorAll('.match-item')]
+        .find(el => el.dataset.word === word && !el.classList.contains('matched'));
+      if (target && item && typeof assignMatch === 'function') assignMatch(target, item);
+    });
+
+    // 3. PicMatch
+    (data.pics || []).forEach((word, index) => {
+      if (!word) return;
+      const pm = card.querySelectorAll('.pic-match-item')[index];
+      if (!pm) return;
+      const item = [...card.querySelectorAll('.bank .chip[data-word]')]
+        .find(el => el.dataset.word === word && !el.classList.contains('matched'));
+      if (item) {
+        const label = pm.querySelector('.pic-label');
+        label.dataset.word = item.dataset.word;
+        label.innerHTML = '<span class="user-word">' + item.dataset.word + '</span>';
+        pm.classList.add('filled');
+        item.classList.add('matched');
+        item.style.display = 'none';
+      }
+    });
+
+    // 4. Radio
+    (data.radios || []).forEach((selected, index) => {
+      if (!selected) return;
+      const dz = card.querySelectorAll('.dz-radio')[index];
+      if (!dz) return;
+      const sent = dz.closest('.sentence');
+      if (sent) {
+        sent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        const opt = sent.querySelector('.option[data-value="' + CSS.escape(selected) + '"]');
+        if (opt) { opt.classList.add('selected'); dz.dataset.selected = selected; }
+      }
+    });
+
+    // 5. Inputs / selects / textareas внутри карточки
+    const controls = [...card.querySelectorAll('input, textarea, select')];
+    (data.inputs || []).forEach((value, index) => {
+      if (controls[index] && value) controls[index].value = value;
+    });
+
+    // 6. Проверка и показ ответов
+    if (data.checked && typeof evaluateCard === 'function') evaluateCard(card);
+    if (data.showAnswers && typeof showAnswers === 'function') {
+      showAnswers(card);
+      const button = card.querySelector('.btn-showanswers');
+      if (button) { button.classList.add('active'); button.textContent = '👁 Hide answers'; }
+    }
+  });
+
+  // Textareas вне карточек
+  const textareas = [...document.querySelectorAll('textarea:not(.card textarea)')];
+  (saved.textareas || []).forEach((value, index) => {
+    if (textareas[index] && value) textareas[index].value = value;
+  });
+
+  if (saved.showAll && typeof showAllBtn !== 'undefined') {
+    showAllBtn.classList.add('active');
+    if (typeof showAllLbl !== 'undefined') showAllLbl.textContent = 'Hide all answers';
+  }
+
+  if (typeof updateGlobal === 'function') updateGlobal();
+  if (typeof sizeAllInputs === 'function') sizeAllInputs();
+}
+
+// Автосохранение
+document.addEventListener('input', saveProgress);
+document.addEventListener('change', saveProgress);
+
+const progressObserver = new MutationObserver(saveProgress);
+document.querySelectorAll('.card[data-id]').forEach(card => {
+  progressObserver.observe(card, {
+    subtree: true, childList: true, characterData: true, attributes: true,
+    attributeFilter: ['class', 'style', 'value', 'data-word', 'data-selected']
+  });
+});
+
+restoreProgress();
+window.addEventListener('beforeunload', saveProgress);
+
 </script>
 </body>
 </html>
