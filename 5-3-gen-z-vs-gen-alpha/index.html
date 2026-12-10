@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gen Z vs Gen Alpha — Interactive Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7c6bb8; --purple-dark: #5f4fa1; --purple-light: #e3def5;
+    --teal: #3f9d9a; --teal-dark: #2d7c79; --teal-light: #d4ebea;
+    --coral: #e8705f; --coral-dark: #c55444; --coral-light: #fae0dc;
+    --ink: #2b2b3a; --soft: #f4f6f9; --bg: #f8f9fc;
+    --success: #5cb85c; --error: #d9534f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', 'Segoe UI', -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; padding-bottom: 150px; -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal); text-decoration: none; }
+
+  .header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(124,107,184,0.1); padding: 12px 24px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 20px rgba(124,107,184,0.04); }
+  .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .brand .logo { width: 44px; height: 44px; }
+  .brand .brand-text { line-height: 1.2; }
+  .brand .brand-text b { display: block; color: var(--purple); font-size: 18px; font-weight: 800; }
+  .brand .brand-text span { display: block; color: var(--teal); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; flex: 1 1 auto; }
+  .nav a { padding: 6px 14px; border-radius: 999px; background: var(--soft); color: var(--purple); font-weight: 600; font-size: 13px; transition: all 0.2s ease; white-space: nowrap; }
+  .nav a:hover { background: var(--purple); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,107,184,0.2); }
+  .nav a.links-btn { background: var(--teal-light); color: var(--teal-dark); }
+  .nav a.links-btn:hover { background: var(--teal); color: #fff; }
+  .progress-wrap { display: flex; align-items: center; gap: 12px; flex-shrink: 0; margin-left: auto; }
+  .progress-bar { width: 140px; height: 8px; background: var(--purple-light); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--teal)); width: 0%; transition: width 0.5s ease; }
+  .score-badge { background: var(--purple); color: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+  .cover-wrap { padding: 24px 24px 12px; }
+  .cover-card { max-width: 880px; margin: 0 auto; background: #fff; border-radius: 24px; overflow: hidden; border: 1px solid rgba(124,107,184,0.08); box-shadow: 0 12px 40px rgba(124,107,184,0.08); height: 400px; display: flex; flex-direction: column; }
+  .cover-img { height: 62%; background: #e3def5; flex: 0 0 62%; }
+  .cover-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
+  .cover-text { height: 38%; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 16px 32px; text-align: center; background: #fff; }
+  .cover-brand { color: var(--teal); font-weight: 800; font-size: 14px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .cover-text h1 { color: var(--purple); font-size: 38px; font-weight: 800; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+  .cover-text p { color: #6b7280; font-size: 16px; margin: 0; font-weight: 500; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 24px; }
+  .section { margin-bottom: 48px; scroll-margin-top: 100px; position: relative; }
+  .section-title { font-size: 24px; font-weight: 800; color: var(--purple); margin-bottom: 20px; display: flex; align-items: center; gap: 14px; letter-spacing: -0.02em; }
+  .section-title .num { background: var(--purple); color: #fff; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; flex-shrink: 0; }
+  .section-banner { margin: 16px 0 20px; }
+  .banner, svg.banner { width: 100%; height: auto; display: block; border-radius: 20px; }
+  .instruction { background: var(--teal-light); border-left: 4px solid var(--teal); padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-size: 15px; color: var(--teal-dark); font-weight: 500; }
+
+  .card { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 24px rgba(124,107,184,0.06); margin-bottom: 24px; border: 1px solid rgba(124,107,184,0.08); }
+  .card.warm { border-left: 5px solid var(--coral); }
+  .card h3 { color: var(--teal); font-size: 19px; font-weight: 700; margin-bottom: 16px; }
+  .card.correct { border-color: var(--success); box-shadow: 0 4px 24px rgba(92,184,92,0.1); }
+  .card.incorrect { border-color: var(--error); box-shadow: 0 4px 24px rgba(217,83,79,0.1); }
+  .card-actions { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed rgba(124,107,184,0.2); flex-wrap: wrap; }
+  .btn { padding: 10px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s ease; font-family: inherit; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-small { padding: 8px 16px; font-size: 13.5px; border-radius: 10px; }
+  .btn-check { background: var(--teal); color: #fff; }
+  .btn-check:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(63,157,154,0.3); }
+  .btn-resetcard { background: var(--coral-light); color: var(--coral-dark); }
+  .btn-resetcard:hover { background: var(--coral); color: #fff; transform: translateY(-2px); }
+  .btn-showanswers { background: var(--soft); color: var(--purple); border: 1px solid rgba(124,107,184,0.15); }
+  .btn-showanswers:hover { background: var(--purple-light); transform: translateY(-2px); }
+  .btn-showanswers.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .card-score { margin-left: auto; font-weight: 700; font-size: 14px; color: var(--purple); }
+  .card-score.good { color: var(--success); }
+  .card-score.bad { color: var(--error); }
+
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  .links a { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 600; font-size: 14px; transition: all 0.2s ease; }
+  .links a:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(63,157,154,0.25); }
+  .links a.alt { background: var(--coral); }
+  .links a.pur { background: var(--purple); }
+
+  .idea-box { width: 100%; min-height: 120px; border: 2px solid var(--purple-light); border-radius: 14px; padding: 14px 16px; font: inherit; font-size: 15px; outline: none; resize: vertical; background: #fff; color: var(--ink); transition: border-color 0.2s; }
+  .idea-box:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(124,107,184,0.1); }
+
+  /* ВСТРОЕННЫЕ ВИДЕО-ПЛЕЕРЫ */
+  .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid rgba(124,107,184,0.15); background: #101018; box-shadow: 0 6px 24px rgba(124,107,184,0.10); margin: 0 0 12px; }
+  .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
+  @supports not (aspect-ratio: 16 / 9) {
+    .video-frame { height: 0; padding-bottom: 56.25%; }
+  }
+
+  .bank { border: 2px dashed rgba(63,157,154,0.3); background: var(--teal-light); border-radius: 16px; padding: 16px; margin-bottom: 20px; min-height: 70px; display: flex; flex-wrap: wrap; gap: 10px; transition: background 0.2s; }
+  .bank.drag-over { background: #b8e0df; border-style: solid; }
+  .chip { background: #fff; color: var(--teal); border: 1.5px solid var(--teal); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: grab; user-select: none; transition: all 0.2s ease; touch-action: none; box-shadow: 0 2px 8px rgba(63,157,154,0.08); }
+  .chip:hover { background: var(--teal); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(63,157,154,0.2); }
+  .chip.dragging { opacity: 0.4; }
+  .chip.ghost { position: fixed; pointer-events: none; z-index: 1000; box-shadow: 0 8px 24px rgba(0,0,0,0.15); transform: scale(1.05); }
+  .chip.correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .chip.incorrect { background: var(--error); color: #fff; border-color: var(--error); }
+  .chip .remove { margin-left: 6px; cursor: pointer; opacity: 0.65; font-weight: 900; }
+  .chip .remove:hover { opacity: 1; }
+  .chip.selected, .match-item.selected { outline: 3px solid var(--coral); outline-offset: 2px; transform: scale(1.05); box-shadow: 0 4px 12px rgba(232,112,95,0.3); }
+
+  .sentence { padding: 14px 18px; margin-bottom: 12px; background: var(--soft); border-radius: 14px; font-size: 16px; line-height: 1.7; overflow-wrap: break-word; }
+  .dz { display: inline-block; min-width: 110px; min-height: 32px; background: rgba(255,255,255,0.8); border: 2px dashed var(--purple); border-radius: 10px; padding: 2px 10px; margin: 0 4px; vertical-align: middle; transition: all 0.2s ease; position: relative; }
+  .dz.drag-over { background: var(--purple-light); border-style: solid; transform: scale(1.05); }
+  .dz .chip { font-size: 13px; padding: 4px 10px; }
+  .dz.correct { background: #e8f5e8; border-color: var(--success); border-style: solid; }
+  .dz.incorrect { background: #fbe9e7; border-color: var(--error); border-style: solid; }
+
+  .answer-key { display: inline-block; margin-left: 6px; background: var(--success); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; vertical-align: middle; box-shadow: 0 2px 6px rgba(92,184,92,0.3); animation: popIn 0.25s ease; }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+  .match-target .answer-key { margin-left: auto; font-size: 12px; padding: 2px 8px; white-space: normal; text-align: right; }
+  .wordorder .answer-key { display: block; margin: 10px 0 0; white-space: normal; font-size: 14px; }
+
+  .blank { 
+    min-width: 60px; width: auto; border: none; border-bottom: 2px solid var(--teal); background: transparent;
+    font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); outline: none; text-align: center;
+    padding: 2px 6px; border-radius: 4px 4px 0 0; vertical-align: baseline; transition: all 0.2s;
+    box-sizing: content-box; max-width: 100%;
+  }
+  .blank:focus { background: var(--teal-light); border-radius: 8px; }
+  .blank.correct { border-color: var(--success); background: #e8f5e8; color: var(--teal-dark); border-radius: 8px; }
+  .blank.incorrect { border-color: var(--error); background: #fbe9e7; border-radius: 8px; }
+
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px){ .match-grid { grid-template-columns: 1fr; } }
+  .match-col h4 { font-size: 13px; color: var(--coral); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; font-weight: 700; }
+  .match-item { background: var(--coral-light); border: 1.5px solid var(--coral); padding: 12px 16px; border-radius: 12px; margin-bottom: 10px; cursor: grab; font-size: 14.5px; font-weight: 600; transition: all 0.2s ease; touch-action: none; }
+  .match-item:hover { background: var(--coral); color: #fff; transform: translateX(4px); }
+  .match-item.dragging { opacity: 0.4; }
+  .match-item.matched { display: none; }
+  .match-item.ghost { position: fixed; pointer-events: none; z-index: 1000; display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .match-target { background: #fff; border: 2px dashed rgba(124,107,184,0.3); padding: 12px 16px; border-radius: 12px; margin-bottom: 10px; min-height: 48px; font-size: 14.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: all 0.2s; flex-wrap: wrap; }
+  .match-target .term { font-weight: 600; color: var(--purple); }
+  .match-target.drag-over { background: var(--purple-light); border-style: solid; }
+  .match-target.filled { background: var(--purple-light); border-style: solid; }
+  .match-target .matched-label { background: var(--coral); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .match-target.correct { background: #e8f5e8; border-color: var(--success); }
+  .match-target.incorrect { background: #fbe9e7; border-color: var(--error); }
+
+  /* HINT-INPUT: буква склеена с полем + авторасширение */
+  .hint-input { display: inline-flex; align-items: stretch; margin: 0 4px; vertical-align: middle; max-width: calc(100% - 8px); }
+  .hint-input .first-letter { background: var(--purple); color: #fff; font-weight: 700; padding: 6px 10px; border-radius: 8px 0 0 8px; font-size: 15px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .hint-input input { border: 2px solid rgba(124,107,184,0.2); border-left: none; border-radius: 0 8px 8px 0; padding: 6px 10px; font-size: 15px; font-family: inherit; font-weight: 600; min-width: 40px; width: auto; flex: 0 1 auto; box-sizing: border-box; outline: none; transition: border-color 0.2s, width 0.15s ease; }
+  .hint-input input:focus { border-color: var(--purple); }
+  .hint-input .answer-key { white-space: normal; }
+  .hint-input.correct input { border-color: var(--success); background: #e8f5e8; }
+  .hint-input.incorrect input { border-color: var(--error); background: #fbe9e7; }
+
+  /* COLSORT: колонки-значения */
+  .col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 900px){ .col-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px){ .col-grid { grid-template-columns: 1fr; } }
+  .col-zone { background: #fff; border: 2px dashed rgba(124,107,184,0.35); border-radius: 14px; padding: 12px; min-height: 150px; transition: all 0.2s; }
+  .col-zone h5 { text-align: center; color: var(--purple); font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+  .col-zone .col-items { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .col-zone .col-items .chip { text-align: center; font-size: 12.5px; padding: 6px 10px; cursor: grab; }
+  .col-zone.drag-over { background: var(--purple-light); border-style: solid; }
+  .col-zone.correct { border-color: var(--success); border-style: solid; background: #e8f5e8; }
+  .col-zone.incorrect { border-color: var(--error); border-style: solid; background: #fbe9e7; }
+  .col-zone .answer-key { display: block; margin: 8px 0 0; white-space: normal; font-size: 12px; }
+
+  /* SETFILL: наборы по 3 предложения */
+  .set-group { background: var(--soft); border-radius: 16px; padding: 16px 20px; margin-bottom: 16px; border-left: 4px solid var(--purple); }
+  .set-group p { font-size: 15.5px; line-height: 1.7; margin-bottom: 8px; }
+  .set-group p:last-child { margin-bottom: 0; }
+  .set-blank { display: inline-block; min-width: 90px; border-bottom: 2px solid var(--ink); margin: 0 4px; vertical-align: baseline; }
+  .set-dz { min-width: 170px; min-height: 40px; background: rgba(255,255,255,0.8); border: 2px dashed var(--purple); border-radius: 10px; padding: 4px 12px; margin: 0 0 12px; display: inline-block; vertical-align: middle; transition: all 0.2s ease; }
+  .set-dz.drag-over { background: var(--purple-light); border-style: solid; transform: scale(1.05); }
+  .set-dz .chip { font-size: 13px; padding: 4px 10px; }
+  .set-dz .answer-key { margin-left: 6px; }
+  .set-dz.correct { background: #e8f5e8; border-color: var(--success); border-style: solid; }
+  .set-dz.incorrect { background: #fbe9e7; border-color: var(--error); border-style: solid; }
+
+  .wordorder { margin-bottom: 20px; }
+  .wo-num { font-weight: 700; color: var(--purple); font-size: 15px; display: block; margin-bottom: 8px; }
+  .wordorder .bank { margin-bottom: 10px; }
+  .wo-target { min-height: 56px; border: 2px dashed var(--purple); border-radius: 14px; background: #fff; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; transition: all 0.2s ease; }
+  .wo-target.drag-over { background: var(--purple-light); border-style: solid; }
+  .wordorder.correct .wo-target { border-color: var(--success); background: #e8f5e8; }
+  .wordorder.incorrect .wo-target { border-color: var(--error); background: #fbe9e7; }
+
+  details.text-details { background: var(--soft); border-radius: 16px; padding: 8px 20px; border: 1px solid rgba(124,107,184,0.1); }
+  details.text-details summary { cursor: pointer; font-weight: 700; color: var(--purple); padding: 12px 0; font-size: 16px; }
+  details.text-details[open] summary { border-bottom: 1px dashed rgba(124,107,184,0.2); margin-bottom: 16px; }
+  details.text-details p { font-size: 16px; text-align: justify; margin-bottom: 16px; line-height: 1.7; }
+  b.v { color: var(--purple); font-weight: 700; }
+
+  .actions { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 999px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 8px 32px rgba(124,107,184,0.15), 0 2px 8px rgba(124,107,184,0.08); z-index: 100; max-width: calc(100vw - 32px); border: 1px solid rgba(124,107,184,0.1); }
+  .actions .btn { padding: 12px 24px; font-size: 15px; }
+  .actions .ic { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-primary { background: var(--purple); color: #fff; box-shadow: 0 4px 16px rgba(124,107,184,0.3); }
+  .btn-primary:hover { background: var(--purple-dark); transform: translateY(-2px); }
+  .btn-secondary, .btn-tertiary { background: #fff; color: var(--purple); border: 1px solid rgba(124,107,184,0.2); }
+  .btn-secondary:hover, .btn-tertiary:hover { background: var(--soft); transform: translateY(-2px); }
+  .btn-tertiary.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  .result-banner { display: none; padding: 20px; border-radius: 16px; margin: 0 0 24px; text-align: center; font-weight: 700; font-size: 18px; }
+  .result-banner.show { display: block; animation: slideIn 0.5s ease; }
+  .result-banner.excellent { background: linear-gradient(135deg, var(--success), #4cae4c); color: #fff; }
+  .result-banner.good { background: linear-gradient(135deg, var(--teal), var(--purple)); color: #fff; }
+  .result-banner.try-again { background: linear-gradient(135deg, var(--coral), var(--coral-dark)); color: #fff; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .footer { text-align: center; padding: 16px 24px 40px; }
+  .footer .foot-emblem { height: 160px; width: auto; margin: 0 auto 12px; display: block; opacity: 0.9; }
+  .footer .copy { font-size: 14px; color: #9a93b5; font-weight: 500; }
+
+  @media (pointer: coarse){
+    .chip { padding: 12px 18px; font-size: 15px; }
+    .match-item { padding: 14px 16px; font-size: 15px; }
+    .match-target { min-height: 56px; font-size: 15px; }
+    .dz { min-width: 120px; min-height: 40px; }
+    .dz .chip { font-size: 14px; }
+    .blank { min-width: 50px; font-size: 16px; }
+    .hint-input input { min-width: 50px; font-size: 16px; padding: 7px 10px; }
+    .hint-input .first-letter { font-size: 16px; padding: 7px 10px; }
+    .btn { padding: 14px 24px; font-size: 15px; }
+    .btn-small { padding: 12px 18px; font-size: 14px; }
+    .wo-target { min-height: 64px; }
+    .section-title { font-size: 22px; }
+    .card h3 { font-size: 18px; }
+    .sentence { font-size: 15.5px; line-height: 1.7; }
+    .instruction { font-size: 15px; }
+    .cover-card { height: auto; min-height: 280px; }
+    .cover-img { height: 200px; flex: 0 0 200px; }
+    .cover-text { height: auto; flex: 1 1 auto; padding: 14px 20px 18px; gap: 6px; }
+    .cover-brand { font-size: 12px; letter-spacing: 0.15em; }
+    .cover-text h1 { font-size: 24px; }
+    .cover-text p { font-size: 14px; }
+    .set-dz { min-width: 200px; min-height: 48px; }
+    .col-zone { min-height: 170px; }
+    .match-target { flex-direction: column; align-items: stretch; gap: 8px; }
+    .match-target .term { font-size: 15px; }
+    .match-target .matched-label { display: block; width: 100%; text-align: center; white-space: normal; padding: 8px 12px; box-sizing: border-box; }
+    .match-target .answer-key { display: block; margin: 0; white-space: normal; text-align: left; width: 100%; font-size: 13px; padding: 6px 10px; box-sizing: border-box; }
+    .video-frame { border-radius: 12px; }
+  }
+
+  @media (max-width: 760px){
+    .header { padding: 10px 12px; gap: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .header::-webkit-scrollbar { display: none; }
+    .brand { flex-shrink: 0; }
+    .brand .brand-text span { display: none; }
+    .brand .logo { width: 36px; height: 36px; }
+    .brand .brand-text b { font-size: 15px; }
+    .progress-wrap { flex-shrink: 0; }
+    .progress-bar { width: 60px; }
+    .nav { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; }
+    .nav a { font-size: 12px; padding: 6px 12px; white-space: nowrap; }
+    .actions { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: calc(100vw - 24px); padding: 8px; gap: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .actions::-webkit-scrollbar { display: none; }
+    .actions .btn { flex: 0 0 auto; padding: 10px 14px; font-size: 12px; white-space: nowrap; }
+    .actions .ic { width: 14px; height: 14px; }
+    .cover-card { height: auto; min-height: 300px; }
+    .cover-img { height: 180px; flex: 0 0 180px; }
+    .cover-text { height: auto; flex: 1 1 auto; padding: 14px 22px 20px; gap: 6px; }
+    .cover-text h1 { font-size: 24px; }
+    .cover-text p { font-size: 14px; }
+    .hint-input { max-width: calc(100% - 4px); }
+    .hint-input input { min-width: 40px; font-size: 15px; padding: 6px 8px; }
+    .hint-input .first-letter { font-size: 14px; padding: 6px 8px; }
+    .match-target { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 12px; }
+    .match-target .term { font-size: 14px; }
+    .match-target .matched-label { display: block; width: 100%; text-align: center; white-space: normal; padding: 6px 10px; font-size: 12px; box-sizing: border-box; }
+    .match-target .answer-key { display: block; margin: 0; white-space: normal; text-align: left; width: 100%; font-size: 12px; padding: 5px 8px; box-sizing: border-box; }
+    .match-item { font-size: 13.5px; padding: 10px 14px; }
+    .sentence { word-break: break-word; overflow-wrap: anywhere; }
+    .links a { font-size: 13px; padding: 9px 14px; }
+    /* ВИДЕО: масштабирование */
+    .video-frame { aspect-ratio: 4 / 3; min-height: 300px; }
+    .video-frame iframe { width: 160%; height: 160%; transform: scale(0.625); transform-origin: top left; }
+  }
+
+  @media (max-width: 480px){
+    .video-frame { aspect-ratio: auto; height: 340px; min-height: 0; }
+    .video-frame iframe { width: 200%; height: 200%; transform: scale(0.5); transform-origin: top left; }
+  }
+
+  /* ЛАНДШАФТ: меню и кнопки в одну строку */
+  @media (max-height: 520px) and (orientation: landscape){
+    body { padding-bottom: 90px; }
+    .header { padding: 6px 12px; gap: 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .header::-webkit-scrollbar { display: none; }
+    .brand { flex-shrink: 0; }
+    .brand .brand-text span { display: none; }
+    .brand .logo { width: 32px; height: 32px; }
+    .brand .brand-text b { font-size: 14px; }
+    .nav { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; }
+    .nav a { font-size: 11.5px; padding: 5px 10px; white-space: nowrap; }
+    .progress-wrap { flex-shrink: 0; }
+    .progress-bar { width: 60px; }
+    .score-badge { font-size: 11.5px; padding: 4px 10px; }
+    .actions { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: calc(100vw - 24px); padding: 6px; gap: 8px; bottom: 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .actions::-webkit-scrollbar { display: none; }
+    .actions .btn { flex: 0 0 auto; padding: 8px 14px; font-size: 12px; white-space: nowrap; }
+    .actions .ic { width: 14px; height: 14px; }
+    .video-frame { aspect-ratio: 16 / 9; min-height: 0; height: auto; }
+    .video-frame iframe { width: 100%; height: 100%; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <g id="footerArt">
+    <path d="M170 30 C100 30 30 75 30 130 C30 190 95 232 175 232 C230 232 260 205 300 205 C340 205 370 230 425 230 C505 230 570 185 570 130 C570 75 505 30 428 30 C370 30 340 55 300 55 C260 55 230 30 170 30 Z" fill="#7263b3"/>
+    <circle cx="170" cy="130" r="78" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M170 78 C182 90 188 106 188 120 C188 132 184 142 178 150 L162 150 C156 142 152 132 152 120 C152 106 158 90 170 78 Z"/>
+      <circle cx="170" cy="112" r="9"/>
+      <path d="M152 132 L138 150 L152 150"/><path d="M188 132 L202 150 L188 150"/><path d="M148 158 q11 10 22 0 q11 10 22 0"/>
+    </g>
+    <path id="fArc" d="M100 152 A78 78 0 0 0 240 152" fill="none"/>
+    <text fill="#ffffff" font-size="17" font-weight="700" letter-spacing="1" font-family="Inter, Segoe UI, Arial, sans-serif">
+      <textPath href="#fArc" startOffset="50%" text-anchor="middle">Advanced Booster</textPath>
+    </text>
+    <g fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="29">
+      <text x="305" y="108">@daria_talanova</text>
+      <text x="305" y="148">© Daria Talanova</text>
+      <text x="305" y="188">dariatalanova.com</text>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-width="3.5">
+      <circle cx="515" cy="62" r="13"/><ellipse cx="515" cy="62" rx="23" ry="6.5" transform="rotate(-18 515 62)"/>
+    </g>
+    <g fill="#ffffff"><circle cx="262" cy="95" r="3.5"/><circle cx="282" cy="170" r="3.5"/><circle cx="520" cy="122" r="3.5"/><circle cx="430" cy="202" r="3.5"/></g>
+  </g>
+</svg>
+
+<header class="header">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-label="Advanced Booster logo">
+      <circle cx="50" cy="50" r="48" fill="#7c6bb8"/>
+      <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 20 C59 29 63 40 63 49 C63 57 60 64 55 69 L45 69 C40 64 37 57 37 49 C37 40 41 29 50 20 Z"/>
+        <circle cx="50" cy="45" r="6"/>
+        <path d="M37 53 L27 65 L37 65"/><path d="M63 53 L73 65 L63 65"/>
+        <path d="M42 76 q4 4 8 0 q4 4 8 0"/>
+      </g>
+    </svg>
+    <div class="brand-text"><b>Advanced Booster</b><span>by Daria Talanova</span></div>
+  </div>
+  <nav class="nav">
+    <a class="links-btn" href="#links">🔗 Links</a>
+    <a href="#video">Video</a>
+    <a href="#text">Text</a>
+    <a href="#vocabulary">Vocabulary</a>
+    <a href="#revision">Revision</a>
+    <a href="#speaking">Speaking</a>
+  </nav>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="score-badge" id="scoreBadge">0 / 0</div>
+  </div>
+</header>
+
+<div class="cover-wrap">
+  <div class="cover-card">
+    <div class="cover-img"><img src="img-cover.png" alt="Gen Z vs Gen Alpha — cover"></div>
+    <div class="cover-text">
+      <span class="cover-brand">Advanced Booster</span>
+      <h1>Gen Z vs Gen Alpha</h1>
+      <p>Two generations, one screen battle — which is worse?</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <section class="section" id="links" style="margin-bottom:26px">
+    <div class="card">
+      <h3>Lesson links</h3>
+      <div class="links">
+        <a class="pur" href="https://drive.google.com/file/d/1T1JWzcsmX_RyUq9u8o-f0FY-dhzVfDVv/view" target="_blank">📄 Vocabulary PDF</a>
+        <a class="alt" href="https://quizlet.com/nl/1165605679/gen-z-vs-gen-alpha-which-is-worse-flash-cards/?i=zxpms&x=1jqt" target="_blank">🃏 Quizlet</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="result-banner" id="resultBanner"></div>
+
+  <section class="section" id="video">
+    <div class="section-title"><span class="num">1</span> Video</div>
+    <div class="card">
+      <h3>1.1 Watch the video</h3>
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1TmGA9x4EaNpXXubQM6Kk7c102YRC1-xI/preview" loading="lazy" allow="autoplay; fullscreen" allowfullscreen title="Lesson video"></iframe>
+      </div>
+      <div class="links" style="margin:0;">
+        <a class="pur" href="https://drive.google.com/file/d/1TmGA9x4EaNpXXubQM6Kk7c102YRC1-xI/preview" target="_blank">🎬 Open the video in a new tab</a>
+        <a class="alt" href="https://www.youtube.com/watch?v=e4GDlA7oVtQ" target="_blank">▶ Watch on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="text">
+    <div class="section-title"><span class="num">2</span> Text</div>
+    <div class="card">
+      <h3>2.1 Look through the text to make sure you got everything</h3>
+      <details class="text-details">
+        <summary>📖 Gen Z vs Gen Alpha: Which Is Worse? (click to expand)</summary>
+        <p>Move over Millennials, Gen Z and Gen Alpha are here. Gen Z, the ones who brought us TikTok dances and unapologetic middle parts, are now getting <b class="v">side-eyed</b> by Gen Alpha — the kids who grew up swiping before they could walk.</p>
+        <p>So, what's the difference between these two <b class="v">tech-savvy titans</b>? On today's episode of The Infographics Show, we'll show you how these two generations really <b class="v">stack up</b>.</p>
+        <p>Generation Z was born between 1995 and 2010, while Gen Alpha will consist of those born between 2010 and 2025. In the US, these are the two most diverse generations to ever exist. Gen Z is 48% non-white, while Gen Alpha is going to be the first majority non-white generation in history.</p>
+        <p>But while their demographics are similar, they're far from the same. In fact, while it's hard to believe, they might actually be the most different generations ever.</p>
+        <p>For starters, what's their preferred app? To no one's surprise, TikTok wins out with Gen Z, and they practically live on the app, because why go outside when you can just dance for strangers, with studies showing that a quarter of Gen Z spends an average of five hours a day on China's favorite data-collection app.</p>
+        <p>But Gen Alpha's preferred app? It is, by far, YouTube. Forget about the TV commercials you used to watch on Saturday mornings. Those are dead. Over half of Gen Alpha now finds out about brands on YouTube for the first time, while 47% of those in Gen Z first hear of them through social media platforms like Instagram and TikTok.</p>
+        <p>And they are finding out about plenty of brands, because both of these generations spend a lot of time online. Way more than you think.</p>
+        <p>Gen Z is <b class="v">glued to screens</b> for nine hours a day — that's even more time than they spend sleeping, which means they're probably dreaming in memes by now. But before you get judgy, maybe check your own screen time, and prepare to have a minor heart attack — you're probably one binge-watching session away from joining the club.</p>
+        <p>Meanwhile, Gen Alpha children between 8 and 12 years old are <b class="v">putting in a solid 4 hours</b> and 45 minutes daily on screens — still beating out nap time, but of course part of this is likely due to the fact that Gen Alpha is still in school. And let's face it — it's hard but not impossible to be on your phone while you're in class.</p>
+        <p>But that's not the only reason. Surprisingly, the youngest generation, or at least their parents, actually seems more aware of their screentime and are trying to reduce it.</p>
+        <p>It might be hard to believe, but 74% of Gen Alpha say they'd rather go outside or <b class="v">cut back on tech to keep their sanity intact</b>. That's a pretty zen move for kids who've been glued to screens since the diaper days — 43% had tablets by age six, and laptops by nine. It's like <b class="v">digital detoxing</b> before they've even hit puberty.</p>
+        <p>And yeah, Gen Alpha might end up mentally healthier than Gen Z, but let's be real, that's a bar you can trip over. It is impressive, though, that even at 8 to 10 years old they're already thinking about mental health and disconnecting. But how much "disconnecting" are they really doing?</p>
+        <p>Teachers say these kids can <b class="v">crunch numbers</b> like tiny accountants, but when it comes to social skills, <b class="v">they're bombing</b>. While Gen Alpha is very good with numbers and math, they're not keeping up at all with verbal skills, and not wanting to socialize much in class.</p>
+        <p>One teacher pointed out the decline, saying: "In the past, if I gave my students a few minutes free at the end of class, they would turn to a person next to them and start chatting. Now, they immediately pull out their phones and put in their headphones, and I can hear a pin drop in the room."</p>
+        <p>On the flip side, Gen Z is <b class="v">hitting the mental health struggle bus hard</b>. Surveys show a whopping 25% are <b class="v">riding the emotional rollercoaster</b> daily — compare that to Millennials and Gen X, where only 13% say they're <b class="v">feeling</b> the same kind of "all-the-time" <b class="v">existential dread</b>.</p>
+        <p>So what's the deal? Well, pick your poison: endless screentime, social lives limited to Snapchat streaks, and, oh yeah, a front-row seat to climate change and global chaos. And don't forget inflation is out here crushing dreams — owning a house is now as realistic as winning an Oscar.</p>
+        <p>But hey, at least there's 5G for the constant <b class="v">doomscrolling</b>. Gen Z's solution? Spend it while you got it. Because if the world's burning, might as well buy that overpriced latte and pretend it's all fine.</p>
+        <p>When it comes to fashion, Gen Z has raided the early 2000s closet that most Millennials tried to burn. Hashtags like #Y2K and #Y2KAesthetic are blowing up with over 5.5 million posts — because nothing says "trendsetter" like a Von Dutch hat.</p>
+        <p>Low-rise jeans are back, and so is the constant risk of showing the world your whale tail every time you sit down. Thanks, Gen Z, for reviving that nightmare. Depop is now the hot spot for Gen Z's "vintage" finds — translation: they're hunting down our old Abercrombie tees like they're museum artifacts.</p>
+        <p>If you're over 33 and still have that Juicy Couture tracksuit, congratulations. You're sitting on a goldmine of questionable fashion. And the noughties nostalgia doesn't stop there. While Gen Z will never know the bliss of charging a phone once a week, they're all about cases that make your iPhone look like that ancient relic archaeologists refer to as a Blackberry.</p>
+        <p>Meanwhile, Gen Alpha shops like their parents… which is adorable and also mildly terrifying at the same time. They are also <b class="v">skincare obsessed</b>, getting worried about fine lines and wrinkles before they've even tackled acne. Maybe deal with that first zit before you worry about crow's feet.</p>
+        <p>Scroll through social media, and you'll see middle schoolers in full glam, dishing out anti-aging tips like they're prepping for a high school reunion. Dermatologists are horrified, but Gen Alpha's already <b class="v">neck-deep</b> in wrinkle creams and serums.</p>
+        <p>But when it comes to remote work, they're a bit more... analog. Only about 30% of Gen Z wants to <b class="v">go fully remote</b>. Meanwhile, nearly half, at 48%, prefer <b class="v">hybrid setups</b>, splitting time between home and the office. Maybe all that COVID isolation and endless Zoom calls got to them, because they're actually down to hang out with coworkers IRL.</p>
+        <p>And as for careers, Gen Z's in it for the <b class="v">long haul</b>. They want that work-life balance — don't we all? — but they're also on the lookout for positions where they can grow, because TikTok fame and living in your parents' basement isn't the only life goal anymore.</p>
+        <p>Gen Z's bold attitude toward the workplace hasn't gone unnoticed by their older coworkers. "At a corporate level," one Millennial says, "the largest difference I notice is that Gen Z, fresh out of college or university, is not afraid to <b class="v">call out a system</b> that is not doing them justice and will look for other work without a second thought."</p>
+        <p>But that independence? It's a <b class="v">double-edged sword</b>. When things don't go their way, Gen Z disappears quicker than a Snapchat. The same coworker admits that "it does disappoint me when I see some of them <b class="v">ghosting</b> or leaving without explanation. I get it that you don't owe a company loyalty… however, sometimes it might be nice if more new hires spoke up about the issues they see."</p>
+        <p>Gen Z might be one of the most educated generations yet, which is code for "didn't work through high school." They were too busy <b class="v">nailing straight A's</b> — plus, $9 an hour at McDonald's doesn't even cover a latte these days. It appears they figured if they're going to be broke, they may as well do it with a perfect GPA. In 2018, only 18% of Gen Z teens were working part-time, compared to 27% of Millennials back in the day.</p>
+        <p>As for Gen Alpha, they're headed for even longer school stints and fewer teen jobs — which means Mom and Dad's basement is booked well into their late 20s. And hey, Gen Alpha, if you think this means early retirement, think again. Experts say you'll likely be <b class="v">grinding well into your 70s</b>. So enjoy those rent-free years, because your dream of "early retirement" might just be a fairytale.</p>
+        <p>But here's the real question: when Gen Alpha finally joins the workforce, will they know how to "office" at all?</p>
+        <p>Gen Z might be bold about their rights in the workplace, but ask their teachers and they'll tell you: Gen Z plays by the rules. Their teachers rated them as much more obedient, respectful, and good with rules than Gen Alpha. Gen Alpha is <b class="v">a different story</b>. Teachers described them as less respectful, less likely to share, and "free from any rule". Sure, they've got "accelerated brand maturity," but they are "behind compared to students in previous years, socially, emotionally, and academically."</p>
+        <p>It turns out, being online since birth might have its downsides. One teacher noticed that "Gen Alpha has less general knowledge as the years go on." Teachers everywhere are shocked at the lack of basic knowledge. One teacher's class thought the US Civil War took place in the 1920's. Google has replaced history class with close enough answers.</p>
+        <p>Researchers interviewed preschool teachers in Antalya, Turkey, about their experiences with and perceptions of Gen Alpha students over the years, asking them to mark down their positive and negative traits. The three most commonly marked down traits were "technology addicts", "more tendency to violence", and "egocentric".</p>
+        <p><b class="v">Bad emotional regulation</b> is a theme that also comes up often when it comes to Generation Alpha. Researchers aren't sure if the problem is human disconnection, coddling from <b class="v">helicopter parents</b>, or something else, but it seems that as Gen Alpha moves through school, teachers are having a lot more difficulty dealing with antisocial behavior, like violence, throwing things, and cursing at teachers. They believe Gen Alpha are "fragile but <b class="v">unable to articulate why they are having a meltdown</b>."</p>
+        <p>But teachers don't blame the kids. One said: "I need to ask Millennials, why are your kids so awful? And more importantly, why do you think it's so funny? Your kids cannot read, they cannot write, they're ill-mannered."</p>
+        <p>Some might chalk up these complaints to the classic "kids these days" gripe that's been around since ancient Greece. But here's the twist: these frustrated teachers aren't ancient — they're in their 20s.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="vocabulary">
+    <div class="section-title"><span class="num">3</span> Vocabulary</div>
+    <div class="section-banner">
+      <svg class="banner" viewBox="0 0 1600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vocabulary">
+        <rect width="1600" height="320" fill="#f4f2fb"/>
+        <ellipse cx="300" cy="60" rx="260" ry="70" fill="#e3def5" opacity=".9"/>
+        <ellipse cx="1250" cy="270" rx="300" ry="80" fill="#d4ebea" opacity=".9"/>
+        <ellipse cx="800" cy="300" rx="240" ry="60" fill="#fae0dc" opacity=".8"/>
+        <g transform="translate(120,110)"><rect x="0" y="60" width="150" height="26" rx="6" fill="#7c6bb8"/><rect x="10" y="32" width="150" height="26" rx="6" fill="#3f9d9a"/><rect x="4" y="4" width="150" height="26" rx="6" fill="#e8705f"/></g>
+        <g transform="translate(360,90)" stroke="#5f4fa1" stroke-width="6" fill="#fff" stroke-linejoin="round"><path d="M0 40 q60 -26 110 0 l0 90 q-50 -26 -110 0 z"/><path d="M220 40 q-60 -26 -110 0 l0 90 q50 -26 110 0 z"/><line x1="110" y1="40" x2="110" y2="128"/></g>
+        <g transform="translate(640,80)"><rect x="0" y="0" width="26" height="150" rx="12" fill="#e8705f" transform="rotate(18 13 75)"/><path d="M60 150 l14 -34 l20 20 z" fill="#f4c37a"/></g>
+        <g transform="translate(820,90)" fill="#7c6bb8"><path d="M60 0 q50 0 60 40 q30 6 30 34 q0 30 -34 34 l-8 26 l-16 -26 q-40 -2 -48 -34 q-8 -34 16 -74z" opacity=".9"/><path d="M40 60 q20 -18 40 0 M40 84 q20 18 40 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+        <g transform="translate(1060,90)" fill="#3f9d9a"><circle cx="60" cy="52" r="44"/><rect x="52" y="92" width="16" height="34" rx="8"/><path d="M60 20 q-16 20 0 34 q16 -14 0 -34z" fill="#fff"/></g>
+        <g transform="translate(1280,100)" fill="#e8705f"><path d="M0 40 q0 -40 50 -40 q50 0 50 40 q0 34 -50 34 l-16 14 l2 -14 q-36 -6 -36 -34z"/><path d="M120 70 q0 -30 38 -30 q38 0 38 30 q0 26 -38 26 l-12 11 l1 -11 q-27 -5 -27 -26z" fill="#7c6bb8"/></g>
+        <g fill="#3f9d9a"><path d="M520 40 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1180 250 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+        <g fill="#e8705f"><path d="M980 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M240 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/></g>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h3>3.1 Study the vocabulary (link to PDF file)</h3>
+      <div class="links"><a href="https://drive.google.com/file/d/1T1JWzcsmX_RyUq9u8o-f0FY-dhzVfDVv/view" target="_blank">Follow the link</a></div>
+      <h3 style="margin-top:20px">3.2 Quizlet</h3>
+      <div class="links"><a class="alt" href="https://quizlet.com/nl/1165605679/gen-z-vs-gen-alpha-which-is-worse-flash-cards/?i=zxpms&x=1jqt" target="_blank">Follow the link</a></div>
+    </div>
+
+    <div class="card" data-task="match" data-id="v3-3">
+      <h3>3.3 Match the parts of collocations</h3>
+      <div class="instruction">💡 Drag each ending to the matching beginning (or tap the ending, then tap the beginning). Click the coral label to unmatch.</div>
+      <div class="match-grid">
+        <div class="match-col">
+          <h4>Column A</h4>
+          <div class="match-target" data-answer="days"><span class="term">the diaper</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="setups"><span class="term">hybrid</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="nostalgia"><span class="term">noughties</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="thought"><span class="term">without a second</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="rollercoaster"><span class="term">emotional</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="screentime"><span class="term">reduce</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="session"><span class="term">binge-watching</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="tech"><span class="term">cut back on</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="titans"><span class="term">tech-savvy</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="generations"><span class="term">diverse</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="screens"><span class="term">glued to</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="system"><span class="term">call out a</span><span class="matched-label" style="display:none"></span></div>
+        </div>
+        <div class="match-col">
+          <h4>Column B</h4>
+          <div class="bank" style="display:block">
+            <div class="match-item" data-word="generations">generations</div>
+            <div class="match-item" data-word="session">session</div>
+            <div class="match-item" data-word="nostalgia">nostalgia</div>
+            <div class="match-item" data-word="tech">tech</div>
+            <div class="match-item" data-word="setups">setups</div>
+            <div class="match-item" data-word="thought">thought</div>
+            <div class="match-item" data-word="screens">screens</div>
+            <div class="match-item" data-word="rollercoaster">rollercoaster</div>
+            <div class="match-item" data-word="titans">titans</div>
+            <div class="match-item" data-word="system">system</div>
+            <div class="match-item" data-word="days">days</div>
+            <div class="match-item" data-word="screentime">screentime</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-3">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-3">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-3">↻ Reset</button>
+        <span class="card-score" data-score="v3-3"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="dragfill" data-id="v3-4">
+      <h3>3.4 Fill in the gaps</h3>
+      <div class="instruction">💡 Drag each phrase from the word bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="tech-savvy titans">tech-savvy titans</div>
+        <div class="chip" data-word="bombed">bombed</div>
+        <div class="chip" data-word="hybrid setups">hybrid setups</div>
+        <div class="chip" data-word="cut back on">cut back on</div>
+        <div class="chip" data-word="put in">put in</div>
+        <div class="chip" data-word="glued to screens">glued to screens</div>
+        <div class="chip" data-word="stack up">stack up</div>
+        <div class="chip" data-word="keep their sanity intact">keep their sanity intact</div>
+        <div class="chip" data-word="crunch numbers">crunch numbers</div>
+        <div class="chip" data-word="side-eyed">side-eyed</div>
+      </div>
+      <ul style="list-style:none; padding-left:0;">
+        <li class="sentence">1. She got <span class="dz" data-answer="side-eyed"></span> by her coworkers for checking her phone every five minutes during the meeting, even though she insisted it was work-related.</li>
+        <li class="sentence">2. In such a fast-paced work environment, employees often take short breaks to <span class="dz" data-answer="keep their sanity intact"></span>.</li>
+        <li class="sentence">3. The bills began to <span class="dz" data-answer="stack up"></span> quickly after he lost his job, forcing him to rethink his spending habits.</li>
+        <li class="sentence">4. Many teenagers are <span class="dz" data-answer="glued to screens"></span> late into the night, which often leads to poor sleep and difficulty concentrating the next day.</li>
+        <li class="sentence">5. If you really want to understand the material, you should <span class="dz" data-answer="put in"></span> some extra hours of focused study without distractions.</li>
+        <li class="sentence">6. She decided to <span class="dz" data-answer="cut back on"></span> tech during the weekends so she could spend more quality time with her family.</li>
+        <li class="sentence">7. Despite his confidence, his stand-up comedy routine <span class="dz" data-answer="bombed"></span> because the audience didn't relate to his jokes.</li>
+        <li class="sentence">8. Today's <span class="dz" data-answer="tech-savvy titans"></span> are not only building innovative products but also shaping how entire societies communicate and function.</li>
+        <li class="sentence">9. Many companies now prefer <span class="dz" data-answer="hybrid setups"></span>, giving employees the flexibility to work both from home and in the office.</li>
+        <li class="sentence">10. He stayed late at the office to <span class="dz" data-answer="crunch numbers"></span> and make sure the financial report was completely accurate.</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-4">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-4">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-4">↻ Reset</button>
+        <span class="card-score" data-score="v3-4"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="colsort" data-id="v3-5">
+      <h3>3.5 Drag phrases into the correct column</h3>
+      <div class="instruction">💡 Drag each phrase into the column with the matching meaning (or tap the phrase, then tap the column). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="to limit technology use">to limit technology use</div>
+        <div class="chip" data-word="to be judged">to be judged</div>
+        <div class="chip" data-word="to skim">to skim</div>
+        <div class="chip" data-word="to unplug more">to unplug more</div>
+        <div class="chip" data-word="to be looked at skeptically">to be looked at skeptically</div>
+        <div class="chip" data-word="be overwhelmed by">be overwhelmed by</div>
+        <div class="chip" data-word="to go through emotional highs and lows">to go through emotional highs and lows</div>
+        <div class="chip" data-word="to get suspicious looks">to get suspicious looks</div>
+        <div class="chip" data-word="to browse">to browse</div>
+        <div class="chip" data-word="be deeply immersed in">be deeply immersed in</div>
+        <div class="chip" data-word="to analyze data">to analyze data</div>
+        <div class="chip" data-word="be heavily involved in">be heavily involved in</div>
+        <div class="chip" data-word="to do calculations">to do calculations</div>
+        <div class="chip" data-word="to reduce screen time">to reduce screen time</div>
+        <div class="chip" data-word="to work with figures">to work with figures</div>
+        <div class="chip" data-word="to experience emotional ups and downs">to experience emotional ups and downs</div>
+        <div class="chip" data-word="to swipe through">to swipe through</div>
+        <div class="chip" data-word="to have fluctuating emotions">to have fluctuating emotions</div>
+      </div>
+      <div class="col-grid">
+        <div class="col-zone" data-answer="to skim|to browse|to swipe through"><h5>to scroll through</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="to go through emotional highs and lows|to experience emotional ups and downs|to have fluctuating emotions"><h5>to ride the emotional rollercoaster</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="to analyze data|to do calculations|to work with figures"><h5>to crunch numbers</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="to limit technology use|to unplug more|to reduce screen time"><h5>to cut back on tech</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="to be judged|to be looked at skeptically|to get suspicious looks"><h5>to get side-eyed</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="be overwhelmed by|be deeply immersed in|be heavily involved in"><h5>be neck-deep in</h5><div class="col-items"></div></div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-5">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-5">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-5">↻ Reset</button>
+        <span class="card-score" data-score="v3-5"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="typehint" data-id="v3-6">
+      <h3>3.6 Fill in the gaps</h3>
+      <div class="instruction">💡 Type the complete word into each gap. The purple letter before the gap is just a hint — it is NOT part of your answer.</div>
+      <div class="sentence">1. <b>Constant</b> <span class="hint-input"><span class="first-letter">d</span><input type="text" data-answer="doomscrolling"></span> through negative news can make even the most optimistic person feel anxious and drained.</div>
+      <div class="sentence">2. After months of nonstop work and little rest, she <span class="hint-input"><span class="first-letter">h</span><input type="text" data-answer="hit"></span> <b>the mental health struggle bus hard</b> and had to take time off.</div>
+      <div class="sentence">3. Starting a new job in a different country can feel like <b>riding an emotional</b> <span class="hint-input"><span class="first-letter">r</span><input type="text" data-answer="rollercoaster"></span>, with highs of excitement and lows of uncertainty.</div>
+      <div class="sentence">4. Many young people today admit to <b>feeling the same kind of "all-the-time" existential</b> <span class="hint-input"><span class="first-letter">d</span><input type="text" data-answer="dread"></span> when thinking about their future and job security.</div>
+      <div class="sentence">5. <span class="hint-input"><span class="first-letter">D</span><input type="text" data-answer="Digital"></span> <b>detoxing</b> has become a popular trend among people who feel overwhelmed by constant notifications and online pressure.</div>
+      <div class="sentence">6. Instead of studying, he spent hours <b>scrolling</b> <span class="hint-input"><span class="first-letter">t</span><input type="text" data-answer="through"></span> social media, telling himself he would start working "in just a minute."</div>
+      <div class="sentence">7. She's currently <span class="hint-input"><span class="first-letter">n</span><input type="text" data-answer="neck"></span>-<b>deep in</b> assignments and projects, so she had to cancel her weekend plans.</div>
+      <div class="sentence">8. He's <b>skincare</b> <span class="hint-input"><span class="first-letter">o</span><input type="text" data-answer="obsessed"></span> and spends a surprising amount of time researching products and perfecting his daily routine.</div>
+      <div class="sentence">9. After the pandemic, the company chose <b>to go fully</b> <span class="hint-input"><span class="first-letter">r</span><input type="text" data-answer="remote"></span>, allowing employees to work from anywhere in the world.</div>
+      <div class="sentence">10. In today's economy, some people feel they have no choice but <b>to</b> <span class="hint-input"><span class="first-letter">g</span><input type="text" data-answer="grind"></span> <b>well into their 70s</b> just to stay financially stable.</div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-6">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-6">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-6">↻ Reset</button>
+        <span class="card-score" data-score="v3-6"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="wordorder" data-id="v3-7">
+      <h3>3.7 Put the words in the correct order</h3>
+      <div class="instruction">💡 Drag the words from the word bank into the empty area in the correct order (or tap a word, then tap the target area). Click a word in the answer area to send it back.</div>
+
+      <div class="wordorder" data-answer="He|spent|all night|crunching|numbers|for|the budget|report.">
+        <span class="wo-num">1/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="He">He</div><div class="chip" data-word="crunching">crunching</div><div class="chip" data-word="numbers">numbers</div><div class="chip" data-word="report.">report.</div><div class="chip" data-word="the budget">the budget</div><div class="chip" data-word="all night">all night</div><div class="chip" data-word="spent">spent</div><div class="chip" data-word="for">for</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="Constant|doomscrolling|can|really|drain|your|energy.">
+        <span class="wo-num">2/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="energy.">energy.</div><div class="chip" data-word="your">your</div><div class="chip" data-word="can">can</div><div class="chip" data-word="Constant">Constant</div><div class="chip" data-word="really">really</div><div class="chip" data-word="doomscrolling">doomscrolling</div><div class="chip" data-word="drain">drain</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="The company|decided|to go|fully|remote|after|the pandemic.">
+        <span class="wo-num">3/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="the">the</div><div class="chip" data-word="after">after</div><div class="chip" data-word="fully">fully</div><div class="chip" data-word="decided">decided</div><div class="chip" data-word="The company">The company</div><div class="chip" data-word="remote">remote</div><div class="chip" data-word="to go">to go</div><div class="chip" data-word="pandemic.">pandemic.</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="Recovering|from|burnout|is|a long|haul.">
+        <span class="wo-num">4/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="a long">a long</div><div class="chip" data-word="from">from</div><div class="chip" data-word="is">is</div><div class="chip" data-word="Recovering">Recovering</div><div class="chip" data-word="haul.">haul.</div><div class="chip" data-word="burnout">burnout</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="She|managed|to nail|straight A's|despite|working|part-time.">
+        <span class="wo-num">5/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="managed">managed</div><div class="chip" data-word="despite">despite</div><div class="chip" data-word="to nail">to nail</div><div class="chip" data-word="straight A's">straight A's</div><div class="chip" data-word="part-time.">part-time.</div><div class="chip" data-word="working">working</div><div class="chip" data-word="She">She</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="She|can|clearly|articulate|her|ideas|during|presentations.">
+        <span class="wo-num">6/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="can">can</div><div class="chip" data-word="presentations.">presentations.</div><div class="chip" data-word="during">during</div><div class="chip" data-word="ideas">ideas</div><div class="chip" data-word="her">her</div><div class="chip" data-word="clearly">clearly</div><div class="chip" data-word="articulate">articulate</div><div class="chip" data-word="She">She</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-7">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-7">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-7">↻ Reset</button>
+        <span class="card-score" data-score="v3-7"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="dragfill" data-id="v3-8">
+      <h3>3.8 Fill in the gaps</h3>
+      <div class="instruction">💡 Drag each phrase from the word bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="Ghosting">Ghosting</div>
+        <div class="chip" data-word="call out">call out</div>
+        <div class="chip" data-word="nail straight A's">nail straight A's</div>
+        <div class="chip" data-word="a different story">a different story</div>
+        <div class="chip" data-word="double-edged sword">double-edged sword</div>
+        <div class="chip" data-word="parents">parents</div>
+        <div class="chip" data-word="meltdown">meltdown</div>
+        <div class="chip" data-word="bad emotional regulation">bad emotional regulation</div>
+        <div class="chip" data-word="long haul">long haul</div>
+        <div class="chip" data-word="articulate">articulate</div>
+        <div class="chip" data-word="Fresh out of">Fresh out of</div>
+      </div>
+      <ul style="list-style:none; padding-left:0;">
+        <li class="sentence">1. Recovering from burnout is a <span class="dz" data-answer="long haul"></span>, requiring patience, consistency, and lifestyle changes.</li>
+        <li class="sentence">2. <span class="dz" data-answer="Fresh out of"></span> <b>college</b>, she felt both excited and overwhelmed by the number of career choices available to her.</li>
+        <li class="sentence">3. The journalist decided <b>to</b> <span class="dz" data-answer="call out"></span> <b>a system</b> that consistently failed to support vulnerable communities.</li>
+        <li class="sentence">4. Working from home can be a <span class="dz" data-answer="double-edged sword"></span>, offering flexibility but also blurring the line between work and personal life.</li>
+        <li class="sentence">5. He <b>had a</b> <span class="dz" data-answer="meltdown"></span> after realizing he had missed the deadline, as he knew how important the project was.</li>
+        <li class="sentence">6. She managed <b>to</b> <span class="dz" data-answer="nail straight A's"></span> throughout the semester while also balancing a demanding part-time job.</li>
+        <li class="sentence">7. <span class="dz" data-answer="Ghosting"></span> someone instead of communicating honestly may seem easier, but it often leaves the other person confused and hurt.</li>
+        <li class="sentence">8. He speaks confidently about his plans, but actually putting them into action is <span class="dz" data-answer="a different story"></span>.</li>
+        <li class="sentence">9. <b>Helicopter</b> <span class="dz" data-answer="parents"></span> tend to monitor every aspect of their children's lives, which can limit their independence.</li>
+        <li class="sentence">10. She found it difficult <b>to</b> <span class="dz" data-answer="articulate"></span> her feelings clearly, especially when she was under stress.</li>
+        <li class="sentence">11. People with <span class="dz" data-answer="bad emotional regulation"></span> may struggle to stay calm during conflicts, often reacting more strongly than necessary.</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-8">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-8">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-8">↻ Reset</button>
+        <span class="card-score" data-score="v3-8"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.9 Write your own sentences using vocabulary you liked <i>(Optional)</i></h3>
+      <textarea class="idea-box" placeholder="Write your sentences here..."></textarea>
+    </div>
+  </section>
+
+  <section class="section" id="revision">
+    <div class="section-title"><span class="num">4</span> Revision</div>
+
+    <div class="card" data-task="setfill" data-id="r4-1">
+      <h3>4.1 Complete each set of three sentences with the same vocabulary item from the word bank</h3>
+      <div class="instruction">💡 Drag the phrase that fits ALL three sentences of the set into the dashed box (or tap the phrase, then tap the box). Click × on a chip to return it. Where <i>(Past)</i> is marked, use the past form in your head — the base form goes in the box.</div>
+      <div class="bank">
+        <div class="chip" data-word="hybrid setups">hybrid setups</div>
+        <div class="chip" data-word="neck-deep in">neck-deep in</div>
+        <div class="chip" data-word="have a meltdown">have a meltdown</div>
+        <div class="chip" data-word="go fully remote">go fully remote</div>
+        <div class="chip" data-word="articulate">articulate</div>
+        <div class="chip" data-word="get side-eyed">get side-eyed</div>
+        <div class="chip" data-word="ride the emotional rollercoaster">ride the emotional rollercoaster</div>
+        <div class="chip" data-word="keep their sanity intact">keep their sanity intact</div>
+        <div class="chip" data-word="double-edged sword">double-edged sword</div>
+        <div class="chip" data-word="cut back on tech">cut back on tech</div>
+        <div class="chip" data-word="bad emotional regulation">bad emotional regulation</div>
+        <div class="chip" data-word="nail straight A's">nail straight A's</div>
+        <div class="chip" data-word="stack up">stack up</div>
+        <div class="chip" data-word="tech-savvy titans">tech-savvy titans</div>
+        <div class="chip" data-word="scroll through">scroll through</div>
+        <div class="chip" data-word="helicopter parents">helicopter parents</div>
+        <div class="chip" data-word="glued to screens">glued to screens</div>
+      </div>
+
+      <div class="set-group" data-answer="get side-eyed"><span class="set-dz"></span>
+        <p>When I said I don't use social media, I <span class="set-blank"></span> <b>(Past)</b> by the whole table.</p>
+        <p>You'll <span class="set-blank"></span> if you bring a printed map to a group trip instead of using your phone.</p>
+        <p>She <span class="set-blank"></span> <b>(Past)</b> for ordering a salad at a burger joint, but she didn't care.</p>
+      </div>
+
+      <div class="set-group" data-answer="tech-savvy titans"><span class="set-dz"></span>
+        <p>The <span class="set-blank"></span> of Silicon Valley rarely agree on the future of artificial intelligence.</p>
+        <p>Even <span class="set-blank"></span> like Elon Musk and Bill Gates warn about the risks of unchecked innovation.</p>
+        <p>High school robotics clubs are producing the next generation of <span class="set-blank"></span>.</p>
+      </div>
+
+      <div class="set-group" data-answer="stack up"><span class="set-dz"></span>
+        <p>The bills began to <span class="set-blank"></span> quickly after he lost his job, forcing him to rethink his spending habits.</p>
+        <p>Unread emails tend to <span class="set-blank"></span> over the weekend if I don't check them every day.</p>
+        <p>It's easy for minor complaints to <span class="set-blank"></span> and eventually turn into a much bigger problem.</p>
+      </div>
+
+      <div class="set-group" data-answer="glued to screens"><span class="set-dz"></span>
+        <p>During the pandemic, most teenagers were <span class="set-blank"></span> for six to eight hours a day.</p>
+        <p>Kids are <span class="set-blank"></span> from the moment they wake up, which worries many parents and educators.</p>
+        <p>It's hard to have a real conversation when everyone at the table is <span class="set-blank"></span>.</p>
+      </div>
+
+      <div class="set-group" data-answer="cut back on tech"><span class="set-dz"></span>
+        <p>After getting constant headaches, she decided to <span class="set-blank"></span> during weekends.</p>
+        <p>Many families try to <span class="set-blank"></span> by having a "no phones at dinner" rule.</p>
+        <p>If you want better focus, <span class="set-blank"></span> for at least one hour after waking up.</p>
+      </div>
+
+      <div class="set-group" data-answer="keep their sanity intact"><span class="set-dz"></span>
+        <p>Teachers need regular breaks to <span class="set-blank"></span> during exam season.</p>
+        <p>Parents of toddlers learn creative tricks to <span class="set-blank"></span> through tantrums.</p>
+        <p>She unplugs every Sunday to <span class="set-blank"></span> after a week of Zoom calls.</p>
+      </div>
+
+      <div class="set-group" data-answer="ride the emotional rollercoaster"><span class="set-dz"></span>
+        <p>Raising a teenager means you'll <span class="set-blank"></span> from joy to despair in ten minutes.</p>
+        <p>She had to <span class="set-blank"></span> of waiting for medical test results for three days.</p>
+        <p>Investors <span class="set-blank"></span> of crypto prices every single hour.</p>
+      </div>
+
+      <div class="set-group" data-answer="scroll through"><span class="set-dz"></span>
+        <p>I tend to <span class="set-blank"></span> Instagram for twenty minutes before getting out of bed.</p>
+        <p>He wasted an entire lunch break <span class="set-blank"></span>ing <span class="set-blank"></span> job listings he wasn't qualified for.</p>
+        <p>Please don't <span class="set-blank"></span> TikTok while I'm trying to explain the homework.</p>
+      </div>
+
+      <div class="set-group" data-answer="neck-deep in"><span class="set-dz"></span>
+        <p>By April, most accountants are <span class="set-blank"></span> tax returns.</p>
+        <p>She is <span class="set-blank"></span> college applications and hasn't slept properly in weeks.</p>
+        <p>Once you are <span class="set-blank"></span> student debt, it feels impossible to climb out.</p>
+      </div>
+
+      <div class="set-group" data-answer="go fully remote"><span class="set-dz"></span>
+        <p>After the pandemic, many startups decided to <span class="set-blank"></span> to save on office costs.</p>
+        <p>She loves <span class="set-blank"></span>ing <span class="set-blank"></span> because she can work from a beach in Thailand.</p>
+        <p>Not every employee wants to <span class="set-blank"></span> — some miss social interaction.</p>
+      </div>
+
+      <div class="set-group" data-answer="hybrid setups"><span class="set-dz"></span>
+        <p><span class="set-blank"></span> require employees to come into the office two or three days a week.</p>
+        <p>Many companies prefer <span class="set-blank"></span> over fully remote or fully in-person models.</p>
+        <p><span class="set-blank"></span> can be confusing if the schedule changes every week.</p>
+      </div>
+
+      <div class="set-group" data-answer="double-edged sword"><span class="set-dz"></span>
+        <p>Social media is a <span class="set-blank"></span>: it connects you with friends but destroys your attention span.</p>
+        <p>Working from home is a <span class="set-blank"></span> — no commute, but no clear boundaries.</p>
+        <p>Praise from a boss can be a <span class="set-blank"></span> if it leads to extra unpaid work.</p>
+      </div>
+
+      <div class="set-group" data-answer="nail straight A's"><span class="set-dz"></span>
+        <p>She managed to <span class="set-blank"></span> while working twenty hours a week.</p>
+        <p>You don't need to <span class="set-blank"></span> to be successful in life.</p>
+        <p>He studied every night for two months just to <span class="set-blank"></span> this semester.</p>
+      </div>
+
+      <div class="set-group" data-answer="bad emotional regulation"><span class="set-dz"></span>
+        <p>Children with <span class="set-blank"></span> might scream or cry over small frustrations.</p>
+        <p><span class="set-blank"></span> can destroy friendships faster than anything else.</p>
+        <p>He realized his <span class="set-blank"></span> was the real reason he kept losing jobs.</p>
+      </div>
+
+      <div class="set-group" data-answer="helicopter parents"><span class="set-dz"></span>
+        <p><span class="set-blank"></span> often call professors to argue about their adult child's grades.</p>
+        <p>Growing up with <span class="set-blank"></span> made her terrible at making independent decisions.</p>
+        <p><span class="set-blank"></span> mean well, but they prevent kids from learning resilience.</p>
+      </div>
+
+      <div class="set-group" data-answer="articulate"><span class="set-dz"></span>
+        <p>She struggled to <span class="set-blank"></span> why she felt so anxious after the meeting.</p>
+        <p>Being able to <span class="set-blank"></span> your needs is a key skill in any relationship.</p>
+        <p>He wrote a journal every day to learn to <span class="set-blank"></span> his messy emotions.</p>
+      </div>
+
+      <div class="set-group" data-answer="have a meltdown"><span class="set-dz"></span>
+        <p>After the flight got canceled for the third time, the toddler started to <span class="set-blank"></span>.</p>
+        <p>I almost <span class="set-blank"></span> <b>(Past)</b> when my laptop crashed right before the deadline.</p>
+        <p>It's normal to <span class="set-blank"></span> when you're overwhelmed — just don't hurt anyone.</p>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="r4-1">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="r4-1">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="r4-1">↻ Reset</button>
+        <span class="card-score" data-score="r4-1"></span>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="section" id="speaking">
+    <div class="section-title"><span class="num">5</span> Speaking</div>
+    <div class="section-banner">
+      <svg class="banner" viewBox="0 0 1600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Speaking">
+        <rect width="1600" height="320" fill="#eef7f6"/>
+        <ellipse cx="350" cy="70" rx="280" ry="70" fill="#d4ebea" opacity=".9"/>
+        <ellipse cx="1200" cy="260" rx="300" ry="80" fill="#e3def5" opacity=".9"/>
+        <ellipse cx="800" cy="40" rx="220" ry="50" fill="#fae0dc" opacity=".8"/>
+        <g transform="translate(140,90)"><path d="M0 60 q0 -60 80 -60 q80 0 80 60 q0 60 -80 60 l-30 26 l4 -26 q-54 -10 -54 -60z" fill="#7c6bb8"/><circle cx="50" cy="60" r="8" fill="#fff"/><circle cx="80" cy="60" r="8" fill="#fff"/><circle cx="110" cy="60" r="8" fill="#fff"/></g>
+        <g transform="translate(380,120)"><path d="M0 50 q0 -50 66 -50 q66 0 66 50 q0 50 -66 50 l-24 22 l3 -22 q-45 -8 -45 -50z" fill="#3f9d9a"/><circle cx="42" cy="50" r="7" fill="#fff"/><circle cx="66" cy="50" r="7" fill="#fff"/><circle cx="90" cy="50" r="7" fill="#fff"/></g>
+        <g transform="translate(620,80)" fill="#e8705f"><rect x="40" y="0" width="36" height="80" rx="18"/><path d="M20 60 q0 40 38 40 q38 0 38 -40" fill="none" stroke="#e8705f" stroke-width="10" stroke-linecap="round"/><line x1="58" y1="100" x2="58" y2="140" stroke="#e8705f" stroke-width="10" stroke-linecap="round"/></g>
+        <g transform="translate(840,110)"><circle cx="50" cy="40" r="34" fill="#b9a6e0"/><path d="M10 120 q40 -40 80 0 l0 20 l-80 0z" fill="#b9a6e0"/></g>
+        <g transform="translate(980,110)"><circle cx="50" cy="40" r="34" fill="#8fd0c8"/><path d="M10 120 q40 -40 80 0 l0 20 l-80 0z" fill="#8fd0c8"/></g>
+        <g transform="translate(1160,90)" fill="#d9cdef"><path d="M0 50 q0 -50 70 -50 q70 0 70 50 q0 50 -70 50 l-26 22 l3 -22 q-47 -9 -47 -50z"/></g>
+        <g transform="translate(1360,130)" fill="#bfe3e0"><path d="M0 40 q0 -40 56 -40 q56 0 56 40 q0 40 -56 40 l-20 18 l2 -18 q-38 -7 -38 -40z"/></g>
+        <g fill="#e8705f"><path d="M560 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1120 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+        <g fill="#7c6bb8"><path d="M300 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1480 60 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+      </svg>
+    </div>
+
+    <div class="card warm">
+      <h3>Thursday</h3>
+      <p class="sentence">According to the video, how are Gen Z and Gen Alpha similar and different?</p>
+      <h3>Friday</h3>
+      <p class="sentence">Pick one question you like the most:<br>
+      Do you know anyone from Gen Z or Gen Alpha (or are you Gen Z)? Do you agree with the video?<br>
+      <b>Or:</b><br>
+      How might these generations change work culture in the future?</p>
+    </div>
+
+    <div class="card">
+      <h3>Study Buddy questions</h3>
+      <p class="sentence">1. Why are these two generations considered the most diverse in history?</p>
+      <p class="sentence">2. Do you think growing up online affects identity and self-image?</p>
+      <p class="sentence">3. Have you ever tried <b class="v">cutting back on tech</b>? What was the result?</p>
+      <p class="sentence">4. Have you ever <b class="v">bombed</b> a test or presentation? What did you learn from it?</p>
+      <p class="sentence">5. Do you ever catch yourself <b class="v">doomscrolling</b>? What kind of content keeps you hooked?</p>
+      <p class="sentence">6. Are you skincare obsessed, or do you keep things simple?</p>
+      <p class="sentence">7. Have you ever been <b class="v">ghosted</b> by someone? What happened?</p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <svg class="foot-emblem" viewBox="0 0 600 260" role="img" aria-label="Advanced Booster — Daria Talanova"><use href="#footerArt"/></svg>
+  <div class="copy">© Daria Talanova · Advanced Booster · dariatalanova.com</div>
+</footer>
+
+<div class="actions">
+  <button class="btn btn-primary" id="checkBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Check all answers
+  </button>
+  <button class="btn btn-tertiary" id="showAllBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M1 8 q7 -7 14 0 q-7 7 -14 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.6" fill="currentColor"/></svg>
+    <span class="lbl">Show all answers</span>
+  </button>
+  <button class="btn btn-secondary" id="resetBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M13 8 a5 5 0 1 1 -2 -4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 1.5 v3 h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Reset all
+  </button>
+</div>
+
+<script>
+const norm=s=>(s||'').trim().toLowerCase();
+const isCoarse=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches;
+let selected=null;
+function select(el){
+  if(selected)selected.classList.remove('selected');
+  selected=el||null;
+  if(selected)selected.classList.add('selected');
+}
+function returnChip(chip,sourceZone){
+  chip.innerHTML=chip.dataset.word;
+  chip.classList.remove('correct','incorrect','selected','matched');
+  chip.style.display='';
+  let bank;
+  if(sourceZone&&sourceZone.classList.contains('wo-target'))bank=sourceZone.closest('.wordorder').querySelector('.wo-bank');
+  else if(sourceZone&&sourceZone.classList.contains('col-zone'))bank=sourceZone.closest('.card').querySelector('.bank');
+  else bank=chip.closest('.card').querySelector('.bank');
+  bank.appendChild(chip);
+  if(selected===chip)select(null);
+}
+function placeChip(dz,chip){
+  const existing=dz.querySelector('.chip');
+  if(existing&&existing!==chip)returnChip(existing,dz);
+  dz.appendChild(chip);
+  chip.innerHTML=chip.dataset.word+' <span class="remove">×</span>';
+  select(null);
+}
+function placeSetChip(dz,chip){
+  const existing=dz.querySelector('.chip');
+  if(existing&&existing!==chip)returnChip(existing,dz);
+  dz.appendChild(chip);
+  chip.innerHTML=chip.dataset.word+' <span class="remove">×</span>';
+  select(null);
+}
+function placeColChip(zone,chip){
+  zone.querySelector('.col-items').appendChild(chip);
+  chip.innerHTML=chip.dataset.word+' <span class="remove">×</span>';
+  select(null);
+}
+function assignMatch(mt,item){
+  const label=mt.querySelector('.matched-label');
+  if(label.dataset.word){
+    const prev=document.querySelector('.match-item[data-word="'+CSS.escape(label.dataset.word)+'"]');
+    if(prev){prev.classList.remove('matched');prev.style.display='';}
+  }
+  label.dataset.word=item.dataset.word;
+  label.textContent=item.dataset.word+' ×';
+  label.style.display='inline-block';
+  mt.classList.add('filled');
+  item.classList.add('matched');
+  item.style.display='none';
+  select(null);
+}
+function unmatch(mt){
+  const label=mt.querySelector('.matched-label');
+  if(!label.dataset.word)return;
+  const item=document.querySelector('.match-item[data-word="'+CSS.escape(label.dataset.word)+'"]');
+  if(item){item.classList.remove('matched');item.style.display='';}
+  label.textContent='';label.style.display='none';delete label.dataset.word;
+  mt.classList.remove('filled');
+}
+
+const state={dragging:null,ghost:null,offsetX:0,offsetY:0,currentOver:null,isDragging:false,startX:0,startY:0};
+function pointerPos(e){return{x:e.clientX,y:e.clientY};}
+function makeDraggable(el,type){
+  if(isCoarse)return;
+  const start=e=>{
+    if(el.classList.contains('matched'))return;
+    state.startX=e.clientX;state.startY=e.clientY;state.isDragging=false;
+    const pos=pointerPos(e),rect=el.getBoundingClientRect();
+    state.offsetX=pos.x-rect.left;state.offsetY=pos.y-rect.top;
+    state.dragging={el,type,origin:el.parentElement};
+    el.classList.add('dragging');
+    const ghost=el.cloneNode(true);
+    ghost.classList.add('ghost');ghost.style.width=rect.width+'px';
+    ghost.style.left=(pos.x-state.offsetX)+'px';ghost.style.top=(pos.y-state.offsetY)+'px';
+    document.body.appendChild(ghost);state.ghost=ghost;
+    select(null);
+  };
+  el.addEventListener('mousedown',start);
+}
+function onMove(e){
+  if(!state.dragging)return;
+  if(!state.isDragging&&(Math.abs(e.clientX-state.startX)>5||Math.abs(e.clientY-state.startY)>5)){state.isDragging=true;}
+  if(state.isDragging){
+    e.preventDefault();
+    const pos=pointerPos(e);
+    if(state.ghost){state.ghost.style.left=(pos.x-state.offsetX)+'px';state.ghost.style.top=(pos.y-state.offsetY)+'px';state.ghost.style.display='none';}
+    const target=document.elementFromPoint(pos.x,pos.y);
+    if(state.ghost)state.ghost.style.display='';
+    if(state.currentOver)state.currentOver.classList.remove('drag-over');
+    const drop=target&&target.closest?target.closest('.dz,.bank,.match-target,.wo-target,.col-zone,.set-dz'):null;
+    if(drop){drop.classList.add('drag-over');state.currentOver=drop;}else state.currentOver=null;
+  }
+}
+function onEnd(e){
+  if(!state.dragging)return;
+  if(!state.isDragging){
+    if(state.ghost){state.ghost.remove();state.ghost=null;}
+    state.dragging.el.classList.remove('dragging');
+    state.dragging=null;
+    return;
+  }
+  const pos=pointerPos(e);
+  if(state.ghost)state.ghost.style.display='none';
+  const target=document.elementFromPoint(pos.x,pos.y);
+  if(state.ghost){state.ghost.remove();state.ghost=null;}
+  state.dragging.el.classList.remove('dragging');
+  if(state.currentOver)state.currentOver.classList.remove('drag-over');
+  const drop=target&&target.closest?target.closest('.dz,.bank,.match-target,.wo-target,.col-zone,.set-dz'):null;
+  const{el,type,origin}=state.dragging;
+  if(type==='chip'){
+    if(drop&&drop.classList.contains('dz'))placeChip(drop,el);
+    else if(drop&&drop.classList.contains('set-dz'))placeSetChip(drop,el);
+    else if(drop&&drop.classList.contains('col-zone'))placeColChip(drop,el);
+    else if(drop&&drop.classList.contains('wo-target')){drop.appendChild(el);el.innerHTML=el.dataset.word;}
+    else if(drop&&drop.classList.contains('bank')){drop.appendChild(el);el.innerHTML=el.dataset.word;}
+    else{origin.appendChild(el);el.innerHTML=el.dataset.word;}
+  }else if(type==='match'){
+    if(drop&&drop.classList.contains('match-target'))assignMatch(drop,el);
+  }
+  state.dragging=null;state.currentOver=null;
+}
+document.addEventListener('mousemove',onMove);
+document.addEventListener('mouseup',onEnd);
+document.querySelectorAll('.chip').forEach(el=>makeDraggable(el,'chip'));
+document.querySelectorAll('.match-item').forEach(el=>makeDraggable(el,'match'));
+
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('remove')){
+    const chip=e.target.closest('.chip');
+    returnChip(chip,chip.parentElement.closest('.col-zone')||chip.parentElement);
+    return;
+  }
+  if(e.target.classList.contains('matched-label')){
+    unmatch(e.target.closest('.match-target'));
+    return;
+  }
+  const chip=e.target.closest('.chip');
+  if(chip){
+    const parent=chip.parentElement;
+    if(parent.classList.contains('bank')||parent.classList.contains('wo-bank')){
+      select(chip.classList.contains('selected')?null:chip);
+      return;
+    }
+    if(parent.classList.contains('dz')||parent.classList.contains('wo-target')||parent.classList.contains('set-dz')){
+      returnChip(chip,parent);
+      return;
+    }
+    if(parent.classList.contains('col-items')){
+      returnChip(chip,parent.closest('.col-zone'));
+      return;
+    }
+  }
+  const mitem=e.target.closest('.match-item');
+  if(mitem){
+    select(mitem.classList.contains('selected')?null:mitem);
+    return;
+  }
+  if(selected){
+    const dz=e.target.closest('.dz');
+    if(dz&&selected.classList.contains('chip')){placeChip(dz,selected);return;}
+    const sdz=e.target.closest('.set-dz');
+    if(sdz&&selected.classList.contains('chip')){placeSetChip(sdz,selected);return;}
+    const cz=e.target.closest('.col-zone');
+    if(cz&&selected.classList.contains('chip')){placeColChip(cz,selected);return;}
+    const wot=e.target.closest('.wo-target');
+    if(wot&&selected.classList.contains('chip')){wot.appendChild(selected);selected.innerHTML=selected.dataset.word;select(null);return;}
+    const mt=e.target.closest('.match-target');
+    if(mt&&selected.classList.contains('match-item')){assignMatch(mt,selected);return;}
+  }
+});
+
+const cardResults={};
+function clearCard(card){
+  card.querySelectorAll('.dz,.hint-input,.match-target,.chip,.blank,.wordorder,.wo-target,.col-zone,.set-dz').forEach(el=>el.classList.remove('correct','incorrect','answer-revealed'));
+  card.querySelectorAll('.chip.selected,.match-item.selected').forEach(el=>el.classList.remove('selected'));
+  if(selected&&card.contains(selected))selected=null;
+  card.querySelectorAll('.answer-key').forEach(el=>el.remove());
+  card.classList.remove('correct','incorrect','show-answers');
+  const btn=card.querySelector('.btn-showanswers');
+  if(btn){btn.classList.remove('active');btn.textContent='👁 Show answers';}
+}
+function evaluateCard(card){
+  clearCard(card);
+  let correct=0,total=0;
+  const task=card.dataset.task;
+  if(task==='dragfill'){
+    card.querySelectorAll('.dz[data-answer]').forEach(dz=>{
+      total++;
+      const chip=dz.querySelector('.chip');
+      if(chip&&chip.dataset.word===dz.dataset.answer){dz.classList.add('correct');chip.classList.add('correct');correct++;}
+      else{dz.classList.add('incorrect');if(chip)chip.classList.add('incorrect');}
+    });
+  }else if(task==='match'){
+    card.querySelectorAll('.match-target[data-answer]').forEach(mt=>{
+      total++;
+      const label=mt.querySelector('.matched-label');
+      if(label&&label.dataset.word===mt.dataset.answer){mt.classList.add('correct');correct++;}
+      else mt.classList.add('incorrect');
+    });
+  }else if(task==='colsort'){
+    card.querySelectorAll('.col-zone[data-answer]').forEach(zone=>{
+      total++;
+      const got=[...zone.querySelectorAll('.col-items .chip')].map(c=>c.dataset.word).sort().join('|');
+      const want=zone.dataset.answer.split('|').sort().join('|');
+      if(got===want){zone.classList.add('correct');zone.querySelectorAll('.chip').forEach(c=>c.classList.add('correct'));correct++;}
+      else{zone.classList.add('incorrect');zone.querySelectorAll('.chip').forEach(c=>{if(!want.split('|').includes(c.dataset.word))c.classList.add('incorrect');});}
+    });
+  }else if(task==='typehint'){
+    card.querySelectorAll('.hint-input input[data-answer]').forEach(inp=>{
+      total++;
+      const wrap=inp.closest('.hint-input');
+      if(norm(inp.value)===norm(inp.dataset.answer)){wrap.classList.add('correct');correct++;}
+      else wrap.classList.add('incorrect');
+    });
+  }else if(task==='setfill'){
+    card.querySelectorAll('.set-group[data-answer]').forEach(group=>{
+      total++;
+      const dz=group.querySelector('.set-dz');
+      const chip=dz&&dz.querySelector('.chip');
+      if(chip&&chip.dataset.word===group.dataset.answer){dz.classList.add('correct');chip.classList.add('correct');correct++;}
+      else{dz.classList.add('incorrect');if(chip)chip.classList.add('incorrect');}
+    });
+  }else if(task==='wordorder'){
+    card.querySelectorAll('.wordorder').forEach(wo=>{
+      total++;
+      const seq=[...wo.querySelectorAll('.wo-target .chip')].map(c=>c.dataset.word).join('|');
+      if(seq===wo.dataset.answer){wo.classList.add('correct');correct++;}
+      else wo.classList.add('incorrect');
+    });
+  }
+  cardResults[card.dataset.id]={correct,total};
+  card.classList.add(correct===total?'correct':'incorrect');
+  const sc=card.querySelector('.card-score');
+  if(sc){sc.textContent='✓ '+correct+' / '+total;sc.className='card-score '+(correct===total?'good':'bad');}
+  updateGlobal();
+}
+function showAnswers(card){
+  hideAnswers(card);
+  const task=card.dataset.task;
+  if(task==='dragfill'){
+    card.querySelectorAll('.dz[data-answer]').forEach(dz=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+dz.dataset.answer;
+      dz.appendChild(exp);
+    });
+  }else if(task==='match'){
+    card.querySelectorAll('.match-target[data-answer]').forEach(mt=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='→ '+mt.dataset.answer;
+      mt.appendChild(exp);
+    });
+  }else if(task==='colsort'){
+    card.querySelectorAll('.col-zone[data-answer]').forEach(zone=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';
+      exp.textContent='✓ '+zone.dataset.answer.split('|').join(', ');
+      zone.appendChild(exp);
+    });
+  }else if(task==='typehint'){
+    card.querySelectorAll('.hint-input input[data-answer]').forEach(inp=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+inp.dataset.answer;
+      inp.closest('.hint-input').appendChild(exp);
+    });
+  }else if(task==='setfill'){
+    card.querySelectorAll('.set-group[data-answer]').forEach(group=>{
+      const dz=group.querySelector('.set-dz');
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+group.dataset.answer;
+      if(dz)dz.appendChild(exp);
+    });
+  }else if(task==='wordorder'){
+    card.querySelectorAll('.wordorder').forEach(wo=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';
+      exp.textContent='✓ '+wo.dataset.answer.replace(/\|/g,' ');
+      wo.appendChild(exp);
+    });
+  }
+  card.classList.add('show-answers');
+}
+function hideAnswers(card){
+  card.querySelectorAll('.answer-key').forEach(el=>el.remove());
+  card.classList.remove('show-answers');
+}
+function resetCard(card){
+  clearCard(card);
+  card.querySelectorAll('.dz .chip').forEach(chip=>returnChip(chip,chip.parentElement));
+  card.querySelectorAll('.wo-target .chip').forEach(chip=>returnChip(chip,chip.parentElement));
+  card.querySelectorAll('.set-dz .chip').forEach(chip=>returnChip(chip,chip.parentElement));
+  card.querySelectorAll('.col-items .chip').forEach(chip=>returnChip(chip,chip.closest('.col-zone')));
+  card.querySelectorAll('.match-target').forEach(mt=>unmatch(mt));
+  card.querySelectorAll('.hint-input input').forEach(i=>{i.value='';});
+  card.querySelectorAll('input.blank').forEach(i=>{i.value='';});
+  delete cardResults[card.dataset.id];
+  const sc=card.querySelector('.card-score');if(sc){sc.textContent='';sc.className='card-score';}
+  updateGlobal();
+  setTimeout(sizeAllInputs,0);
+}
+function updateGlobal(){
+  let c=0,t=0;
+  Object.values(cardResults).forEach(r=>{c+=r.correct;t+=r.total;});
+  document.getElementById('scoreBadge').textContent=c+' / '+t;
+  document.getElementById('progressFill').style.width=(t?Math.round(c/t*100):0)+'%';
+}
+function getCard(id){return document.querySelector('.card[data-id="'+id+'"]');}
+document.querySelectorAll('.btn-check').forEach(b=>b.addEventListener('click',()=>evaluateCard(getCard(b.dataset.card))));
+document.querySelectorAll('.btn-resetcard').forEach(b=>b.addEventListener('click',()=>resetCard(getCard(b.dataset.card))));
+document.querySelectorAll('.btn-showanswers').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const card=getCard(b.dataset.card);
+    if(card.classList.contains('show-answers')){
+      hideAnswers(card);
+      b.classList.remove('active');
+      b.textContent='👁 Show answers';
+    }else{
+      showAnswers(card);
+      b.classList.add('active');
+      b.textContent='👁 Hide answers';
+    }
+  });
+});
+
+const banner=document.getElementById('resultBanner');
+document.getElementById('checkBtn').addEventListener('click',()=>{
+  let c=0,t=0;
+  document.querySelectorAll('.card[data-task]').forEach(card=>{
+    evaluateCard(card);
+    c+=cardResults[card.dataset.id].correct;t+=cardResults[card.dataset.id].total;
+  });
+  const pct=t?Math.round(c/t*100):0;
+  banner.className='result-banner show '+(pct>=90?'excellent':pct>=60?'good':'try-again');
+  banner.innerHTML=pct>=90?'🎉 Excellent! '+c+'/'+t+' — you\'re officially tech-savvy!'
+    :pct>=60?'👍 Good job! '+c+'/'+t+' — use "Show answers" to see the correct ones.'
+    :'💪 Keep going! '+c+'/'+t+' — use "Show answers" to check the correct ones.';
+  banner.scrollIntoView({behavior:'smooth',block:'center'});
+});
+const showAllBtn=document.getElementById('showAllBtn');
+const showAllLbl=showAllBtn.querySelector('.lbl');
+showAllBtn.addEventListener('click',()=>{
+  const anyShown=[...document.querySelectorAll('.card.show-answers')].length>0;
+  document.querySelectorAll('.card[data-task]').forEach(card=>{
+    const btn=card.querySelector('.btn-showanswers');
+    if(anyShown){
+      hideAnswers(card);
+      if(btn){btn.classList.remove('active');btn.textContent='👁 Show answers';}
+    }else{
+      showAnswers(card);
+      if(btn){btn.classList.add('active');btn.textContent='👁 Hide answers';}
+    }
+  });
+  if(anyShown){showAllBtn.classList.remove('active');showAllLbl.textContent='Show all answers';}
+  else{showAllBtn.classList.add('active');showAllLbl.textContent='Hide all answers';}
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Reset all answers?'))return;
+  document.querySelectorAll('.card[data-task]').forEach(resetCard);
+  banner.className='result-banner';
+  showAllBtn.classList.remove('active');
+  showAllLbl.textContent='Show all answers';
+  try { localStorage.removeItem(progressStorageKey); } catch (error) {}
+});
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+}));
+
+/* ==== АВТО-РАСШИРЕНИЕ ВСЕХ ПОЛЕЙ ВВОДА ==== */
+function sizeHintInput(inp){
+  const len=(inp.value||'').length;
+  inp.style.width=Math.max(9,len+2)+'ch';
+}
+function sizeBlankInput(inp){
+  const len=(inp.value||'').length;
+  inp.style.width=Math.max(6,len+2)+'ch';
+}
+function sizeAllInputs(){
+  document.querySelectorAll('.hint-input input').forEach(sizeHintInput);
+  document.querySelectorAll('input.blank').forEach(sizeBlankInput);
+}
+document.addEventListener('input',e=>{
+  if(e.target&&e.target.matches){
+    if(e.target.matches('.hint-input input'))sizeHintInput(e.target);
+    else if(e.target.matches('input.blank'))sizeBlankInput(e.target);
+  }
+});
+window.addEventListener('load',sizeAllInputs);
+sizeAllInputs();
+document.querySelectorAll('.btn-resetcard, #resetBtn').forEach(b=>b.addEventListener('click',()=>setTimeout(sizeAllInputs,0)));
+
+/* ==== СОХРАНЕНИЕ ПРОГРЕССА В БРАУЗЕРЕ ==== */
+const progressStorageKey = 'advancedBoosterProgress:' + location.pathname;
+
+function collectProgress() {
+  const cards = {};
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const task = card.dataset.task;
+    const data = {};
+
+    // Чипы (dragfill / colsort / wordorder / match — все через .chip[data-word])
+    const chips = [...card.querySelectorAll('.chip[data-word]')].map(chip => {
+      const parent = chip.parentElement;
+      const type = ['dz', 'set-dz', 'col-items', 'wo-target', 'bank', 'wo-bank']
+        .find(cls => parent.classList.contains(cls));
+      const targets = [...card.querySelectorAll('.' + (type || 'bank'))];
+      return {
+        word: chip.dataset.word,
+        parentType: type || 'bank',
+        parentIndex: Math.max(0, targets.indexOf(parent))
+      };
+    });
+    if (chips.length) data.chips = chips;
+
+    // Match (collocations / halves)
+    const matches = [...card.querySelectorAll('.match-target')].map(target => {
+      const label = target.querySelector('.matched-label');
+      return label?.dataset.word || '';
+    });
+    if (matches.some(Boolean)) data.matches = matches;
+
+    // PicMatch (картинка + слово)
+    const pics = [...card.querySelectorAll('.pic-match-item')].map(pm => {
+      const label = pm.querySelector('.pic-label');
+      return label?.dataset.word || '';
+    });
+    if (pics.some(Boolean)) data.pics = pics;
+
+    // Radio
+    const radios = [...card.querySelectorAll('.dz-radio')].map(dz => dz.dataset.selected || '');
+    if (radios.some(Boolean)) data.radios = radios;
+
+    // Select / input / textarea
+    const inputs = [...card.querySelectorAll('input, textarea, select')].map(el => el.value);
+    if (inputs.some(v => v !== '')) data.inputs = inputs;
+
+    data.checked = !!cardResults[card.dataset.id];
+    data.showAnswers = card.classList.contains('show-answers');
+
+    cards[card.dataset.id] = data;
+  });
+
+  return {
+    cards,
+    textareas: [...document.querySelectorAll('textarea:not(.card textarea)')].map(el => el.value),
+    showAll: typeof showAllBtn !== 'undefined' ? showAllBtn.classList.contains('active') : false
+  };
+}
+
+let saveProgressTimer;
+function saveProgress() {
+  clearTimeout(saveProgressTimer);
+  saveProgressTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(progressStorageKey, JSON.stringify(collectProgress()));
+    } catch (e) {
+      console.warn('Could not save lesson progress:', e);
+    }
+  }, 120);
+}
+
+function restoreProgress() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(progressStorageKey) || 'null'); }
+  catch (e) { return; }
+  if (!saved) return;
+
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const data = saved.cards?.[card.dataset.id];
+    if (!data) return;
+
+    // 1. Чипы (dragfill / setfill / wordorder / colsort)
+    (data.chips || []).forEach(item => {
+      const chip = [...card.querySelectorAll('.chip[data-word]')]
+        .find(el => el.dataset.word === item.word);
+      if (!chip) return;
+      const targets = [...card.querySelectorAll('.' + item.parentType)];
+      const parent = targets[item.parentIndex];
+      if (parent) {
+        parent.appendChild(chip);
+        chip.innerHTML = (item.parentType === 'dz' || item.parentType === 'set-dz')
+          ? chip.dataset.word + ' <span class="remove">×</span>'
+          : chip.dataset.word;
+        chip.style.display = '';
+      }
+    });
+
+    // 2. Match (text)
+    (data.matches || []).forEach((word, index) => {
+      if (!word) return;
+      const target = card.querySelectorAll('.match-target')[index];
+      const item = [...card.querySelectorAll('.match-item')]
+        .find(el => el.dataset.word === word && !el.classList.contains('matched'));
+      if (target && item && typeof assignMatch === 'function') assignMatch(target, item);
+    });
+
+    // 3. PicMatch
+    (data.pics || []).forEach((word, index) => {
+      if (!word) return;
+      const pm = card.querySelectorAll('.pic-match-item')[index];
+      if (!pm) return;
+      const item = [...card.querySelectorAll('.bank .chip[data-word]')]
+        .find(el => el.dataset.word === word && !el.classList.contains('matched'));
+      if (item) {
+        const label = pm.querySelector('.pic-label');
+        label.dataset.word = item.dataset.word;
+        label.innerHTML = '<span class="user-word">' + item.dataset.word + '</span>';
+        pm.classList.add('filled');
+        item.classList.add('matched');
+        item.style.display = 'none';
+      }
+    });
+
+    // 4. Radio
+    (data.radios || []).forEach((selected, index) => {
+      if (!selected) return;
+      const dz = card.querySelectorAll('.dz-radio')[index];
+      if (!dz) return;
+      const sent = dz.closest('.sentence');
+      if (sent) {
+        sent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        const opt = sent.querySelector('.option[data-value="' + CSS.escape(selected) + '"]');
+        if (opt) { opt.classList.add('selected'); dz.dataset.selected = selected; }
+      }
+    });
+
+    // 5. Inputs / selects / textareas внутри карточки
+    const controls = [...card.querySelectorAll('input, textarea, select')];
+    (data.inputs || []).forEach((value, index) => {
+      if (controls[index] && value) controls[index].value = value;
+    });
+
+    // 6. Проверка и показ ответов
+    if (data.checked && typeof evaluateCard === 'function') evaluateCard(card);
+    if (data.showAnswers && typeof showAnswers === 'function') {
+      showAnswers(card);
+      const button = card.querySelector('.btn-showanswers');
+      if (button) { button.classList.add('active'); button.textContent = '👁 Hide answers'; }
+    }
+  });
+
+  // Textareas вне карточек
+  const textareas = [...document.querySelectorAll('textarea:not(.card textarea)')];
+  (saved.textareas || []).forEach((value, index) => {
+    if (textareas[index] && value) textareas[index].value = value;
+  });
+
+  if (saved.showAll && typeof showAllBtn !== 'undefined') {
+    showAllBtn.classList.add('active');
+    if (typeof showAllLbl !== 'undefined') showAllLbl.textContent = 'Hide all answers';
+  }
+
+  if (typeof updateGlobal === 'function') updateGlobal();
+  if (typeof sizeAllInputs === 'function') sizeAllInputs();
+}
+
+// Автосохранение
+document.addEventListener('input', saveProgress);
+document.addEventListener('change', saveProgress);
+
+const progressObserver = new MutationObserver(saveProgress);
+document.querySelectorAll('.card[data-id]').forEach(card => {
+  progressObserver.observe(card, {
+    subtree: true, childList: true, characterData: true, attributes: true,
+    attributeFilter: ['class', 'style', 'value', 'data-word', 'data-selected']
+  });
+});
+
+restoreProgress();
+window.addEventListener('beforeunload', saveProgress);
+
+</script>
+</body>
+</html>
