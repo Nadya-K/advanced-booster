@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ten Things Not Worth Buying — Interactive Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7c6bb8; --purple-dark: #5f4fa1; --purple-light: #e3def5;
+    --teal: #3f9d9a; --teal-dark: #2d7c79; --teal-light: #d4ebea;
+    --coral: #e8705f; --coral-dark: #c55444; --coral-light: #fae0dc;
+    --ink: #2b2b3a; --soft: #f4f6f9; --bg: #f8f9fc;
+    --success: #5cb85c; --error: #d9534f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', 'Segoe UI', -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; padding-bottom: 150px; -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal); text-decoration: none; }
+
+  .header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(124,107,184,0.1); padding: 12px 24px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 20px rgba(124,107,184,0.04); }
+  .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .brand .logo { width: 44px; height: 44px; }
+  .brand .brand-text { line-height: 1.2; }
+  .brand .brand-text b { display: block; color: var(--purple); font-size: 18px; font-weight: 800; }
+  .brand .brand-text span { display: block; color: var(--teal); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; flex: 1 1 auto; }
+  .nav a { padding: 6px 14px; border-radius: 999px; background: var(--soft); color: var(--purple); font-weight: 600; font-size: 13px; transition: all 0.2s ease; white-space: nowrap; }
+  .nav a:hover { background: var(--purple); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,107,184,0.2); }
+  .nav a.links-btn { background: var(--teal-light); color: var(--teal-dark); }
+  .nav a.links-btn:hover { background: var(--teal); color: #fff; }
+  .progress-wrap { display: flex; align-items: center; gap: 12px; flex-shrink: 0; margin-left: auto; }
+  .progress-bar { width: 140px; height: 8px; background: var(--purple-light); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--teal)); width: 0%; transition: width 0.5s ease; }
+  .score-badge { background: var(--purple); color: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+  .cover-wrap { padding: 24px 24px 12px; }
+  .cover-card { max-width: 880px; margin: 0 auto; background: #fff; border-radius: 24px; overflow: hidden; border: 1px solid rgba(124,107,184,0.08); box-shadow: 0 12px 40px rgba(124,107,184,0.08); height: 400px; display: flex; flex-direction: column; }
+  .cover-img { height: 62%; background: #eae6f7; flex: 0 0 62%; }
+  .cover-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 50%; display: block; }
+  .cover-text { height: 38%; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 16px 32px; text-align: center; background: #fff; }
+  .cover-brand { color: var(--teal); font-weight: 800; font-size: 14px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .cover-text h1 { color: var(--purple); font-size: 36px; font-weight: 800; line-height: 1.12; margin: 0; letter-spacing: -0.02em; }
+  .cover-text p { color: #6b7280; font-size: 16px; margin: 0; font-weight: 500; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 24px; }
+  .section { margin-bottom: 48px; scroll-margin-top: 100px; position: relative; }
+  .section-title { font-size: 24px; font-weight: 800; color: var(--purple); margin-bottom: 20px; display: flex; align-items: center; gap: 14px; letter-spacing: -0.02em; }
+  .section-title .num { background: var(--purple); color: #fff; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; flex-shrink: 0; }
+  .section-banner { margin: 16px 0 20px; }
+  .banner, svg.banner { width: 100%; height: auto; display: block; border-radius: 20px; }
+  .instruction { background: var(--teal-light); border-left: 4px solid var(--teal); padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-size: 15px; color: var(--teal-dark); font-weight: 500; }
+
+  .card { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 24px rgba(124,107,184,0.06); margin-bottom: 24px; border: 1px solid rgba(124,107,184,0.08); }
+  .card.warm { border-left: 5px solid var(--coral); }
+  .card h3 { color: var(--teal); font-size: 19px; font-weight: 700; margin-bottom: 16px; }
+  .card.correct { border-color: var(--success); box-shadow: 0 4px 24px rgba(92,184,92,0.1); }
+  .card.incorrect { border-color: var(--error); box-shadow: 0 4px 24px rgba(217,83,79,0.1); }
+  .card-actions { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed rgba(124,107,184,0.2); flex-wrap: wrap; }
+  .btn { padding: 10px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s ease; font-family: inherit; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-small { padding: 8px 16px; font-size: 13.5px; border-radius: 10px; }
+  .btn-check { background: var(--teal); color: #fff; }
+  .btn-check:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(63,157,154,0.3); }
+  .btn-resetcard { background: var(--coral-light); color: var(--coral-dark); }
+  .btn-resetcard:hover { background: var(--coral); color: #fff; transform: translateY(-2px); }
+  .btn-showanswers { background: var(--soft); color: var(--purple); border: 1px solid rgba(124,107,184,0.15); }
+  .btn-showanswers:hover { background: var(--purple-light); transform: translateY(-2px); }
+  .btn-showanswers.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .card-score { margin-left: auto; font-weight: 700; font-size: 14px; color: var(--purple); }
+  .card-score.good { color: var(--success); }
+  .card-score.bad { color: var(--error); }
+
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  .links a { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 600; font-size: 14px; transition: all 0.2s ease; }
+  .links a:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(63,157,154,0.25); }
+  .links a.alt { background: var(--coral); }
+  .links a.pur { background: var(--purple); }
+
+  .idea-box { width: 100%; min-height: 120px; border: 2px solid var(--purple-light); border-radius: 14px; padding: 14px 16px; font: inherit; font-size: 15px; outline: none; resize: vertical; background: #fff; color: var(--ink); transition: border-color 0.2s; }
+  .idea-box:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(124,107,184,0.1); }
+
+  .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid rgba(124,107,184,0.15); background: #101018; box-shadow: 0 6px 24px rgba(124,107,184,0.10); margin: 0 0 12px; }
+  .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
+  @supports not (aspect-ratio: 16 / 9) { .video-frame { height: 0; padding-bottom: 56.25%; } }
+
+  .bank { border: 2px dashed rgba(63,157,154,0.3); background: var(--teal-light); border-radius: 16px; padding: 16px; margin-bottom: 20px; min-height: 70px; display: flex; flex-wrap: wrap; gap: 10px; transition: background 0.2s; }
+  .bank.drag-over { background: #b8e0df; border-style: solid; }
+  .chip { background: #fff; color: var(--teal); border: 1.5px solid var(--teal); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: grab; user-select: none; transition: all 0.2s ease; touch-action: none; box-shadow: 0 2px 8px rgba(63,157,154,0.08); }
+  .chip:hover { background: var(--teal); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(63,157,154,0.2); }
+  .chip.dragging { opacity: 0.4; }
+  .chip.ghost { position: fixed; pointer-events: none; z-index: 1000; box-shadow: 0 8px 24px rgba(0,0,0,0.15); transform: scale(1.05); }
+  .chip.correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .chip.incorrect { background: var(--error); color: #fff; border-color: var(--error); }
+  .chip .remove { margin-left: 6px; cursor: pointer; opacity: 0.65; font-weight: 900; }
+  .chip .remove:hover { opacity: 1; }
+  .chip.selected, .match-item.selected { outline: 3px solid var(--coral); outline-offset: 2px; transform: scale(1.05); box-shadow: 0 4px 12px rgba(232,112,95,0.3); }
+
+  .sentence { padding: 14px 18px; margin-bottom: 12px; background: var(--soft); border-radius: 14px; font-size: 16px; line-height: 1.7; overflow-wrap: break-word; }
+  .dz { display: inline-block; min-width: 110px; min-height: 32px; background: rgba(255,255,255,0.8); border: 2px dashed var(--purple); border-radius: 10px; padding: 2px 10px; margin: 0 4px; vertical-align: middle; transition: all 0.2s ease; position: relative; }
+  .dz.drag-over { background: var(--purple-light); border-style: solid; transform: scale(1.05); }
+  .dz .chip { font-size: 13px; padding: 4px 10px; }
+  .dz.correct { background: #e8f5e8; border-color: var(--success); border-style: solid; }
+  .dz.incorrect { background: #fbe9e7; border-color: var(--error); border-style: solid; }
+
+  .select-wrap { display: inline-flex; align-items: center; margin: 0 4px; vertical-align: middle; }
+  .select-wrap select { appearance: none; -webkit-appearance: none; -moz-appearance: none; background: #fff; border: 2px solid var(--purple-light); border-radius: 8px; padding: 6px 32px 6px 12px; font-size: 15px; font-family: inherit; font-weight: 600; color: var(--ink); cursor: pointer; outline: none; transition: all 0.2s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237c6bb8' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+  .select-wrap select:hover { border-color: var(--purple); }
+  .select-wrap select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,107,184,0.15); }
+  .select-wrap select.correct { border-color: var(--success); background-color: #e8f5e8; }
+  .select-wrap select.incorrect { border-color: var(--error); background-color: #fbe9e7; }
+
+  .wordorder { margin-bottom: 20px; }
+  .wo-num { font-weight: 700; color: var(--purple); font-size: 15px; display: block; margin-bottom: 8px; }
+  .wordorder .bank { margin-bottom: 10px; }
+  .wo-target { min-height: 56px; border: 2px dashed var(--purple); border-radius: 14px; background: #fff; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; transition: all 0.2s ease; }
+  .wo-target.drag-over { background: var(--purple-light); border-style: solid; }
+  .wordorder.correct .wo-target { border-color: var(--success); background: #e8f5e8; }
+  .wordorder.incorrect .wo-target { border-color: var(--error); background: #fbe9e7; }
+  .wordorder .answer-key { display: block; margin: 10px 0 0; white-space: normal; font-size: 14px; }
+
+  .answer-key { display: inline-block; margin-left: 6px; background: var(--success); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; vertical-align: middle; box-shadow: 0 2px 6px rgba(92,184,92,0.3); animation: popIn 0.25s ease; }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+  .match-target .answer-key { margin-left: auto; font-size: 12px; padding: 2px 8px; white-space: normal; text-align: right; }
+
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px){ .match-grid { grid-template-columns: 1fr; } }
+  .match-col h4 { font-size: 13px; color: var(--coral); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; font-weight: 700; }
+  .match-item { background: var(--coral-light); border: 1.5px solid var(--coral); padding: 12px 16px; border-radius: 12px; margin-bottom: 10px; cursor: grab; font-size: 14.5px; font-weight: 600; transition: all 0.2s ease; touch-action: none; }
+  .match-item:hover { background: var(--coral); color: #fff; transform: translateX(4px); }
+  .match-item.dragging { opacity: 0.4; }
+  .match-item.matched { display: none; }
+  .match-item.ghost { position: fixed; pointer-events: none; z-index: 1000; display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .match-target { background: #fff; border: 2px dashed rgba(124,107,184,0.3); padding: 12px 16px; border-radius: 12px; margin-bottom: 10px; min-height: 48px; font-size: 14.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: all 0.2s; flex-wrap: wrap; }
+  .match-target .term { font-weight: 600; color: var(--purple); }
+  .match-target.drag-over { background: var(--purple-light); border-style: solid; }
+  .match-target.filled { background: var(--purple-light); border-style: solid; }
+  .match-target .matched-label { background: var(--coral); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .match-target.correct { background: #e8f5e8; border-color: var(--success); }
+  .match-target.incorrect { background: #fbe9e7; border-color: var(--error); }
+
+  .hint-input { display: inline-flex; align-items: stretch; margin: 0 4px; vertical-align: middle; max-width: calc(100% - 8px); }
+  .hint-input .first-letter { background: var(--purple); color: #fff; font-weight: 700; padding: 6px 10px; border-radius: 8px 0 0 8px; font-size: 15px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .hint-input input { border: 2px solid rgba(124,107,184,0.2); border-left: none; border-radius: 0 8px 8px 0; padding: 6px 10px; font-size: 15px; font-family: inherit; font-weight: 600; min-width: 40px; width: auto; flex: 0 1 auto; box-sizing: border-box; outline: none; transition: border-color 0.2s, width 0.15s ease; }
+  .hint-input input:focus { border-color: var(--purple); }
+  .hint-input .answer-key { white-space: normal; }
+  .hint-input.correct input { border-color: var(--success); background: #e8f5e8; }
+  .hint-input.incorrect input { border-color: var(--error); background: #fbe9e7; }
+
+  .col-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 560px){ .col-grid { grid-template-columns: 1fr; } }
+  .col-zone { background: #fff; border: 2px dashed rgba(124,107,184,0.35); border-radius: 14px; padding: 12px; min-height: 150px; transition: all 0.2s; }
+  .col-zone h5 { text-align: center; color: var(--purple); font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+  .col-zone .col-items { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .col-zone .col-items .chip { text-align: center; font-size: 12.5px; padding: 6px 10px; cursor: grab; }
+  .col-zone.drag-over { background: var(--purple-light); border-style: solid; }
+  .col-zone.correct { border-color: var(--success); border-style: solid; background: #e8f5e8; }
+  .col-zone.incorrect { border-color: var(--error); border-style: solid; background: #fbe9e7; }
+  .col-zone .answer-key { display: block; margin: 8px 0 0; white-space: normal; font-size: 12px; }
+
+  details.text-details { background: var(--soft); border-radius: 16px; padding: 8px 20px; border: 1px solid rgba(124,107,184,0.1); }
+  details.text-details summary { cursor: pointer; font-weight: 700; color: var(--purple); padding: 12px 0; font-size: 16px; }
+  details.text-details[open] summary { border-bottom: 1px dashed rgba(124,107,184,0.2); margin-bottom: 16px; }
+  details.text-details p { font-size: 16px; text-align: justify; margin-bottom: 16px; line-height: 1.7; }
+  details.text-details .sub { font-weight: 800; color: var(--ink); margin: 22px 0 10px; font-size: 17px; }
+  b.v { color: var(--purple); font-weight: 700; }
+
+  .actions { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 999px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 8px 32px rgba(124,107,184,0.15), 0 2px 8px rgba(124,107,184,0.08); z-index: 100; max-width: calc(100vw - 32px); border: 1px solid rgba(124,107,184,0.1); }
+  .actions .btn { padding: 12px 24px; font-size: 15px; }
+  .actions .ic { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-primary { background: var(--purple); color: #fff; box-shadow: 0 4px 16px rgba(124,107,184,0.3); }
+  .btn-primary:hover { background: var(--purple-dark); transform: translateY(-2px); }
+  .btn-secondary, .btn-tertiary { background: #fff; color: var(--purple); border: 1px solid rgba(124,107,184,0.2); }
+  .btn-secondary:hover, .btn-tertiary:hover { background: var(--soft); transform: translateY(-2px); }
+  .btn-tertiary.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  .result-banner { display: none; padding: 20px; border-radius: 16px; margin: 0 0 24px; text-align: center; font-weight: 700; font-size: 18px; }
+  .result-banner.show { display: block; animation: slideIn 0.5s ease; }
+  .result-banner.excellent { background: linear-gradient(135deg, var(--success), #4cae4c); color: #fff; }
+  .result-banner.good { background: linear-gradient(135deg, var(--teal), var(--purple)); color: #fff; }
+  .result-banner.try-again { background: linear-gradient(135deg, var(--coral), var(--coral-dark)); color: #fff; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .footer { text-align: center; padding: 16px 24px 40px; }
+  .footer .foot-emblem { height: 160px; width: auto; margin: 0 auto 12px; display: block; opacity: 0.9; }
+  .footer .copy { font-size: 14px; color: #9a93b5; font-weight: 500; }
+
+  @media (pointer: coarse){
+    .chip { padding: 12px 18px; font-size: 15px; }
+    .match-item { padding: 14px 16px; font-size: 15px; }
+    .match-target { min-height: 56px; font-size: 15px; }
+    .dz { min-width: 120px; min-height: 40px; }
+    .dz .chip { font-size: 14px; }
+    .hint-input input { min-width: 50px; font-size: 16px; padding: 7px 10px; }
+    .hint-input .first-letter { font-size: 16px; padding: 7px 10px; }
+    .btn { padding: 14px 24px; font-size: 15px; }
+    .btn-small { padding: 12px 18px; font-size: 14px; }
+    .wo-target { min-height: 64px; }
+    .section-title { font-size: 22px; }
+    .card h3 { font-size: 18px; }
+    .sentence { font-size: 15.5px; line-height: 1.7; }
+    .instruction { font-size: 15px; }
+    .cover-card { height: auto; min-height: 280px; }
+    .cover-img { height: 200px; flex: 0 0 200px; }
+    .cover-text { height: auto; flex: 1 1 auto; padding: 14px 20px 18px; gap: 6px; }
+    .cover-brand { font-size: 12px; letter-spacing: 0.15em; }
+    .cover-text h1 { font-size: 24px; }
+    .cover-text p { font-size: 14px; }
+    .select-wrap select { font-size: 16px; padding: 8px 36px 8px 12px; }
+    .col-zone { min-height: 170px; }
+    .match-target { flex-direction: column; align-items: stretch; gap: 8px; }
+    .match-target .term { font-size: 15px; }
+    .match-target .matched-label { display: block; width: 100%; text-align: center; white-space: normal; padding: 8px 12px; box-sizing: border-box; }
+    .match-target .answer-key { display: block; margin: 0; white-space: normal; text-align: left; width: 100%; font-size: 13px; padding: 6px 10px; box-sizing: border-box; }
+    .video-frame { border-radius: 12px; }
+  }
+
+  @media (max-width: 760px){
+    .header { padding: 10px 12px; gap: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .header::-webkit-scrollbar { display: none; }
+    .brand { flex-shrink: 0; }
+    .brand .brand-text span { display: none; }
+    .brand .logo { width: 36px; height: 36px; }
+    .brand .brand-text b { font-size: 15px; }
+    .progress-wrap { flex-shrink: 0; }
+    .progress-bar { width: 60px; }
+    .nav { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; }
+    .nav a { font-size: 12px; padding: 6px 12px; white-space: nowrap; }
+    .actions { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: calc(100vw - 24px); padding: 8px; gap: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .actions::-webkit-scrollbar { display: none; }
+    .actions .btn { flex: 0 0 auto; padding: 10px 14px; font-size: 12px; white-space: nowrap; }
+    .actions .ic { width: 14px; height: 14px; }
+    .cover-card { height: auto; min-height: 300px; }
+    .cover-img { height: 180px; flex: 0 0 180px; }
+    .cover-text { height: auto; flex: 1 1 auto; padding: 14px 22px 20px; gap: 6px; }
+    .cover-text h1 { font-size: 24px; }
+    .cover-text p { font-size: 14px; }
+    .hint-input { max-width: calc(100% - 4px); }
+    .hint-input input { min-width: 40px; font-size: 15px; padding: 6px 8px; }
+    .hint-input .first-letter { font-size: 14px; padding: 6px 8px; }
+    .match-target { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 12px; }
+    .match-target .term { font-size: 14px; }
+    .match-target .matched-label { display: block; width: 100%; text-align: center; white-space: normal; padding: 6px 10px; font-size: 12px; box-sizing: border-box; }
+    .match-target .answer-key { display: block; margin: 0; white-space: normal; text-align: left; width: 100%; font-size: 12px; padding: 5px 8px; box-sizing: border-box; }
+    .match-item { font-size: 13.5px; padding: 10px 14px; }
+    .sentence { word-break: break-word; overflow-wrap: anywhere; }
+    .links a { font-size: 13px; padding: 9px 14px; }
+    .video-frame { aspect-ratio: 4 / 3; min-height: 300px; }
+    .video-frame iframe { width: 160%; height: 160%; transform: scale(0.625); transform-origin: top left; }
+  }
+
+  @media (max-width: 480px){
+    .video-frame { aspect-ratio: auto; height: 340px; min-height: 0; }
+    .video-frame iframe { width: 200%; height: 200%; transform: scale(0.5); transform-origin: top left; }
+  }
+
+  @media (max-height: 520px) and (orientation: landscape){
+    body { padding-bottom: 90px; }
+    .header { padding: 6px 12px; gap: 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .header::-webkit-scrollbar { display: none; }
+    .brand { flex-shrink: 0; }
+    .brand .brand-text span { display: none; }
+    .brand .logo { width: 32px; height: 32px; }
+    .brand .brand-text b { font-size: 14px; }
+    .nav { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; }
+    .nav a { font-size: 11.5px; padding: 5px 10px; white-space: nowrap; }
+    .progress-wrap { flex-shrink: 0; }
+    .progress-bar { width: 60px; }
+    .score-badge { font-size: 11.5px; padding: 4px 10px; }
+    .actions { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: calc(100vw - 24px); padding: 6px; gap: 8px; bottom: 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .actions::-webkit-scrollbar { display: none; }
+    .actions .btn { flex: 0 0 auto; padding: 8px 14px; font-size: 12px; white-space: nowrap; }
+    .actions .ic { width: 14px; height: 14px; }
+    .video-frame { aspect-ratio: 16 / 9; min-height: 0; height: auto; }
+    .video-frame iframe { width: 100%; height: 100%; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <g id="footerArt">
+    <path d="M170 30 C100 30 30 75 30 130 C30 190 95 232 175 232 C230 232 260 205 300 205 C340 205 370 230 425 230 C505 230 570 185 570 130 C570 75 505 30 428 30 C370 30 340 55 300 55 C260 55 230 30 170 30 Z" fill="#7263b3"/>
+    <circle cx="170" cy="130" r="78" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M170 78 C182 90 188 106 188 120 C188 132 184 142 178 150 L162 150 C156 142 152 132 152 120 C152 106 158 90 170 78 Z"/>
+      <circle cx="170" cy="112" r="9"/>
+      <path d="M152 132 L138 150 L152 150"/><path d="M188 132 L202 150 L188 150"/><path d="M148 158 q11 10 22 0 q11 10 22 0"/>
+    </g>
+    <path id="fArc" d="M100 152 A78 78 0 0 0 240 152" fill="none"/>
+    <text fill="#ffffff" font-size="17" font-weight="700" letter-spacing="1" font-family="Inter, Segoe UI, Arial, sans-serif">
+      <textPath href="#fArc" startOffset="50%" text-anchor="middle">Advanced Booster</textPath>
+    </text>
+    <g fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="29">
+      <text x="305" y="108">@daria_talanova</text>
+      <text x="305" y="148">© Daria Talanova</text>
+      <text x="305" y="188">dariatalanova.com</text>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-width="3.5">
+      <circle cx="515" cy="62" r="13"/><ellipse cx="515" cy="62" rx="23" ry="6.5" transform="rotate(-18 515 62)"/>
+    </g>
+    <g fill="#ffffff"><circle cx="262" cy="95" r="3.5"/><circle cx="282" cy="170" r="3.5"/><circle cx="520" cy="122" r="3.5"/><circle cx="430" cy="202" r="3.5"/></g>
+  </g>
+</svg>
+
+<header class="header">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-label="Advanced Booster logo">
+      <circle cx="50" cy="50" r="48" fill="#7c6bb8"/>
+      <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 20 C59 29 63 40 63 49 C63 57 60 64 55 69 L45 69 C40 64 37 57 37 49 C37 40 41 29 50 20 Z"/>
+        <circle cx="50" cy="45" r="6"/>
+        <path d="M37 53 L27 65 L37 65"/><path d="M63 53 L73 65 L63 65"/>
+        <path d="M42 76 q4 4 8 0 q4 4 8 0"/>
+      </g>
+    </svg>
+    <div class="brand-text"><b>Advanced Booster</b><span>by Daria Talanova</span></div>
+  </div>
+  <nav class="nav">
+    <a class="links-btn" href="#links">🔗 Links</a>
+    <a href="#video">Video</a>
+    <a href="#text">Text</a>
+    <a href="#vocabulary">Vocabulary</a>
+    <a href="#revision">Revision</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="score-badge" id="scoreBadge">0 / 0</div>
+  </div>
+</header>
+
+<div class="cover-wrap">
+  <div class="cover-card">
+    <div class="cover-img"><img src="img-cover.png" alt="Ten Things Not Worth Buying — cover"></div>
+    <div class="cover-text">
+      <span class="cover-brand">Advanced Booster</span>
+      <h1>Ten Things Not Worth Buying</h1>
+      <p>What one creator stopped spending money on — and why</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <section class="section" id="links" style="margin-bottom:26px">
+    <div class="card">
+      <h3>Lesson links</h3>
+      <div class="links">
+        <a class="pur" href="https://drive.google.com/file/d/1JblKx9SMj0KrdmjGPUAG3utnmjAOscI1/view" target="_blank">📄 Vocabulary PDF</a>
+        <a class="alt" href="https://quizlet.com/nl/1185344689/10-things-i-stopped-buying-in-2026-flash-cards/?i=zxpms&x=1jqt" target="_blank">🃏 Quizlet</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="result-banner" id="resultBanner"></div>
+
+  <section class="section" id="video">
+    <div class="section-title"><span class="num">1</span> Video</div>
+    <div class="card">
+      <h3>1.1 Watch the video</h3>
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/141ObmpSiLJsLDLD4svpBMUNToG6IzFFQ/preview" loading="lazy" allow="autoplay; fullscreen" allowfullscreen title="Lesson video"></iframe>
+      </div>
+      <div class="links" style="margin:0;">
+        <a class="pur" href="https://drive.google.com/file/d/141ObmpSiLJsLDLD4svpBMUNToG6IzFFQ/view" target="_blank">🎬 Open the video in a new tab</a>
+        <a class="alt" href="https://www.youtube.com/watch?v=hF_B-5A7kn8" target="_blank">▶ Watch on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="text">
+    <div class="section-title"><span class="num">2</span> Text</div>
+    <div class="card">
+      <h3>2.1 Look through the text to make sure you got everything</h3>
+      <details class="text-details">
+        <summary>📖 10 Things I'm No Longer Spending My Money On (click to expand)</summary>
+        <p>I used to spend my money on such pointless things that if I could go back in time, I would slap myself in the face and put that money in a high yield savings account. This is big sis to little sis advice. I'm in the middle of a major life spring reset and I've realized how many things that I'm now having to <b class="v">declutter</b>, get rid of, donate, give away because I just have too much stuff. So, it inspired the thought of what is actually even worth our money these days. Now more than ever, I feel like we have to be more wise with where we're spending our dollars. So today, we're going to get into 10 things that I'm personally no longer spending my money on and I don't think are worth your money either. Before we get into the list, hi friends, welcome back. My name is Krisia and I am on a mission to helping you level up your life from the inside and out.</p>
+        <div class="sub">1. Food delivery apps</div>
+        <p>The very first thing on my list is food delivery apps. So when it comes to food delivery, groceries delivery, I understand living in a big city. I live in Los Angeles and it had become my <b class="v">default</b> where I would just order my groceries and I would convince myself that it was saving me time so I could use that time and energy for other things like my business, creating content, traveling, doing other things. And while that is true, a couple of things I started to realize the <b class="v">tradeoff</b> of this cost. Yes, it was convenient. I could get it delivered to my doorstep. But I was <b class="v">missing out on</b> real life interaction. And nowadays where everything is so digital, I really found myself missing real life experiences like getting my groceries. There was a time where I lived in Europe and I remember going to the grocery store almost every day as part of my lifestyle. And honestly, I really do miss that.</p>
+        <p>The other thing that I noticed is that I was overspending on these apps. Uber Eats, Door Dash, everything is <b class="v">marked up</b>. Even if you order food delivery, you're paying a premium price to have it delivered. And on top of that, you have app fees and then you have to tip the person and it just ends up costing so much. The last thing I noticed is that it was no longer supporting my lifestyle goals. As someone who has been consistently active and <b class="v">on a journey of</b> getting in the best shape of my life and having healthier habits, I just realized that by going to the grocery store, I'm getting in extra steps, buying healthier food choices because I'm not just picking extra snacks, and I can pick my produce better because a lot of times I would then get my deliveries and a lot of the produce that was picked is spoiled or just <b class="v">not up to the expectations</b> that I would have chosen. So, there's just so many factors in this one where I just realized it was no longer supporting my current goals. That may change again in the future. Who knows? But as of right now, I'm just <b class="v">no longer spending</b> on food deliveries. And then goes for ordering takeout. We'd rather plan a date night and go get dinner, socialize, do something, you know, maybe on the weekends once in a while. It's just more of an experience. And I think I'm just really <b class="v">craving</b> those experiences again. I want to go out and enjoy life.</p>
+        <div class="sub">2. Fast designer clothing for the logo</div>
+        <p>Fast designer clothing for the logo. I have recently gotten a few pairs of sunglasses designer because I just really loved the style honestly and I wear the same too like all the time. There's something weird happening in the clothing space given the <b class="v">state of the world</b>, maybe that is why things are seemingly <b class="v">decreasing in value and quality</b> yet increasing in price. It just doesn't make sense. The math is not mathing. You cannot convince me to buy a t-shirt that's like $600 or $700. Now is a time to realize that labels do not define you as a person. There definitely was a time where I felt like designer luxury logos were the thing to have. We're going to invest in quality pieces. That's one thing. But a lot of times now I'm realizing even these luxury brands have decreased their value so much where it's the same thing as buying fast fashion anywhere else just at an extremely marked up price. I'm especially looking at fabric quality. You go into a store that has all these really cute styles and then you <b class="v">flip over the tag</b> to realize that it's 100% polyester. I have made this mistake so many times. Dresses that were like in the hundreds and then I get it and realize that oh I ordered a 100% polyester fabric and a lot of times those are the pieces that I just don't even reach for all the time because they aren't comfortable. They don't feel like a long-term investment. High prices do not fix low quality. If these pieces are going to end up looking <b class="v">wrinkled</b> and <b class="v">worn down</b>, and then you're going to have to reinvest in another piece in a short period of time anyway, then what is really the point?</p>
+        <div class="sub">3. Overbuying beauty products</div>
+        <p>Over buying beauty products that I don't need? As a beauty influencer and content creator, I definitely will say I've been so blessed to have received so many products. But even as a creator, I am just being a little bit more cautious about what kind of giftings I'm accepting. Be actually more on top of giving away and donating when I can because it just <b class="v">gets out of hand</b>. But if you're someone who buys beauty products, like I remember working in a retail store before and people would come in to buy like multiple of the same item because they don't want to have to make the extra trip or they just want to <b class="v">have a backup</b> in case and I just no longer think that that's necessarily worth it anymore. I mean, everyone do what you want, but I used to do that, too. Like I'd go in and buy a couple of my favorite brow pencils because I just want to make sure that I <b class="v">have it in stock</b>, but I just feel like it's not really needed anymore and I'll just go buy it when I run out and if they don't have it, I can definitely order it online. I mean, this especially goes for not over buying things in the same category, like, oh, I have 10 SPFs at home. I should go try this new one that just came out.</p>
+        <div class="sub">4. Chasing viral skincare</div>
+        <p>And speaking of skincare, the next thing is chasing viral skincare. I've also realized that a lot of trendy products, even things like clean beauty, are really just marketing on basic products. So, when it comes to my skincare, I'm definitely keeping it way more simple nowadays. I'm not doing too much. I used to buy a lot of skin care tools, jade rollers, gouachas, and I'm like, realistically, am I going to use this? So, I'm just taking a longer pause before I reach to buy any of these trendy things and being a lot more careful and thoughtful about how long will I actually use this?</p>
+        <div class="sub">5. Buying dupes</div>
+        <p>Okay, something else that I'm just not <b class="v">falling for</b> as much anymore is buying <b class="v">dupes</b> for things. So, okay, here's the funny thing. In terms of beauty especially, there's a lot of dupes out there that some of them maybe are good, but a lot of times I end up loving the <b class="v">higher end</b> one so much more. So, in this particular case, I would say if you like something, don't look for a dupe, <b class="v">per se</b>, because if you already love something, this applies to other areas besides beauty. Because for example, I've wanted this certain closet system for the longest time and the IKEA pack shelf. I found it in a oak wood version and I loved it. And it was like, okay, this is a couple thousand. Like, how can I do this differently? And I don't know how to build. I don't know how to DIY in that sense. And I just knew that that wouldn't like if I were to try to DIY that, I would probably buy a bunch of things and then waste it. It just ends up wasting a lot of energy, time, mental space because I'm constantly thinking about it. I'm constantly searching on Facebook Marketplace and like, you know, I know that some people really enjoy this, but for me, I already have somewhat of a hard time making decisions in terms of purchases. So, on Facebook Marketplace, I would spend hours on hours and then messaging people, negotiating all this stuff. Sometimes it doesn't go through and then I'd be super <b class="v">let down</b>. And all this time I just ended up going back to the IKEA Oakwood pack shelf and I just purchased it today. So, yay, we finally did that. This has happened so many times in so many different ways. Like whether it be a handbag, earrings, whatever. If you love something and you truly wouldn't change anything about it besides the price tag, I am now telling myself it is okay. I'm giving myself permission to buy it if I <b class="v">have the means</b> for it, of course.</p>
+        <div class="sub">6. Excess streaming platforms</div>
+        <p>Excess streaming platforms. If I'm putting something on TV, it's usually a YouTube video or music, some soft music in the background. With streaming platforms, too, nowadays, you have so many options to choose from. You've got a show coming out on HBO, on Netflix, on Hulu, and then you have all these things. And suddenly, if you just <b class="v">rack up</b> all these subscriptions, what are we really doing? You could go meet some new friends. You could travel. You could go have a coffee somewhere. You could be experiencing life. And I think we have just <b class="v">gotten to a point</b> where we are too much on our screens. And I think I can speak for most of us when I say we're <b class="v">craving</b> real life again. I'm not trying to make you feel bad about watching TV at all. Like, I think it is healthy to <b class="v">unplug</b> and not force yourself to be in personal development all the time. So, you know, <b class="v">do you</b>. But I think my tip here would be if you are going to spend on a streaming platform, maybe rotate one every, you know, couple months, every year, um, instead of just having like multiple <b class="v">racking up</b>.</p>
+        <div class="sub">7. Unlimited memberships</div>
+        <p>Okay, the next one maybe a hot take and maybe controversial and maybe a little shocking to some of you guys, but unlimited memberships like Pilates. I know I was huge Pilates girl all 2024 and then 2025 to now I've become a gym girl. And the thing that I want to say here is that this has really nothing to do with Pilates, but more so just the excess of memberships that you really have to <b class="v">weigh out the result</b> and what your personal goals are. Not that Pilates is bad and not worth your money. I'm now just swapping the unlimited memberships for doing more in the gym and then an occasional drop in class. With my goals. I was trying to lose weight, <b class="v">tone up</b>, fat loss, and I realized that those are things that I can do outside of Pilates way faster um by <b class="v">cleaning up the way that I eat</b>, my lifestyle habits, and honestly, weight training I feel is very necessary. I wasn't getting out of it what I had initially signed up for. But the other thing with Pilates is that they are very expensive, more of a <b class="v">supplement</b> to my workout routine than my main workout.</p>
+        <div class="sub">8. Daily coffee at coffee shops</div>
+        <p>The next thing that I have <b class="v">pulled back on</b> really for a lot of reasons is daily coffee at coffee shops or matchas. I still do <b class="v">treat myself to</b> an iced coffee on the weekends or if I'm really just feeling like I need <b class="v">a pick me up</b>. Like it's it's a thing to do, but what I'm saying is it's not an everyday thing for me anymore because I've fallen in love with my routine at home and cooking at home, making my coffee at home. And so I really just don't crave it when I'm <b class="v">out and about</b> as much. I think it's a treat. It's something you should do without guilt. But for me, I'm not doing it every day because I just don't feel like I need to.</p>
+        <div class="sub">9. Home gadgets</div>
+        <p>And then we have home gadgets. I can't even tell you the amount of money I've spent on trendy kitchen gadgets like mini pancake griddles or were tools that just looked really good online and then when I got them turned out to be not so useful and just <b class="v">sitting there collecting dust</b>. I'm just thinking more of what is in my everyday routine and sticking to that. We don't need to get fancy, you know, we don't need to have a gadget for everything that we do. Not only that, but it's just <b class="v">taking up a lot of space</b>. I have collected all these gadgets that I just don't need. I don't need a garlic crusher roller cartwheel that is cute, but I can just cut it and crush it on my own. You know, when it comes to filming, you know, as a creator, I used to buy so many different kinds of lights, of tripods, you know, little phone magnets, whatever. I just I was collecting a lot of stuff and I did not need to and I didn't even like any of those things and I never bothered to return them and now I'm like stuck with them.</p>
+        <p>So, at this point, it's not necessarily about just <b class="v">cutting everything out</b>. It's just about being more intentional. That is the mantra for the year. Being intentional about time, about energy, about environment, about people, about money. Everything is intentional.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="vocabulary">
+    <div class="section-title"><span class="num">3</span> Vocabulary</div>
+    <div class="section-banner">
+      <svg class="banner" viewBox="0 0 1600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vocabulary">
+        <rect width="1600" height="320" fill="#f4f2fb"/>
+        <ellipse cx="300" cy="60" rx="260" ry="70" fill="#e3def5" opacity=".9"/>
+        <ellipse cx="1250" cy="270" rx="300" ry="80" fill="#d4ebea" opacity=".9"/>
+        <ellipse cx="800" cy="300" rx="240" ry="60" fill="#fae0dc" opacity=".8"/>
+        <g transform="translate(120,110)"><rect x="0" y="60" width="150" height="26" rx="6" fill="#7c6bb8"/><rect x="10" y="32" width="150" height="26" rx="6" fill="#3f9d9a"/><rect x="4" y="4" width="150" height="26" rx="6" fill="#e8705f"/></g>
+        <g transform="translate(360,90)" stroke="#5f4fa1" stroke-width="6" fill="#fff" stroke-linejoin="round"><path d="M0 40 q60 -26 110 0 l0 90 q-50 -26 -110 0 z"/><path d="M220 40 q-60 -26 -110 0 l0 90 q50 -26 110 0 z"/><line x1="110" y1="40" x2="110" y2="128"/></g>
+        <g transform="translate(640,80)"><rect x="0" y="0" width="26" height="150" rx="12" fill="#e8705f" transform="rotate(18 13 75)"/><path d="M60 150 l14 -34 l20 20 z" fill="#f4c37a"/></g>
+        <g transform="translate(820,90)" fill="#7c6bb8"><path d="M60 0 q50 0 60 40 q30 6 30 34 q0 30 -34 34 l-8 26 l-16 -26 q-40 -2 -48 -34 q-8 -34 16 -74z" opacity=".9"/><path d="M40 60 q20 -18 40 0 M40 84 q20 18 40 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+        <g transform="translate(1060,90)" fill="#3f9d9a"><circle cx="60" cy="52" r="44"/><rect x="52" y="92" width="16" height="34" rx="8"/><path d="M60 20 q-16 20 0 34 q16 -14 0 -34z" fill="#fff"/></g>
+        <g transform="translate(1280,100)" fill="#e8705f"><path d="M0 40 q0 -40 50 -40 q50 0 50 40 q0 34 -50 34 l-16 14 l2 -14 q-36 -6 -36 -34z"/><path d="M120 70 q0 -30 38 -30 q38 0 38 30 q0 26 -38 26 l-12 11 l1 -11 q-27 -5 -27 -26z" fill="#7c6bb8"/></g>
+        <g fill="#3f9d9a"><path d="M520 40 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1180 250 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+        <g fill="#e8705f"><path d="M980 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M240 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/></g>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h3>3.1 Study the vocabulary (link to PDF file)</h3>
+      <div class="links"><a href="https://drive.google.com/file/d/1JblKx9SMj0KrdmjGPUAG3utnmjAOscI1/view" target="_blank">Follow the link</a></div>
+      <h3 style="margin-top:20px">3.2 Quizlet</h3>
+      <div class="links"><a class="alt" href="https://quizlet.com/nl/1185344689/10-things-i-stopped-buying-in-2026-flash-cards/?i=zxpms&x=1jqt" target="_blank">Follow the link</a></div>
+    </div>
+
+    <div class="card" data-task="dragfill" data-id="v3-3">
+      <h3>3.3 Fill in the gaps</h3>
+      <div class="instruction">💡 Drag each phrase from the word bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="default">default</div>
+        <div class="chip" data-word="decreases in value and quality">decreases in value and quality</div>
+        <div class="chip" data-word="to have a backup">to have a backup</div>
+        <div class="chip" data-word="miss out on">miss out on</div>
+        <div class="chip" data-word="not up to my expectations">not up to my expectations</div>
+        <div class="chip" data-word="on a journey of">on a journey of</div>
+        <div class="chip" data-word="mark up">mark up</div>
+        <div class="chip" data-word="tradeoff">tradeoff</div>
+        <div class="chip" data-word="no longer">no longer</div>
+        <div class="chip" data-word="state of the world">state of the world</div>
+      </div>
+      <ul style="list-style:none; padding-left:0;">
+        <li class="sentence">1. Cheap furniture often <span class="dz" data-answer="decreases in value and quality"></span> much faster than well-made pieces that are built to last.</li>
+        <li class="sentence">2. By <span class="dz" data-answer="default"></span>, the app automatically saves your files to the cloud, so you don't have to do it manually every time.</li>
+        <li class="sentence">3. Living in the city gives me access to great restaurants and events, but the <span class="dz" data-answer="tradeoff"></span> is the high cost of rent.</li>
+        <li class="sentence">4. If you wait until the last minute to make a reservation, you might <span class="dz" data-answer="miss out on"></span> the opportunity completely.</li>
+        <li class="sentence">5. Many luxury brands <span class="dz" data-answer="mark up"></span> their products significantly, even when the production costs are relatively low.</li>
+        <li class="sentence">6. Whenever I travel, I like <span class="dz" data-answer="to have a backup"></span> plan in case my original itinerary doesn't work out.</li>
+        <li class="sentence">7. The course was <span class="dz" data-answer="not up to my expectations"></span>, especially after reading so many positive reviews online.</li>
+        <li class="sentence">8. I <span class="dz" data-answer="no longer"></span> buy things impulsively because I'm trying to be more intentional with my spending habits.</li>
+        <li class="sentence">9. Given the current <span class="dz" data-answer="state of the world"></span>, many people are looking for ways to reduce stress and improve their well-being.</li>
+        <li class="sentence">10. She is <span class="dz" data-answer="on a journey of"></span> self-improvement and has been focusing on her health, career, and personal relationships.</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-3">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-3">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-3">↻ Reset</button>
+        <span class="card-score" data-score="v3-3"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="wordorder" data-id="v3-4">
+      <h3>3.4 Put the words in the correct order</h3>
+      <div class="instruction">💡 Drag the words from the word bank into the empty area in the correct order (or tap a word, then tap the target area). Click a word in the answer area to send it back.</div>
+
+      <div class="wordorder" data-answer="It's|smart|to have|a backup|of|important|documents.">
+        <span class="wo-num">1/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="important">important</div><div class="chip" data-word="a backup">a backup</div><div class="chip" data-word="smart">smart</div><div class="chip" data-word="to have">to have</div><div class="chip" data-word="It's">It's</div><div class="chip" data-word="documents.">documents.</div><div class="chip" data-word="of">of</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="After|a stressful|day,|I|often|crave|something|sweet.">
+        <span class="wo-num">2/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="a stressful">a stressful</div><div class="chip" data-word="often">often</div><div class="chip" data-word="crave">crave</div><div class="chip" data-word="After">After</div><div class="chip" data-word="something">something</div><div class="chip" data-word="I">I</div><div class="chip" data-word="day,">day,</div><div class="chip" data-word="sweet.">sweet.</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="My|online|shopping|habit|started|to get|out|of|hand|last year.">
+        <span class="wo-num">3/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="last year.">last year.</div><div class="chip" data-word="hand">hand</div><div class="chip" data-word="shopping">shopping</div><div class="chip" data-word="My">My</div><div class="chip" data-word="to get">to get</div><div class="chip" data-word="of">of</div><div class="chip" data-word="started">started</div><div class="chip" data-word="online">online</div><div class="chip" data-word="out">out</div><div class="chip" data-word="habit">habit</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="She|is|on|a journey|of|self-discovery|after|changing|careers.">
+        <span class="wo-num">4/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="She">She</div><div class="chip" data-word="after">after</div><div class="chip" data-word="of">of</div><div class="chip" data-word="a journey">a journey</div><div class="chip" data-word="self-discovery">self-discovery</div><div class="chip" data-word="on">on</div><div class="chip" data-word="careers.">careers.</div><div class="chip" data-word="is">is</div><div class="chip" data-word="changing">changing</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="I|no longer|buy|things|just|because|they're|trendy.">
+        <span class="wo-num">5/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="trendy.">trendy.</div><div class="chip" data-word="they're">they're</div><div class="chip" data-word="things">things</div><div class="chip" data-word="buy">buy</div><div class="chip" data-word="I">I</div><div class="chip" data-word="just">just</div><div class="chip" data-word="because">because</div><div class="chip" data-word="no longer">no longer</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="wordorder" data-answer="My|running|shoes|are|completely|worn|down|after|years|of use.">
+        <span class="wo-num">6/6</span>
+        <div class="bank wo-bank">
+          <div class="chip" data-word="years">years</div><div class="chip" data-word="worn">worn</div><div class="chip" data-word="running">running</div><div class="chip" data-word="down">down</div><div class="chip" data-word="after">after</div><div class="chip" data-word="completely">completely</div><div class="chip" data-word="shoes">shoes</div><div class="chip" data-word="of use.">of use.</div><div class="chip" data-word="My">My</div><div class="chip" data-word="are">are</div>
+        </div>
+        <div class="wo-target"></div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-4">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-4">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-4">↻ Reset</button>
+        <span class="card-score" data-score="v3-4"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="dragfill" data-id="v3-5">
+      <h3>3.5 Fill in the gaps</h3>
+      <div class="instruction">💡 Drag each phrase from the word bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="worn down">worn down</div>
+        <div class="chip" data-word="decluttering">decluttering</div>
+        <div class="chip" data-word="to treat myself">to treat myself</div>
+        <div class="chip" data-word="dupe">dupe</div>
+        <div class="chip" data-word="has the means">has the means</div>
+        <div class="chip" data-word="crave">crave</div>
+        <div class="chip" data-word="let me down">let me down</div>
+        <div class="chip" data-word="per se">per se</div>
+        <div class="chip" data-word="high-end">high-end</div>
+        <div class="chip" data-word="got out of hand">got out of hand</div>
+        <div class="chip" data-word="be wrinkled">be wrinkled</div>
+        <div class="chip" data-word="had the item in stock">had the item in stock</div>
+        <div class="chip" data-word="flip over the price tag">flip over the price tag</div>
+      </div>
+      <ul style="list-style:none; padding-left:0;">
+        <li class="sentence">• I spent the entire weekend <span class="dz" data-answer="decluttering"></span> my apartment and ended up donating three bags of clothes that I hadn't worn in years.</li>
+        <li class="sentence">• Before buying anything expensive, I always <span class="dz" data-answer="flip over the price tag"></span> to make sure it's within my budget.</li>
+        <li class="sentence">• My favorite linen shirt tends to <span class="dz" data-answer="be wrinkled"></span> after washing, no matter how carefully I hang it to dry.</li>
+        <li class="sentence">• These hiking boots are completely <span class="dz" data-answer="worn down"></span> after years of use, but I still find them hard to replace.</li>
+        <li class="sentence">• What started as a small collection of skincare products quickly <span class="dz" data-answer="got out of hand"></span>, and now I need an entire shelf to store them.</li>
+        <li class="sentence">• After a long and stressful week at work, I usually <span class="dz" data-answer="crave"></span> comfort food and a quiet evening at home.</li>
+        <li class="sentence">• I called several stores before finding one that actually <span class="dz" data-answer="had the item in stock"></span> in my size.</li>
+        <li class="sentence">• After months of hard work, I decided <span class="dz" data-answer="to treat myself"></span> to a relaxing weekend at a nice hotel.</li>
+        <li class="sentence">• This affordable lipstick is considered a great <span class="dz" data-answer="dupe"></span> for a luxury product that costs four times as much.</li>
+        <li class="sentence">• Instead of buying lots of cheap clothes, she prefers investing in a few <span class="dz" data-answer="high-end"></span> pieces that will last for years.</li>
+        <li class="sentence">• The issue isn't technology <span class="dz" data-answer="per se"></span>; it's the way people sometimes become overly dependent on it.</li>
+        <li class="sentence">• The new phone looked impressive in the commercials, but it completely <span class="dz" data-answer="let me down"></span> once I started using it.</li>
+        <li class="sentence">• Not everyone <span class="dz" data-answer="has the means"></span> to take unpaid time off work, even when they desperately need a break.</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-5">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-5">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-5">↻ Reset</button>
+        <span class="card-score" data-score="v3-5"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="match" data-id="v3-6">
+      <h3>3.6 Match the parts of collocations</h3>
+      <div class="instruction">💡 Drag each ending to the matching beginning (or tap the ending, then tap the beginning). Click the coral label to unmatch.</div>
+      <div class="match-grid">
+        <div class="match-col">
+          <h4>Column A</h4>
+          <div class="match-target" data-answer="pointless things"><span class="term">spend money on</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="on apps"><span class="term">overspend</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="price"><span class="term">pay a premium</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="value and quality"><span class="term">decrease in</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="your means"><span class="term">buy within</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="subscriptions"><span class="term">rack up</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="reset"><span class="term">major life</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="your home"><span class="term">declutter</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="to your doorstep"><span class="term">have something delivered</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="interaction"><span class="term">miss out on real-life</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="food choices"><span class="term">buy healthier</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="the tag"><span class="term">flip over</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="worn down"><span class="term">look wrinkled and</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="purchases"><span class="term">make thoughtful</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="making decisions"><span class="term">have a hard time</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="down"><span class="term">feel let</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="from everything"><span class="term">unplug</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="a coffee"><span class="term">treat yourself to</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="a pick-me-up"><span class="term">need</span><span class="matched-label" style="display:none"></span></div>
+        </div>
+        <div class="match-col">
+          <h4>Column B</h4>
+          <div class="bank" style="display:block">
+            <div class="match-item" data-word="value and quality">value and quality</div>
+            <div class="match-item" data-word="from everything">from everything</div>
+            <div class="match-item" data-word="pointless things">pointless things</div>
+            <div class="match-item" data-word="the tag">the tag</div>
+            <div class="match-item" data-word="on apps">on apps</div>
+            <div class="match-item" data-word="your home">your home</div>
+            <div class="match-item" data-word="making decisions">making decisions</div>
+            <div class="match-item" data-word="a coffee">a coffee</div>
+            <div class="match-item" data-word="your means">your means</div>
+            <div class="match-item" data-word="purchases">purchases</div>
+            <div class="match-item" data-word="subscriptions">subscriptions</div>
+            <div class="match-item" data-word="reset">reset</div>
+            <div class="match-item" data-word="food choices">food choices</div>
+            <div class="match-item" data-word="down">down</div>
+            <div class="match-item" data-word="price">price</div>
+            <div class="match-item" data-word="to your doorstep">to your doorstep</div>
+            <div class="match-item" data-word="worn down">worn down</div>
+            <div class="match-item" data-word="a pick-me-up">a pick-me-up</div>
+            <div class="match-item" data-word="interaction">interaction</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-6">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-6">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-6">↻ Reset</button>
+        <span class="card-score" data-score="v3-6"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="dragfill" data-id="v3-7">
+      <h3>3.7 Fill in the gaps</h3>
+      <div class="instruction">💡 Drag each phrase from the word bank into the correct gap (or tap the phrase, then tap the gap). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="clean up the way that I eat">clean up the way that I eat</div>
+        <div class="chip" data-word="rack up">rack up</div>
+        <div class="chip" data-word="collects dust">collects dust</div>
+        <div class="chip" data-word="pull back on">pull back on</div>
+        <div class="chip" data-word="unplug">unplug</div>
+        <div class="chip" data-word="takes up a lot of space">takes up a lot of space</div>
+        <div class="chip" data-word="weigh out the result">weigh out the result</div>
+        <div class="chip" data-word="fell for">fell for</div>
+        <div class="chip" data-word="supplement">supplement</div>
+        <div class="chip" data-word="do you">do you</div>
+        <div class="chip" data-word="out and about">out and about</div>
+        <div class="chip" data-word="got to a point">got to a point</div>
+        <div class="chip" data-word="cut out">cut out</div>
+        <div class="chip" data-word="pick-me-up">pick-me-up</div>
+      </div>
+      <ul style="list-style:none; padding-left:0;">
+        <li class="sentence">• It's surprisingly easy to <span class="dz" data-answer="rack up"></span> expenses when you're constantly ordering food and shopping online.</li>
+        <li class="sentence">• I <span class="dz" data-answer="got to a point"></span> where my schedule was so packed that I barely had any time for myself.</li>
+        <li class="sentence">• I almost <span class="dz" data-answer="fell for"></span> the advertisement because it promised unrealistic results and looked very convincing.</li>
+        <li class="sentence">• If you enjoy dressing differently from everyone else, then <span class="dz" data-answer="do you"></span> and don't worry about other people's opinions.</li>
+        <li class="sentence">• I try to <span class="dz" data-answer="unplug"></span> from social media for a few hours every evening so I can focus on other activities.</li>
+        <li class="sentence">• Before making a major career decision, I like to <span class="dz" data-answer="weigh out the result"></span> of each possible option very carefully.</li>
+        <li class="sentence">• I decided to <span class="dz" data-answer="cut out"></span> sugary drinks for a month and replace them with water and herbal tea instead.</li>
+        <li class="sentence">• The textbook comes with a workbook that serves as a useful <span class="dz" data-answer="supplement"></span> to the main course materials.</li>
+        <li class="sentence">• I'm trying to <span class="dz" data-answer="pull back on"></span> unnecessary purchases so I can save more money for future goals.</li>
+        <li class="sentence">• That old treadmill <span class="dz" data-answer="takes up a lot of space"></span>, but I haven't decided whether to sell it or keep it.</li>
+        <li class="sentence">• A good cup of coffee in the afternoon is often the perfect <span class="dz" data-answer="pick-me-up"></span> when my energy starts to drop.</li>
+        <li class="sentence">• I was <span class="dz" data-answer="out and about"></span> all day meeting friends, running errands, and exploring different parts of the city.</li>
+        <li class="sentence">• The expensive bread maker now just <span class="dz" data-answer="collects dust"></span> on the kitchen counter because nobody uses it anymore.</li>
+        <li class="sentence">• I've been trying to <span class="dz" data-answer="clean up the way that I eat"></span> by cooking more meals at home and avoiding processed snacks.</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-7">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-7">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-7">↻ Reset</button>
+        <span class="card-score" data-score="v3-7"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="select" data-id="v3-8">
+      <h3>3.8 Choose the correct option</h3>
+      <div class="instruction">💡 Select the correct option from the dropdown menu.</div>
+      <div class="sentence">1. If you don't apply for the internship, you might miss <span class="select-wrap"><select data-answer="out on"><option value="">Choose...</option><option value="out on">out on</option><option value="up with">up with</option><option value="away from">away from</option></select></span> a great opportunity to gain experience.</div>
+      <div class="sentence">2. Whenever I'm stressed, I automatically reach <span class="select-wrap"><select data-answer="for"><option value="">Choose...</option><option value="after">after</option><option value="with">with</option><option value="for">for</option></select></span> a cup of coffee.</div>
+      <div class="sentence">3. The party got <span class="select-wrap"><select data-answer="out"><option value="">Choose...</option><option value="out">out</option><option value="over">over</option><option value="off">off</option></select></span> of hand after more guests arrived than expected.</div>
+      <div class="sentence">4. We've run <span class="select-wrap"><select data-answer="out of"><option value="">Choose...</option><option value="away">away</option><option value="out of">out of</option><option value="into">into</option></select></span> milk, so I'll need to stop by the store on my way home.</div>
+      <div class="sentence">5. She completely fell <span class="select-wrap"><select data-answer="for"><option value="">Choose...</option><option value="for">for</option><option value="into">into</option><option value="over">over</option></select></span> the fake advertisement and lost some money.</div>
+      <div class="sentence">6. After going <span class="select-wrap"><select data-answer="through"><option value="">Choose...</option><option value="into">into</option><option value="through">through</option><option value="over">over</option></select></span> a difficult divorce, he decided to move to another city.</div>
+      <div class="sentence">7. Many students rack <span class="select-wrap"><select data-answer="up"><option value="">Choose...</option><option value="over">over</option><option value="out">out</option><option value="up">up</option></select></span> a lot of debt while attending university.</div>
+      <div class="sentence">8. To save money, we're trying to pull back <span class="select-wrap"><select data-answer="on"><option value="">Choose...</option><option value="on">on</option><option value="from">from</option><option value="into">into</option></select></span> unnecessary expenses.</div>
+      <div class="sentence">9. My doctor advised me to cut <span class="select-wrap"><select data-answer="out"><option value="">Choose...</option><option value="out">out</option><option value="off">off</option><option value="away">away</option></select></span> sugary drinks for a few weeks.</div>
+      <div class="sentence">10. If you want to level <span class="select-wrap"><select data-answer="up"><option value="">Choose...</option><option value="through">through</option><option value="out">out</option><option value="up">up</option></select></span> your English skills, try reading more advanced books.</div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-8">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-8">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-8">↻ Reset</button>
+        <span class="card-score" data-score="v3-8"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.9 Write your own sentences using vocabulary you liked <i>(Optional)</i></h3>
+      <textarea class="idea-box" placeholder="Write your sentences here..."></textarea>
+    </div>
+  </section>
+
+  <section class="section" id="revision">
+    <div class="section-title"><span class="num">4</span> Revision</div>
+
+    <div class="card" data-task="typehint" data-id="r4-1">
+      <h3>4.1 Complete the gaps</h3>
+      <div class="instruction">💡 Type the complete word into each gap. The purple letter before the gap is just a hint — it is NOT part of your answer.</div>
+      <div class="sentence">1. If you leave the party early, you'll really <span class="hint-input"><span class="first-letter">m</span><input type="text" data-answer="miss"></span> <b>out on</b> the live music and free dessert they're serving after midnight.</div>
+      <div class="sentence">2. Even though I ironed this shirt for twenty minutes, it still is <span class="hint-input"><span class="first-letter">w</span><input type="text" data-answer="wrinkled"></span> around the collar and cuffs.</div>
+      <div class="sentence">3. I need to <span class="hint-input"><span class="first-letter">d</span><input type="text" data-answer="declutter"></span> my apartment this weekend because it's getting impossible to find anything in all the mess.</div>
+      <div class="sentence">4. She is <span class="hint-input"><span class="first-letter">o</span><input type="text" data-answer="on"></span> <b>a journey of</b> learning to love her body again after years of struggling with negative self-talk.</div>
+      <div class="sentence">5. The hotel room was beautiful in the photos, but in reality it was completely <b>not up to the</b> <span class="hint-input"><span class="first-letter">e</span><input type="text" data-answer="expectations"></span> we had after reading all those glowing reviews.</div>
+      <div class="sentence">6. I no <span class="hint-input"><span class="first-letter">l</span><input type="text" data-answer="longer"></span> speak to my old roommate because we had a huge argument about money that neither of us was willing to forget.</div>
+      <div class="sentence">7. If you leave a leather jacket in direct sunlight for too long, it will quickly <b>decrease in</b> <span class="hint-input"><span class="first-letter">v</span><input type="text" data-answer="value"></span> <b>and quality</b> as the material dries out and cracks.</div>
+      <div class="sentence">8. I loved the designer handbag until I <b>flipped over the price</b> <span class="hint-input"><span class="first-letter">t</span><input type="text" data-answer="tag"></span> and realized it cost more than my monthly rent.</div>
+      <div class="sentence">9. After hiking over two hundred miles on the Appalachian Trail, my hiking boots were completely <span class="hint-input"><span class="first-letter">w</span><input type="text" data-answer="worn"></span> <b>down</b> with holes in both soles.</div>
+      <div class="sentence">10. Always <b>have a</b> <span class="hint-input"><span class="first-letter">b</span><input type="text" data-answer="backup"></span> of your presentation on a USB drive because you never know when the internet might fail right before a meeting.</div>
+      <div class="sentence">11. I promised my little sister I would come to her school play, so I cannot <span class="hint-input"><span class="first-letter">l</span><input type="text" data-answer="let"></span> <b>her down</b> by showing up late or missing it entirely.</div>
+      <div class="sentence">12. Now that I finally <b>have the</b> <span class="hint-input"><span class="first-letter">m</span><input type="text" data-answer="means"></span> to buy a decent car, I'm thinking about getting something electric instead of this old junker from 2008.</div>
+      <div class="sentence">13. He managed to <span class="hint-input"><span class="first-letter">r</span><input type="text" data-answer="rack"></span> <b>up</b> over two thousand dollars in late fees just by forgetting to return his library books for an entire year.</div>
+      <div class="sentence">14. After a long run in the cold rain, all I <span class="hint-input"><span class="first-letter">c</span><input type="text" data-answer="crave"></span> is a hot bowl of soup and a soft blanket on the couch.</div>
+      <div class="sentence">15. On weekends, I try to <span class="hint-input"><span class="first-letter">u</span><input type="text" data-answer="unplug"></span> from all my devices by leaving my phone in another room and reading a physical book instead.</div>
+      <div class="sentence">16. I finished all my final exams yesterday, so today I'm going to <span class="hint-input"><span class="first-letter">t</span><input type="text" data-answer="treat"></span> <b>myself to</b> a long bubble bath and a slice of expensive cheesecake.</div>
+      <div class="sentence">17. Yesterday I was <b>out and</b> <span class="hint-input"><span class="first-letter">a</span><input type="text" data-answer="about"></span> running errands when I randomly ran into my childhood best friend whom I hadn't seen in over ten years.</div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="r4-1">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="r4-1">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="r4-1">↻ Reset</button>
+        <span class="card-score" data-score="r4-1"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="colsort" data-id="r4-2">
+      <h3>4.2 Drag phrases into the correct column</h3>
+      <div class="instruction">💡 Drag each phrase into the column with the matching meaning (or tap the phrase, then tap the column). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="tidy up">tidy up</div>
+        <div class="chip" data-word="build up">build up</div>
+        <div class="chip" data-word="clear out">clear out</div>
+        <div class="chip" data-word="accumulate">accumulate</div>
+        <div class="chip" data-word="desire">desire</div>
+        <div class="chip" data-word="have a strong urge for">have a strong urge for</div>
+        <div class="chip" data-word="reward yourself with">reward yourself with</div>
+        <div class="chip" data-word="run up">run up</div>
+        <div class="chip" data-word="organize">organize</div>
+        <div class="chip" data-word="collect">collect</div>
+        <div class="chip" data-word="get rid of">get rid of</div>
+        <div class="chip" data-word="indulge in">indulge in</div>
+        <div class="chip" data-word="yearn for">yearn for</div>
+        <div class="chip" data-word="long for">long for</div>
+        <div class="chip" data-word="spoil yourself with">spoil yourself with</div>
+        <div class="chip" data-word="pamper yourself with">pamper yourself with</div>
+      </div>
+      <div class="col-grid">
+        <div class="col-zone" data-answer="tidy up|clear out|organize|get rid of"><h5>to declutter</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="reward yourself with|indulge in|spoil yourself with|pamper yourself with"><h5>to treat yourself to</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="build up|accumulate|run up|collect"><h5>to rack up</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="desire|have a strong urge for|yearn for|long for"><h5>to crave</h5><div class="col-items"></div></div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="r4-2">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="r4-2">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="r4-2">↻ Reset</button>
+        <span class="card-score" data-score="r4-2"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4.3 Complete the sentences with your own ideas. You can also do the task with your Study Buddy. <i>(Optional)</i></h3>
+      <p class="sentence">To <b class="v">declutter</b>, I've recently started getting rid of things that...</p>
+      <p class="sentence">I feel like I'll <b class="v">miss out on</b> a lot if I don't...</p>
+      <p class="sentence">I'm currently <b class="v">on a journey of</b> improving my...</p>
+      <p class="sentence">The last thing I bought that was <b class="v">not up to my expectations</b> was...</p>
+      <p class="sentence">I <b class="v">no longer</b> spend money on...</p>
+      <p class="sentence">Given the current <b class="v">state of the world</b>, I believe people should...</p>
+      <p class="sentence">My spending can <b class="v">get out of hand</b> when...</p>
+      <p class="sentence">I always <b class="v">have a backup</b> plan in case...</p>
+      <p class="sentence">If money weren't an issue, I'd invest in a <b class="v">high-end</b>...</p>
+      <p class="sentence">The problem isn't social media <b class="v">per se</b>; it's more that...</p>
+      <p class="sentence">If I <b class="v">had the means</b> to live anywhere in the world, I would choose...</p>
+      <p class="sentence">It's easy to <b class="v">rack up</b> unnecessary expenses when...</p>
+      <p class="sentence">I've <b class="v">gotten to a point</b> where I carefully think twice before...</p>
+      <p class="sentence">The food I <b class="v">crave</b> most when I'm stressed is...</p>
+      <p class="sentence">The best way for me to <b class="v">unplug</b> after a stressful day is to...</p>
+      <p class="sentence">Before making a major purchase, I <b class="v">weigh out the result</b> by considering...</p>
+      <p class="sentence">I'm currently trying to <b class="v">pull back on</b> spending money on...</p>
+      <p class="sentence">The last time I <b class="v">treated myself to</b> something special, I bought...</p>
+      <p class="sentence">My favorite <b class="v">pick-me-up</b> on a difficult day is...</p>
+      <p class="sentence">When I'm <b class="v">out and about</b> on the weekend, I usually...</p>
+      <p class="sentence">One item in my home that's been <b class="v">collecting dust</b> for months is...</p>
+      <p class="sentence">The thing that <b class="v">takes up a lot of space</b> in my home but rarely gets used is...</p>
+      <p class="sentence">One habit I'd really like to <b class="v">cut out</b> of my daily routine is...</p>
+      <textarea class="idea-box" style="margin-top:12px;" placeholder="Write your answers here..."></textarea>
+    </div>
+  </section>
+
+  <section class="section" id="questions">
+    <div class="section-title"><span class="num">5</span> Questions</div>
+    <div class="section-banner">
+      <svg class="banner" viewBox="0 0 1600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Speaking">
+        <rect width="1600" height="320" fill="#eef7f6"/>
+        <ellipse cx="350" cy="70" rx="280" ry="70" fill="#d4ebea" opacity=".9"/>
+        <ellipse cx="1200" cy="260" rx="300" ry="80" fill="#e3def5" opacity=".9"/>
+        <ellipse cx="800" cy="40" rx="220" ry="50" fill="#fae0dc" opacity=".8"/>
+        <g transform="translate(140,90)"><path d="M0 60 q0 -60 80 -60 q80 0 80 60 q0 60 -80 60 l-30 26 l4 -26 q-54 -10 -54 -60z" fill="#7c6bb8"/><circle cx="50" cy="60" r="8" fill="#fff"/><circle cx="80" cy="60" r="8" fill="#fff"/><circle cx="110" cy="60" r="8" fill="#fff"/></g>
+        <g transform="translate(380,120)"><path d="M0 50 q0 -50 66 -50 q66 0 66 50 q0 50 -66 50 l-24 22 l3 -22 q-45 -8 -45 -50z" fill="#3f9d9a"/><circle cx="42" cy="50" r="7" fill="#fff"/><circle cx="66" cy="50" r="7" fill="#fff"/><circle cx="90" cy="50" r="7" fill="#fff"/></g>
+        <g transform="translate(620,80)" fill="#e8705f"><rect x="40" y="0" width="36" height="80" rx="18"/><path d="M20 60 q0 40 38 40 q38 0 38 -40" fill="none" stroke="#e8705f" stroke-width="10" stroke-linecap="round"/><line x1="58" y1="100" x2="58" y2="140" stroke="#e8705f" stroke-width="10" stroke-linecap="round"/></g>
+        <g transform="translate(840,110)"><circle cx="50" cy="40" r="34" fill="#b9a6e0"/><path d="M10 120 q40 -40 80 0 l0 20 l-80 0z" fill="#b9a6e0"/></g>
+        <g transform="translate(980,110)"><circle cx="50" cy="40" r="34" fill="#8fd0c8"/><path d="M10 120 q40 -40 80 0 l0 20 l-80 0z" fill="#8fd0c8"/></g>
+        <g transform="translate(1160,90)" fill="#d9cdef"><path d="M0 50 q0 -50 70 -50 q70 0 70 50 q0 50 -70 50 l-26 22 l3 -22 q-47 -9 -47 -50z"/></g>
+        <g transform="translate(1360,130)" fill="#bfe3e0"><path d="M0 40 q0 -40 56 -40 q56 0 56 40 q0 40 -56 40 l-20 18 l2 -18 q-38 -7 -38 -40z"/></g>
+        <g fill="#e8705f"><path d="M560 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1120 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+        <g fill="#7c6bb8"><path d="M300 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1480 60 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+      </svg>
+    </div>
+
+    <div class="card warm">
+      <h3>Thursday</h3>
+      <p class="sentence">Which of the things the speaker has stopped spending money on do you relate to most? Why?</p>
+      <h3>Friday</h3>
+      <p class="sentence">How do you usually decide whether something is worth spending your money on?<br>
+      <b>or</b><br>
+      Have you ever bought something you later regretted? What happened?</p>
+    </div>
+
+    <div class="card">
+      <h3>Study Buddy</h3>
+      <p class="sentence">1. Have you ever changed your spending habits after realizing something about your lifestyle?</p>
+      <p class="sentence">2. Do you prefer buying cheaper alternatives or investing in higher-quality items? Why?</p>
+      <p class="sentence">3. Is there anything in your life you've gradually stopped valuing and now <b class="v">no longer</b> consider important?</p>
+      <p class="sentence">4. How important is it for you to <b class="v">have a backup</b> plan in both everyday life and long-term decisions?</p>
+      <p class="sentence">5. Do you prefer to <b class="v">have something in stock</b> "just in case," or do you avoid keeping unnecessary items?</p>
+      <p class="sentence">6. What do you typically <b class="v">crave</b> in moments of emotional or physical exhaustion, and why?</p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <svg class="foot-emblem" viewBox="0 0 600 260" role="img" aria-label="Advanced Booster — Daria Talanova"><use href="#footerArt"/></svg>
+  <div class="copy">© Daria Talanova · Advanced Booster · dariatalanova.com</div>
+</footer>
+
+<div class="actions">
+  <button class="btn btn-primary" id="checkBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Check all answers
+  </button>
+  <button class="btn btn-tertiary" id="showAllBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M1 8 q7 -7 14 0 q-7 7 -14 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.6" fill="currentColor"/></svg>
+    <span class="lbl">Show all answers</span>
+  </button>
+  <button class="btn btn-secondary" id="resetBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M13 8 a5 5 0 1 1 -2 -4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 1.5 v3 h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Reset all
+  </button>
+</div>
+
+<script>
+const norm=s=>(s||'').trim().toLowerCase();
+const isCoarse=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches;
+let selected=null;
+function select(el){
+  if(selected)selected.classList.remove('selected');
+  selected=el||null;
+  if(selected)selected.classList.add('selected');
+}
+function returnChip(chip,sourceZone){
+  chip.innerHTML=chip.dataset.word;
+  chip.classList.remove('correct','incorrect','selected','matched');
+  chip.style.display='';
+  let bank;
+  if(sourceZone&&sourceZone.classList.contains('wo-target'))bank=sourceZone.closest('.wordorder').querySelector('.wo-bank');
+  else if(sourceZone&&sourceZone.classList.contains('col-zone'))bank=sourceZone.closest('.card').querySelector('.bank');
+  else bank=chip.closest('.card').querySelector('.bank');
+  bank.appendChild(chip);
+  if(selected===chip)select(null);
+}
+function placeChip(dz,chip){
+  const existing=dz.querySelector('.chip');
+  if(existing&&existing!==chip)returnChip(existing,dz);
+  dz.appendChild(chip);
+  chip.innerHTML=chip.dataset.word+' <span class="remove">×</span>';
+  select(null);
+}
+function placeColChip(zone,chip){
+  zone.querySelector('.col-items').appendChild(chip);
+  chip.innerHTML=chip.dataset.word+' <span class="remove">×</span>';
+  select(null);
+}
+function assignMatch(mt,item){
+  const label=mt.querySelector('.matched-label');
+  if(label.dataset.word){
+    const prev=document.querySelector('.match-item[data-word="'+CSS.escape(label.dataset.word)+'"]');
+    if(prev){prev.classList.remove('matched');prev.style.display='';}
+  }
+  label.dataset.word=item.dataset.word;
+  label.textContent=item.dataset.word+' ×';
+  label.style.display='inline-block';
+  mt.classList.add('filled');
+  item.classList.add('matched');
+  item.style.display='none';
+  select(null);
+}
+function unmatch(mt){
+  const label=mt.querySelector('.matched-label');
+  if(!label.dataset.word)return;
+  const item=document.querySelector('.match-item[data-word="'+CSS.escape(label.dataset.word)+'"]');
+  if(item){item.classList.remove('matched');item.style.display='';}
+  label.textContent='';label.style.display='none';delete label.dataset.word;
+  mt.classList.remove('filled');
+}
+
+const state={dragging:null,ghost:null,offsetX:0,offsetY:0,currentOver:null,isDragging:false,startX:0,startY:0};
+function pointerPos(e){return{x:e.clientX,y:e.clientY};}
+function makeDraggable(el,type){
+  if(isCoarse)return;
+  const start=e=>{
+    if(el.classList.contains('matched'))return;
+    state.startX=e.clientX;state.startY=e.clientY;state.isDragging=false;
+    const pos=pointerPos(e),rect=el.getBoundingClientRect();
+    state.offsetX=pos.x-rect.left;state.offsetY=pos.y-rect.top;
+    state.dragging={el,type,origin:el.parentElement};
+    el.classList.add('dragging');
+    const ghost=el.cloneNode(true);
+    ghost.classList.add('ghost');ghost.style.width=rect.width+'px';
+    ghost.style.left=(pos.x-state.offsetX)+'px';ghost.style.top=(pos.y-state.offsetY)+'px';
+    document.body.appendChild(ghost);state.ghost=ghost;
+    select(null);
+  };
+  el.addEventListener('mousedown',start);
+}
+function onMove(e){
+  if(!state.dragging)return;
+  if(!state.isDragging&&(Math.abs(e.clientX-state.startX)>5||Math.abs(e.clientY-state.startY)>5)){state.isDragging=true;}
+  if(state.isDragging){
+    e.preventDefault();
+    const pos=pointerPos(e);
+    if(state.ghost){state.ghost.style.left=(pos.x-state.offsetX)+'px';state.ghost.style.top=(pos.y-state.offsetY)+'px';state.ghost.style.display='none';}
+    const target=document.elementFromPoint(pos.x,pos.y);
+    if(state.ghost)state.ghost.style.display='';
+    if(state.currentOver)state.currentOver.classList.remove('drag-over');
+    const drop=target&&target.closest?target.closest('.dz,.bank,.match-target,.wo-target,.col-zone'):null;
+    if(drop){drop.classList.add('drag-over');state.currentOver=drop;}else state.currentOver=null;
+  }
+}
+function onEnd(e){
+  if(!state.dragging)return;
+  if(!state.isDragging){
+    if(state.ghost){state.ghost.remove();state.ghost=null;}
+    state.dragging.el.classList.remove('dragging');
+    state.dragging=null;
+    return;
+  }
+  const pos=pointerPos(e);
+  if(state.ghost)state.ghost.style.display='none';
+  const target=document.elementFromPoint(pos.x,pos.y);
+  if(state.ghost){state.ghost.remove();state.ghost=null;}
+  state.dragging.el.classList.remove('dragging');
+  if(state.currentOver)state.currentOver.classList.remove('drag-over');
+  const drop=target&&target.closest?target.closest('.dz,.bank,.match-target,.wo-target,.col-zone'):null;
+  const{el,type,origin}=state.dragging;
+  if(type==='chip'){
+    if(drop&&drop.classList.contains('dz'))placeChip(drop,el);
+    else if(drop&&drop.classList.contains('col-zone'))placeColChip(drop,el);
+    else if(drop&&drop.classList.contains('wo-target')){drop.appendChild(el);el.innerHTML=el.dataset.word;}
+    else if(drop&&drop.classList.contains('bank')){drop.appendChild(el);el.innerHTML=el.dataset.word;}
+    else{origin.appendChild(el);el.innerHTML=el.dataset.word;}
+  }else if(type==='match'){
+    if(drop&&drop.classList.contains('match-target'))assignMatch(drop,el);
+  }
+  state.dragging=null;state.currentOver=null;
+}
+document.addEventListener('mousemove',onMove);
+document.addEventListener('mouseup',onEnd);
+document.querySelectorAll('.chip').forEach(el=>makeDraggable(el,'chip'));
+document.querySelectorAll('.match-item').forEach(el=>makeDraggable(el,'match'));
+
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('remove')){
+    const chip=e.target.closest('.chip');
+    const cz=chip.parentElement.closest('.col-zone');
+    returnChip(chip,cz||chip.parentElement);
+    return;
+  }
+  if(e.target.classList.contains('matched-label')){
+    unmatch(e.target.closest('.match-target'));
+    return;
+  }
+  const chip=e.target.closest('.chip');
+  if(chip){
+    const parent=chip.parentElement;
+    if(parent.classList.contains('bank')||parent.classList.contains('wo-bank')){
+      select(chip.classList.contains('selected')?null:chip);
+      return;
+    }
+    if(parent.classList.contains('dz')||parent.classList.contains('wo-target')){
+      returnChip(chip,parent);
+      return;
+    }
+    if(parent.classList.contains('col-items')){
+      returnChip(chip,parent.closest('.col-zone'));
+      return;
+    }
+  }
+  const mitem=e.target.closest('.match-item');
+  if(mitem){
+    select(mitem.classList.contains('selected')?null:mitem);
+    return;
+  }
+  if(selected){
+    const dz=e.target.closest('.dz');
+    if(dz&&selected.classList.contains('chip')){placeChip(dz,selected);return;}
+    const cz=e.target.closest('.col-zone');
+    if(cz&&selected.classList.contains('chip')){placeColChip(cz,selected);return;}
+    const wot=e.target.closest('.wo-target');
+    if(wot&&selected.classList.contains('chip')){wot.appendChild(selected);selected.innerHTML=selected.dataset.word;select(null);return;}
+    const mt=e.target.closest('.match-target');
+    if(mt&&selected.classList.contains('match-item')){assignMatch(mt,selected);return;}
+  }
+});
+
+const cardResults={};
+function clearCard(card){
+  card.querySelectorAll('.dz,.hint-input,.match-target,.chip,.wordorder,.wo-target,.col-zone,.select-wrap select').forEach(el=>el.classList.remove('correct','incorrect','answer-revealed'));
+  card.querySelectorAll('.chip.selected,.match-item.selected').forEach(el=>el.classList.remove('selected'));
+  if(selected&&card.contains(selected))selected=null;
+  card.querySelectorAll('.answer-key').forEach(el=>el.remove());
+  card.classList.remove('correct','incorrect','show-answers');
+  const btn=card.querySelector('.btn-showanswers');
+  if(btn){btn.classList.remove('active');btn.textContent='👁 Show answers';}
+}
+function evaluateCard(card){
+  clearCard(card);
+  let correct=0,total=0;
+  const task=card.dataset.task;
+  if(task==='dragfill'){
+    card.querySelectorAll('.dz[data-answer]').forEach(dz=>{
+      total++;
+      const chip=dz.querySelector('.chip');
+      if(chip&&chip.dataset.word===dz.dataset.answer){dz.classList.add('correct');chip.classList.add('correct');correct++;}
+      else{dz.classList.add('incorrect');if(chip)chip.classList.add('incorrect');}
+    });
+  }else if(task==='select'){
+    card.querySelectorAll('.select-wrap select[data-answer]').forEach(sel=>{
+      total++;
+      if(sel.value===sel.dataset.answer){sel.classList.add('correct');correct++;}
+      else{sel.classList.add('incorrect');}
+    });
+  }else if(task==='match'){
+    card.querySelectorAll('.match-target[data-answer]').forEach(mt=>{
+      total++;
+      const label=mt.querySelector('.matched-label');
+      if(label&&label.dataset.word===mt.dataset.answer){mt.classList.add('correct');correct++;}
+      else mt.classList.add('incorrect');
+    });
+  }else if(task==='colsort'){
+    card.querySelectorAll('.col-zone[data-answer]').forEach(zone=>{
+      total++;
+      const got=[...zone.querySelectorAll('.col-items .chip')].map(c=>c.dataset.word).sort().join('|');
+      const want=zone.dataset.answer.split('|').sort().join('|');
+      if(got===want){zone.classList.add('correct');zone.querySelectorAll('.chip').forEach(c=>c.classList.add('correct'));correct++;}
+      else{zone.classList.add('incorrect');zone.querySelectorAll('.chip').forEach(c=>{if(!want.split('|').includes(c.dataset.word))c.classList.add('incorrect');});}
+    });
+  }else if(task==='typehint'){
+    card.querySelectorAll('.hint-input input[data-answer]').forEach(inp=>{
+      total++;
+      const wrap=inp.closest('.hint-input');
+      if(norm(inp.value)===norm(inp.dataset.answer)){wrap.classList.add('correct');correct++;}
+      else wrap.classList.add('incorrect');
+    });
+  }else if(task==='wordorder'){
+    card.querySelectorAll('.wordorder').forEach(wo=>{
+      total++;
+      const seq=[...wo.querySelectorAll('.wo-target .chip')].map(c=>c.dataset.word).join('|');
+      if(seq===wo.dataset.answer){wo.classList.add('correct');correct++;}
+      else wo.classList.add('incorrect');
+    });
+  }
+  cardResults[card.dataset.id]={correct,total};
+  card.classList.add(correct===total?'correct':'incorrect');
+  const sc=card.querySelector('.card-score');
+  if(sc){sc.textContent='✓ '+correct+' / '+total;sc.className='card-score '+(correct===total?'good':'bad');}
+  updateGlobal();
+}
+function showAnswers(card){
+  hideAnswers(card);
+  const task=card.dataset.task;
+  if(task==='dragfill'){
+    card.querySelectorAll('.dz[data-answer]').forEach(dz=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+dz.dataset.answer;
+      dz.appendChild(exp);
+    });
+  }else if(task==='select'){
+    card.querySelectorAll('.select-wrap select[data-answer]').forEach(sel=>{
+      sel.value=sel.dataset.answer;
+      sel.classList.add('correct');
+    });
+  }else if(task==='match'){
+    card.querySelectorAll('.match-target[data-answer]').forEach(mt=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='→ '+mt.dataset.answer;
+      mt.appendChild(exp);
+    });
+  }else if(task==='colsort'){
+    card.querySelectorAll('.col-zone[data-answer]').forEach(zone=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';
+      exp.textContent='✓ '+zone.dataset.answer.split('|').join(', ');
+      zone.appendChild(exp);
+    });
+  }else if(task==='typehint'){
+    card.querySelectorAll('.hint-input input[data-answer]').forEach(inp=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+inp.dataset.answer;
+      inp.closest('.hint-input').appendChild(exp);
+    });
+  }else if(task==='wordorder'){
+    card.querySelectorAll('.wordorder').forEach(wo=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';
+      exp.textContent='✓ '+wo.dataset.answer.replace(/\|/g,' ');
+      wo.appendChild(exp);
+    });
+  }
+  card.classList.add('show-answers');
+}
+function hideAnswers(card){
+  card.querySelectorAll('.answer-key').forEach(el=>el.remove());
+  card.querySelectorAll('.select-wrap select').forEach(sel=>sel.classList.remove('correct','incorrect'));
+  card.classList.remove('show-answers');
+}
+function resetCard(card){
+  clearCard(card);
+  card.querySelectorAll('.dz .chip').forEach(chip=>returnChip(chip,chip.parentElement));
+  card.querySelectorAll('.wo-target .chip').forEach(chip=>returnChip(chip,chip.parentElement));
+  card.querySelectorAll('.col-items .chip').forEach(chip=>returnChip(chip,chip.closest('.col-zone')));
+  card.querySelectorAll('.select-wrap select').forEach(sel=>{sel.value='';});
+  card.querySelectorAll('.match-target').forEach(mt=>unmatch(mt));
+  card.querySelectorAll('.hint-input input').forEach(i=>{i.value='';});
+  delete cardResults[card.dataset.id];
+  const sc=card.querySelector('.card-score');if(sc){sc.textContent='';sc.className='card-score';}
+  updateGlobal();
+  setTimeout(sizeAllInputs,0);
+}
+function updateGlobal(){
+  let c=0,t=0;
+  Object.values(cardResults).forEach(r=>{c+=r.correct;t+=r.total;});
+  document.getElementById('scoreBadge').textContent=c+' / '+t;
+  document.getElementById('progressFill').style.width=(t?Math.round(c/t*100):0)+'%';
+}
+function getCard(id){return document.querySelector('.card[data-id="'+id+'"]');}
+document.querySelectorAll('.btn-check').forEach(b=>b.addEventListener('click',()=>evaluateCard(getCard(b.dataset.card))));
+document.querySelectorAll('.btn-resetcard').forEach(b=>b.addEventListener('click',()=>resetCard(getCard(b.dataset.card))));
+document.querySelectorAll('.btn-showanswers').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const card=getCard(b.dataset.card);
+    if(card.classList.contains('show-answers')){
+      hideAnswers(card);
+      b.classList.remove('active');
+      b.textContent='👁 Show answers';
+    }else{
+      showAnswers(card);
+      b.classList.add('active');
+      b.textContent='👁 Hide answers';
+    }
+  });
+});
+
+const banner=document.getElementById('resultBanner');
+document.getElementById('checkBtn').addEventListener('click',()=>{
+  let c=0,t=0;
+  document.querySelectorAll('.card[data-task]').forEach(card=>{
+    evaluateCard(card);
+    c+=cardResults[card.dataset.id].correct;t+=cardResults[card.dataset.id].total;
+  });
+  const pct=t?Math.round(c/t*100):0;
+  banner.className='result-banner show '+(pct>=90?'excellent':pct>=60?'good':'try-again');
+  banner.innerHTML=pct>=90?'🎉 Excellent! '+c+'/'+t+' — your spending is fully intentional now!'
+    :pct>=60?'👍 Good job! '+c+'/'+t+' — use "Show answers" to see the correct ones.'
+    :'💪 Keep going! '+c+'/'+t+' — use "Show answers" to check the correct ones.';
+  banner.scrollIntoView({behavior:'smooth',block:'center'});
+});
+const showAllBtn=document.getElementById('showAllBtn');
+const showAllLbl=showAllBtn.querySelector('.lbl');
+showAllBtn.addEventListener('click',()=>{
+  const anyShown=[...document.querySelectorAll('.card.show-answers')].length>0;
+  document.querySelectorAll('.card[data-task]').forEach(card=>{
+    const btn=card.querySelector('.btn-showanswers');
+    if(anyShown){
+      hideAnswers(card);
+      if(btn){btn.classList.remove('active');btn.textContent='👁 Show answers';}
+    }else{
+      showAnswers(card);
+      if(btn){btn.classList.add('active');btn.textContent='👁 Hide answers';}
+    }
+  });
+  if(anyShown){showAllBtn.classList.remove('active');showAllLbl.textContent='Show all answers';}
+  else{showAllBtn.classList.add('active');showAllLbl.textContent='Hide all answers';}
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Reset all answers?'))return;
+  document.querySelectorAll('.card[data-task]').forEach(resetCard);
+  banner.className='result-banner';
+  showAllBtn.classList.remove('active');
+  showAllLbl.textContent='Show all answers';
+  try { localStorage.removeItem(progressStorageKey); } catch (error) {}
+});
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+}));
+
+/* ==== АВТО-РАСШИРЕНИЕ ПОЛЕЙ ВВОДА ==== */
+function sizeHintInput(inp){
+  const len=(inp.value||'').length;
+  inp.style.width=Math.max(9,len+2)+'ch';
+}
+function sizeAllInputs(){
+  document.querySelectorAll('.hint-input input').forEach(sizeHintInput);
+}
+document.addEventListener('input',e=>{
+  if(e.target&&e.target.matches&&e.target.matches('.hint-input input'))sizeHintInput(e.target);
+});
+window.addEventListener('load',sizeAllInputs);
+sizeAllInputs();
+document.querySelectorAll('.btn-resetcard, #resetBtn').forEach(b=>b.addEventListener('click',()=>setTimeout(sizeAllInputs,0)));
+/* ==== СОХРАНЕНИЕ ПРОГРЕССА В БРАУЗЕРЕ ==== */
+const progressStorageKey = 'advancedBoosterProgress:' + location.pathname;
+
+function collectProgress() {
+  const cards = {};
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const task = card.dataset.task;
+    const data = {};
+
+    // Чипы (dragfill / colsort / wordorder / match — все через .chip[data-word])
+    const chips = [...card.querySelectorAll('.chip[data-word]')].map(chip => {
+      const parent = chip.parentElement;
+      const type = ['dz', 'set-dz', 'col-items', 'wo-target', 'bank', 'wo-bank']
+        .find(cls => parent.classList.contains(cls));
+      const targets = [...card.querySelectorAll('.' + (type || 'bank'))];
+      return {
+        word: chip.dataset.word,
+        parentType: type || 'bank',
+        parentIndex: Math.max(0, targets.indexOf(parent))
+      };
+    });
+    if (chips.length) data.chips = chips;
+
+    // Match (collocations / halves)
+    const matches = [...card.querySelectorAll('.match-target')].map(target => {
+      const label = target.querySelector('.matched-label');
+      return label?.dataset.word || '';
+    });
+    if (matches.some(Boolean)) data.matches = matches;
+
+    // PicMatch (картинка + слово)
+    const pics = [...card.querySelectorAll('.pic-match-item')].map(pm => {
+      const label = pm.querySelector('.pic-label');
+      return label?.dataset.word || '';
+    });
+    if (pics.some(Boolean)) data.pics = pics;
+
+    // Radio
+    const radios = [...card.querySelectorAll('.dz-radio')].map(dz => dz.dataset.selected || '');
+    if (radios.some(Boolean)) data.radios = radios;
+
+    // Select / input / textarea
+    const inputs = [...card.querySelectorAll('input, textarea, select')].map(el => el.value);
+    if (inputs.some(v => v !== '')) data.inputs = inputs;
+
+    data.checked = !!cardResults[card.dataset.id];
+    data.showAnswers = card.classList.contains('show-answers');
+
+    cards[card.dataset.id] = data;
+  });
+
+  return {
+    cards,
+    textareas: [...document.querySelectorAll('textarea:not(.card textarea)')].map(el => el.value),
+    showAll: typeof showAllBtn !== 'undefined' ? showAllBtn.classList.contains('active') : false
+  };
+}
+
+let saveProgressTimer;
+function saveProgress() {
+  clearTimeout(saveProgressTimer);
+  saveProgressTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(progressStorageKey, JSON.stringify(collectProgress()));
+    } catch (e) {
+      console.warn('Could not save lesson progress:', e);
+    }
+  }, 120);
+}
+
+function restoreProgress() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(progressStorageKey) || 'null'); }
+  catch (e) { return; }
+  if (!saved) return;
+
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const data = saved.cards?.[card.dataset.id];
+    if (!data) return;
+
+    // 1. Чипы (dragfill / setfill / wordorder / colsort)
+    (data.chips || []).forEach(item => {
+      const chip = [...card.querySelectorAll('.chip[data-word]')]
+        .find(el => el.dataset.word === item.word);
+      if (!chip) return;
+      const targets = [...card.querySelectorAll('.' + item.parentType)];
+      const parent = targets[item.parentIndex];
+      if (parent) {
+        parent.appendChild(chip);
+        chip.innerHTML = (item.parentType === 'dz' || item.parentType === 'set-dz')
+          ? chip.dataset.word + ' <span class="remove">×</span>'
+          : chip.dataset.word;
+        chip.style.display = '';
+      }
+    });
+
+    // 2. Match (text)
+    (data.matches || []).forEach((word, index) => {
+      if (!word) return;
+      const target = card.querySelectorAll('.match-target')[index];
+      const item = [...card.querySelectorAll('.match-item')]
+        .find(el => el.dataset.word === word && !el.classList.contains('matched'));
+      if (target && item && typeof assignMatch === 'function') assignMatch(target, item);
+    });
+
+    // 3. PicMatch
+    (data.pics || []).forEach((word, index) => {
+      if (!word) return;
+      const pm = card.querySelectorAll('.pic-match-item')[index];
+      if (!pm) return;
+      const item = [...card.querySelectorAll('.bank .chip[data-word]')]
+        .find(el => el.dataset.word === word && !el.classList.contains('matched'));
+      if (item) {
+        const label = pm.querySelector('.pic-label');
+        label.dataset.word = item.dataset.word;
+        label.innerHTML = '<span class="user-word">' + item.dataset.word + '</span>';
+        pm.classList.add('filled');
+        item.classList.add('matched');
+        item.style.display = 'none';
+      }
+    });
+
+    // 4. Radio
+    (data.radios || []).forEach((selected, index) => {
+      if (!selected) return;
+      const dz = card.querySelectorAll('.dz-radio')[index];
+      if (!dz) return;
+      const sent = dz.closest('.sentence');
+      if (sent) {
+        sent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        const opt = sent.querySelector('.option[data-value="' + CSS.escape(selected) + '"]');
+        if (opt) { opt.classList.add('selected'); dz.dataset.selected = selected; }
+      }
+    });
+
+    // 5. Inputs / selects / textareas внутри карточки
+    const controls = [...card.querySelectorAll('input, textarea, select')];
+    (data.inputs || []).forEach((value, index) => {
+      if (controls[index] && value) controls[index].value = value;
+    });
+
+    // 6. Проверка и показ ответов
+    if (data.checked && typeof evaluateCard === 'function') evaluateCard(card);
+    if (data.showAnswers && typeof showAnswers === 'function') {
+      showAnswers(card);
+      const button = card.querySelector('.btn-showanswers');
+      if (button) { button.classList.add('active'); button.textContent = '👁 Hide answers'; }
+    }
+  });
+
+  // Textareas вне карточек
+  const textareas = [...document.querySelectorAll('textarea:not(.card textarea)')];
+  (saved.textareas || []).forEach((value, index) => {
+    if (textareas[index] && value) textareas[index].value = value;
+  });
+
+  if (saved.showAll && typeof showAllBtn !== 'undefined') {
+    showAllBtn.classList.add('active');
+    if (typeof showAllLbl !== 'undefined') showAllLbl.textContent = 'Hide all answers';
+  }
+
+  if (typeof updateGlobal === 'function') updateGlobal();
+  if (typeof sizeAllInputs === 'function') sizeAllInputs();
+}
+
+// Автосохранение
+document.addEventListener('input', saveProgress);
+document.addEventListener('change', saveProgress);
+
+const progressObserver = new MutationObserver(saveProgress);
+document.querySelectorAll('.card[data-id]').forEach(card => {
+  progressObserver.observe(card, {
+    subtree: true, childList: true, characterData: true, attributes: true,
+    attributeFilter: ['class', 'style', 'value', 'data-word', 'data-selected']
+  });
+});
+
+restoreProgress();
+window.addEventListener('beforeunload', saveProgress);
+
+</script>
+</body>
+</html>
