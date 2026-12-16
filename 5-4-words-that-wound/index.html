@@ -106,15 +106,15 @@
   .select-wrap select.correct { border-color: var(--success); background-color: #e8f5e8; }
   .select-wrap select.incorrect { border-color: var(--error); background-color: #fbe9e7; }
 
-  /* WORDORDER: список реплик, перестановка на месте */
+  /* WORDORDER: банк с репликами + бокс для ответа */
   .wordorder { margin-bottom: 20px; }
   .wo-num { font-weight: 700; color: var(--purple); font-size: 15px; display: block; margin-bottom: 8px; }
-  .wordorder .bank { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 10px; }
-  .wordorder .chip { width: 100%; border-radius: 12px; font-size: 13.5px; text-align: left; white-space: normal; max-width: 100%; padding: 10px 14px; }
-  .wordorder .chip.drag-over-top { border-top: 4px solid var(--coral); }
-  .wordorder .chip.drag-over-bottom { border-bottom: 4px solid var(--coral); }
-  .wordorder.correct .bank { border-color: var(--success); border-style: solid; background: #e8f5e8; }
-  .wordorder.incorrect .bank { border-color: var(--error); border-style: solid; background: #fbe9e7; }
+  .wordorder .bank { margin-bottom: 10px; }
+  .wo-target { min-height: 56px; border: 2px dashed var(--purple); border-radius: 14px; background: #fff; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; transition: all 0.2s ease; }
+  .wo-target.drag-over { background: var(--purple-light); border-style: solid; }
+  .wordorder.correct .wo-target { border-color: var(--success); background: #e8f5e8; }
+  .wordorder.incorrect .wo-target { border-color: var(--error); background: #fbe9e7; }
+  .wordorder .chip { border-radius: 12px; font-size: 13.5px; text-align: left; white-space: normal; max-width: 100%; }
   .wordorder .answer-key { display: block; margin: 10px 0 0; white-space: normal; font-size: 14px; line-height: 1.9; background: var(--soft); border-left: 4px solid var(--success); border-radius: 10px; padding: 12px 16px; color: var(--ink); font-weight: 500; }
   .wordorder .answer-key b { color: var(--success); display: block; margin-bottom: 6px; }
 
@@ -187,7 +187,6 @@
 
   @media (pointer: coarse){
     .chip { padding: 12px 18px; font-size: 15px; }
-    .wordorder .chip { padding: 14px 16px; font-size: 14.5px; }
     .match-item { padding: 14px 16px; font-size: 15px; }
     .match-target { min-height: 56px; font-size: 15px; }
     .dz { min-width: 120px; min-height: 40px; }
@@ -197,6 +196,7 @@
     .hint-input .first-letter { font-size: 16px; padding: 7px 10px; }
     .btn { padding: 14px 24px; font-size: 15px; }
     .btn-small { padding: 12px 18px; font-size: 14px; }
+    .wo-target { min-height: 64px; }
     .section-title { font-size: 22px; }
     .card h3 { font-size: 18px; }
     .sentence { font-size: 15.5px; line-height: 1.7; }
@@ -421,8 +421,8 @@
           <div class="match-target" data-answer="abuse"><span class="term">verbal</span><span class="matched-label" style="display:none"></span></div>
           <div class="match-target" data-answer="self-esteem and confidence"><span class="term">chip away at a person's</span><span class="matched-label" style="display:none"></span></div>
           <div class="match-target" data-answer="bad"><span class="term">inherently</span><span class="matched-label" style="display:none"></span></div>
-          <div class="match-target" data-answer="beliefs"><span class="term">core</span><span class="matched-label" style="display:none"></span></div>
-          <div class="match-target" data-answer="beliefs"><span class="term">lasting</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="beliefs|beliefs-2" data-answertext="beliefs"><span class="term">core</span><span class="matched-label" style="display:none"></span></div>
+          <div class="match-target" data-answer="beliefs|beliefs-2" data-answertext="beliefs"><span class="term">lasting</span><span class="matched-label" style="display:none"></span></div>
           <div class="match-target" data-answer="scars"><span class="term">deep emotional</span><span class="matched-label" style="display:none"></span></div>
         </div>
         <div class="match-col">
@@ -435,7 +435,7 @@
             <div class="match-item" data-word="and cultural landscape">and cultural landscape</div>
             <div class="match-item" data-word="abuse">abuse</div>
             <div class="match-item" data-word="self-esteem and confidence">self-esteem and confidence</div>
-            <div class="match-item" data-word="beliefs" data-show="beliefs">beliefs</div>
+            <div class="match-item" data-word="beliefs-2" data-show="beliefs">beliefs</div>
             <div class="match-item" data-word="emotional bruises">emotional bruises</div>
           </div>
         </div>
@@ -676,7 +676,7 @@
 
     <div class="card" data-task="wordorder" data-id="r4-3">
       <h3>4.3 Put the lines into correct order</h3>
-      <div class="instruction">💡 The lines are mixed up. Drag a line up or down to reorder the list (or tap a line, then tap the line it should stand above). The dialogue must read from top to bottom.</div>
+      <div class="instruction">💡 Drag the lines from the word bank into the empty area in the correct order (or tap a line, then tap the target area). Click a line in the answer area to send it back.</div>
       <div class="wordorder" data-answer="Mia: I can't go to those parties anymore. The petty name-calling from Chris just seeps into my mood for days.|Jen: Really? I always brush it off. He's just loud — youthful belligerence.|Mia: No, it's verbal abuse now. Last week he used a condescending pet-name for me in front of everyone. When I took offence, he said it was behind the guise of being a joke.|Jen: Okay, that's not funny. That's him trying to assert power without confrontation.|Mia: Exactly. He belittles my job, my apartment. He doesn't hit me, but he knows how to inflict damage. Those psychological wounds are subtler, but they chip away at you.|Jen: I'm sorry I didn't see it. Next time, I'll say something.">
         <span class="wo-num">Dialogue 1</span>
         <div class="bank wo-bank">
@@ -687,6 +687,7 @@
           <div class="chip" data-word="Mia: No, it's verbal abuse now. Last week he used a condescending pet-name for me in front of everyone. When I took offence, he said it was behind the guise of being a joke.">Mia: No, it's verbal abuse now. Last week he used a condescending pet-name for me in front of everyone. When I took offence, he said it was behind the guise of being a joke.</div>
           <div class="chip" data-word="Mia: Exactly. He belittles my job, my apartment. He doesn't hit me, but he knows how to inflict damage. Those psychological wounds are subtler, but they chip away at you.">Mia: Exactly. He belittles my job, my apartment. He doesn't hit me, but he knows how to inflict damage. Those psychological wounds are subtler, but they chip away at you.</div>
         </div>
+        <div class="wo-target"></div>
       </div>
       <div class="card-actions">
         <button class="btn btn-check btn-small" data-card="r4-3">✓ Check</button>
@@ -698,7 +699,7 @@
 
     <div class="card" data-task="wordorder" data-id="r4-4">
       <h3>4.4 Put the lines into correct order</h3>
-      <div class="instruction">💡 The lines are mixed up. Drag a line up or down to reorder the list (or tap a line, then tap the line it should stand above). The dialogue must read from top to bottom.</div>
+      <div class="instruction">💡 Drag the lines from the word bank into the empty area in the correct order (or tap a line, then tap the target area). Click a line in the answer area to send it back.</div>
       <div class="wordorder" data-answer="Jake's &quot;genius&quot; comment sounded like a joke, but it felt like a condescending pet-name.|Yeah, those subtler, more insidious forms of belittling someone often get brushed off.|But if you're always on the receiving end, it can really chip away at you.|Exactly. It can seep into your self-image and even cause psychological wounds.|Why do people do that?|Sometimes to assert power or superiority, or to avoid confrontation directly.|So what should you do?|Reinforce boundaries — otherwise it just becomes embedded and harder to deal with.">
         <span class="wo-num">Dialogue 2</span>
         <div class="bank wo-bank">
@@ -711,6 +712,7 @@
           <div class="chip" data-word="Reinforce boundaries — otherwise it just becomes embedded and harder to deal with.">Reinforce boundaries — otherwise it just becomes embedded and harder to deal with.</div>
           <div class="chip" data-word="Why do people do that?">Why do people do that?</div>
         </div>
+        <div class="wo-target"></div>
       </div>
       <div class="card-actions">
         <button class="btn btn-check btn-small" data-card="r4-4">✓ Check</button>
@@ -795,18 +797,12 @@ function select(el){
   selected=el||null;
   if(selected)selected.classList.add('selected');
 }
-
-/* Запоминаем исходный порядок реплик для Reset */
-document.querySelectorAll('.wordorder .wo-bank').forEach(b=>{
-  [...b.children].forEach((c,i)=>c.dataset.woInit=i);
-});
-
 function returnChip(chip,sourceZone){
   chip.innerHTML=chip.dataset.word;
   chip.classList.remove('correct','incorrect','selected','matched');
   chip.style.display='';
   let bank;
-  if(sourceZone&&sourceZone.classList.contains('wo-bank'))bank=sourceZone;
+  if(sourceZone&&sourceZone.classList.contains('wo-target'))bank=sourceZone.closest('.wordorder').querySelector('.wo-bank');
   else bank=chip.closest('.card').querySelector('.bank');
   bank.appendChild(chip);
   if(selected===chip)select(null);
@@ -841,7 +837,7 @@ function unmatch(mt){
   mt.classList.remove('filled');
 }
 
-const state={dragging:null,ghost:null,offsetX:0,offsetY:0,currentOver:null,isDragging:false,startX:0,startY:0,dropChip:null,dropBefore:true};
+const state={dragging:null,ghost:null,offsetX:0,offsetY:0,currentOver:null,isDragging:false,startX:0,startY:0};
 function pointerPos(e){return{x:e.clientX,y:e.clientY};}
 function makeDraggable(el,type){
   if(isCoarse)return;
@@ -860,10 +856,6 @@ function makeDraggable(el,type){
   };
   el.addEventListener('mousedown',start);
 }
-function clearDropMarks(){
-  if(state.currentOver){state.currentOver.classList.remove('drag-over','drag-over-top','drag-over-bottom');}
-  state.currentOver=null;state.dropChip=null;
-}
 function onMove(e){
   if(!state.dragging)return;
   if(!state.isDragging&&(Math.abs(e.clientX-state.startX)>5||Math.abs(e.clientY-state.startY)>5)){state.isDragging=true;}
@@ -873,18 +865,9 @@ function onMove(e){
     if(state.ghost){state.ghost.style.left=(pos.x-state.offsetX)+'px';state.ghost.style.top=(pos.y-state.offsetY)+'px';state.ghost.style.display='none';}
     const target=document.elementFromPoint(pos.x,pos.y);
     if(state.ghost)state.ghost.style.display='';
-    clearDropMarks();
-    const isWoDrag=state.dragging.origin&&state.dragging.origin.classList.contains('wo-bank');
-    const chipUnder=target&&target.closest?target.closest('.wo-bank .chip'):null;
-    if(isWoDrag&&chipUnder&&chipUnder!==state.dragging.el){
-      const rect=chipUnder.getBoundingClientRect();
-      state.dropBefore=pos.y<rect.top+rect.height/2;
-      chipUnder.classList.add(state.dropBefore?'drag-over-top':'drag-over-bottom');
-      state.currentOver=chipUnder;state.dropChip=chipUnder;
-    }else{
-      const drop=target&&target.closest?target.closest('.dz,.bank,.match-target'):null;
-      if(drop&&!drop.classList.contains('dz-radio')){drop.classList.add('drag-over');state.currentOver=drop;}
-    }
+    if(state.currentOver)state.currentOver.classList.remove('drag-over');
+    const drop=target&&target.closest?target.closest('.dz,.bank,.match-target,.wo-target'):null;
+    if(drop&&!drop.classList.contains('dz-radio')){drop.classList.add('drag-over');state.currentOver=drop;}else state.currentOver=null;
   }
 }
 function onEnd(e){
@@ -892,7 +875,7 @@ function onEnd(e){
   if(!state.isDragging){
     if(state.ghost){state.ghost.remove();state.ghost=null;}
     state.dragging.el.classList.remove('dragging');
-    state.dragging=null;clearDropMarks();
+    state.dragging=null;
     return;
   }
   const pos=pointerPos(e);
@@ -900,27 +883,18 @@ function onEnd(e){
   const target=document.elementFromPoint(pos.x,pos.y);
   if(state.ghost){state.ghost.remove();state.ghost=null;}
   state.dragging.el.classList.remove('dragging');
-  const dropChip=state.dropChip,dropBefore=state.dropBefore;
-  const drop=state.currentOver&&state.currentOver.classList.contains('bank')?state.currentOver:(state.currentOver&&state.currentOver.classList.contains('dz')?state.currentOver:(state.currentOver&&state.currentOver.classList.contains('match-target')?state.currentOver:null));
-  clearDropMarks();
+  if(state.currentOver)state.currentOver.classList.remove('drag-over');
+  const drop=target&&target.closest?target.closest('.dz,.bank,.match-target,.wo-target'):null;
   const{el,type,origin}=state.dragging;
   if(type==='chip'){
-    if(origin&&origin.classList.contains('wo-bank')){
-      if(dropChip&&dropChip.parentElement===origin){
-        if(dropBefore)origin.insertBefore(el,dropChip);
-        else origin.insertBefore(el,dropChip.nextSibling);
-      }else if(drop===origin){
-        origin.appendChild(el);
-      }
-      /* иначе — ничего не меняем */
-    }
-    else if(drop&&drop.classList.contains('dz'))placeChip(drop,el);
+    if(drop&&drop.classList.contains('dz')&&!drop.classList.contains('dz-radio'))placeChip(drop,el);
+    else if(drop&&drop.classList.contains('wo-target')){drop.appendChild(el);el.innerHTML=el.dataset.word;}
     else if(drop&&drop.classList.contains('bank')){drop.appendChild(el);el.innerHTML=el.dataset.word;}
     else{origin.appendChild(el);el.innerHTML=el.dataset.word;}
   }else if(type==='match'){
     if(drop&&drop.classList.contains('match-target'))assignMatch(drop,el);
   }
-  state.dragging=null;
+  state.dragging=null;state.currentOver=null;
 }
 document.addEventListener('mousemove',onMove);
 document.addEventListener('mouseup',onEnd);
@@ -940,21 +914,11 @@ document.addEventListener('click',e=>{
   const chip=e.target.closest('.chip');
   if(chip){
     const parent=chip.parentElement;
-    /* Перестановка реплик тапами */
-    if(parent.classList.contains('wo-bank')){
-      if(selected&&selected!==chip&&selected.parentElement===parent){
-        parent.insertBefore(selected,chip);
-        select(null);
-      }else{
-        select(selected===chip?null:chip);
-      }
-      return;
-    }
-    if(parent.classList.contains('bank')){
+    if(parent.classList.contains('bank')||parent.classList.contains('wo-bank')){
       select(chip.classList.contains('selected')?null:chip);
       return;
     }
-    if(parent.classList.contains('dz')){
+    if(parent.classList.contains('dz')||parent.classList.contains('wo-target')){
       returnChip(chip,parent);
       return;
     }
@@ -966,7 +930,9 @@ document.addEventListener('click',e=>{
   }
   if(selected){
     const dz=e.target.closest('.dz');
-    if(dz&&selected.classList.contains('chip')){placeChip(dz,selected);return;}
+    if(dz&&!dz.classList.contains('dz-radio')&&selected.classList.contains('chip')){placeChip(dz,selected);return;}
+    const wot=e.target.closest('.wo-target');
+    if(wot&&selected.classList.contains('chip')){wot.appendChild(selected);selected.innerHTML=selected.dataset.word;select(null);return;}
     const mt=e.target.closest('.match-target');
     if(mt&&selected.classList.contains('match-item')){assignMatch(mt,selected);return;}
   }
@@ -974,7 +940,7 @@ document.addEventListener('click',e=>{
 
 const cardResults={};
 function clearCard(card){
-  card.querySelectorAll('.dz,.hint-input,.match-target,.chip,.blank,.wordorder,.select-wrap select').forEach(el=>el.classList.remove('correct','incorrect','answer-revealed'));
+  card.querySelectorAll('.dz,.hint-input,.match-target,.chip,.blank,.wordorder,.wo-target,.select-wrap select').forEach(el=>el.classList.remove('correct','incorrect','answer-revealed'));
   card.querySelectorAll('.chip.selected,.match-item.selected').forEach(el=>el.classList.remove('selected'));
   if(selected&&card.contains(selected))selected=null;
   card.querySelectorAll('.answer-key').forEach(el=>el.remove());
@@ -1022,7 +988,7 @@ function evaluateCard(card){
   }else if(task==='wordorder'){
     card.querySelectorAll('.wordorder').forEach(wo=>{
       total++;
-      const seq=[...wo.querySelectorAll('.wo-bank .chip')].map(c=>c.dataset.word).join('|');
+      const seq=[...wo.querySelectorAll('.wo-target .chip')].map(c=>c.dataset.word).join('|');
       if(seq===wo.dataset.answer){wo.classList.add('correct');correct++;}
       else wo.classList.add('incorrect');
     });
@@ -1050,7 +1016,7 @@ function showAnswers(card){
   }else if(task==='match'){
     card.querySelectorAll('.match-target[data-answer]').forEach(mt=>{
       const exp=document.createElement('span');
-      exp.className='answer-key';exp.textContent='→ '+mt.dataset.answer;
+      exp.className='answer-key';exp.textContent='→ '+(mt.dataset.answertext||mt.dataset.answer.split('|')[0]);
       mt.appendChild(exp);
     });
   }else if(task==='typehint'){
@@ -1084,10 +1050,7 @@ function hideAnswers(card){
 function resetCard(card){
   clearCard(card);
   card.querySelectorAll('.dz .chip').forEach(chip=>returnChip(chip,chip.parentElement));
-  /* Возвращаем исходный порядок реплик */
-  card.querySelectorAll('.wordorder .wo-bank').forEach(b=>{
-    [...b.querySelectorAll('.chip')].sort((a,c)=>(+a.dataset.woInit)-(+c.dataset.woInit)).forEach(c=>b.appendChild(c));
-  });
+  card.querySelectorAll('.wo-target .chip').forEach(chip=>returnChip(chip,chip.parentElement));
   card.querySelectorAll('.select-wrap select').forEach(sel=>{sel.value='';});
   card.querySelectorAll('.match-target').forEach(mt=>unmatch(mt));
   card.querySelectorAll('.hint-input input').forEach(i=>{i.value='';});
@@ -1198,7 +1161,7 @@ function collectProgress() {
     const data = {};
     const chips = [...card.querySelectorAll('.chip[data-word]')].map(chip => {
       const parent = chip.parentElement;
-      const type = ['dz', 'wo-bank', 'bank']
+      const type = ['dz', 'wo-target', 'bank', 'wo-bank']
         .find(cls => parent.classList.contains(cls));
       const targets = [...card.querySelectorAll('.' + (type || 'bank'))];
       return {
