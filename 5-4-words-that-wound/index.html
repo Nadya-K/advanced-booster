@@ -106,7 +106,6 @@
   .select-wrap select.correct { border-color: var(--success); background-color: #e8f5e8; }
   .select-wrap select.incorrect { border-color: var(--error); background-color: #fbe9e7; }
 
-  /* WORDORDER: банк с репликами + бокс для ответа */
   .wordorder { margin-bottom: 20px; }
   .wo-num { font-weight: 700; color: var(--purple); font-size: 15px; display: block; margin-bottom: 8px; }
   .wordorder .bank { margin-bottom: 10px; }
@@ -117,6 +116,24 @@
   .wordorder .chip { border-radius: 12px; font-size: 13.5px; text-align: left; white-space: normal; max-width: 100%; }
   .wordorder .answer-key { display: block; margin: 10px 0 0; white-space: normal; font-size: 14px; line-height: 1.9; background: var(--soft); border-left: 4px solid var(--success); border-radius: 10px; padding: 12px 16px; color: var(--ink); font-weight: 500; }
   .wordorder .answer-key b { color: var(--success); display: block; margin-bottom: 6px; }
+
+  /* МОБИЛЬНЫЕ УЛУЧШЕНИЯ: подсветка зон, когда выбран чип */
+  body.has-selection .wo-target { border-color: var(--coral); background: var(--coral-light); }
+  body.has-selection .dz { border-color: var(--coral); }
+  body.has-selection .col-zone { border-color: var(--coral); }
+  body.has-selection .wo-target::after {
+    content: '＋ TAP HERE TO PLACE THE LINE';
+    flex-basis: 100%;
+    text-align: center;
+    color: var(--coral-dark);
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 12px 8px;
+    border: 2px dashed var(--coral);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.65);
+  }
 
   .answer-key { display: inline-block; margin-left: 6px; background: var(--success); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; vertical-align: middle; box-shadow: 0 2px 6px rgba(92,184,92,0.3); animation: popIn 0.25s ease; }
   @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
@@ -196,7 +213,7 @@
     .hint-input .first-letter { font-size: 16px; padding: 7px 10px; }
     .btn { padding: 14px 24px; font-size: 15px; }
     .btn-small { padding: 12px 18px; font-size: 14px; }
-    .wo-target { min-height: 64px; }
+    .wo-target { min-height: 120px; }
     .section-title { font-size: 22px; }
     .card h3 { font-size: 18px; }
     .sentence { font-size: 15.5px; line-height: 1.7; }
@@ -680,12 +697,12 @@
       <div class="wordorder" data-answer="Mia: I can't go to those parties anymore. The petty name-calling from Chris just seeps into my mood for days.|Jen: Really? I always brush it off. He's just loud — youthful belligerence.|Mia: No, it's verbal abuse now. Last week he used a condescending pet-name for me in front of everyone. When I took offence, he said it was behind the guise of being a joke.|Jen: Okay, that's not funny. That's him trying to assert power without confrontation.|Mia: Exactly. He belittles my job, my apartment. He doesn't hit me, but he knows how to inflict damage. Those psychological wounds are subtler, but they chip away at you.|Jen: I'm sorry I didn't see it. Next time, I'll say something.">
         <span class="wo-num">Dialogue 1</span>
         <div class="bank wo-bank">
-          <div class="chip" data-word="Jen: I'm sorry I didn't see it. Next time, I'll say something.">Jen: I'm sorry I didn't see it. Next time, I'll say something.</div>
+          <div class="chip" data-word="Mia: Exactly. He belittles my job, my apartment. He doesn't hit me, but he knows how to inflict damage. Those psychological wounds are subtler, but they chip away at you.">Mia: Exactly. He belittles my job, my apartment. He doesn't hit me, but he knows how to inflict damage. Those psychological wounds are subtler, but they chip away at you.</div>
           <div class="chip" data-word="Jen: Really? I always brush it off. He's just loud — youthful belligerence.">Jen: Really? I always brush it off. He's just loud — youthful belligerence.</div>
           <div class="chip" data-word="Mia: I can't go to those parties anymore. The petty name-calling from Chris just seeps into my mood for days.">Mia: I can't go to those parties anymore. The petty name-calling from Chris just seeps into my mood for days.</div>
-          <div class="chip" data-word="Jen: Okay, that's not funny. That's him trying to assert power without confrontation.">Jen: Okay, that's not funny. That's him trying to assert power without confrontation.</div>
+          <div class="chip" data-word="Jen: I'm sorry I didn't see it. Next time, I'll say something.">Jen: I'm sorry I didn't see it. Next time, I'll say something.</div>
           <div class="chip" data-word="Mia: No, it's verbal abuse now. Last week he used a condescending pet-name for me in front of everyone. When I took offence, he said it was behind the guise of being a joke.">Mia: No, it's verbal abuse now. Last week he used a condescending pet-name for me in front of everyone. When I took offence, he said it was behind the guise of being a joke.</div>
-          <div class="chip" data-word="Mia: Exactly. He belittles my job, my apartment. He doesn't hit me, but he knows how to inflict damage. Those psychological wounds are subtler, but they chip away at you.">Mia: Exactly. He belittles my job, my apartment. He doesn't hit me, but he knows how to inflict damage. Those psychological wounds are subtler, but they chip away at you.</div>
+          <div class="chip" data-word="Jen: Okay, that's not funny. That's him trying to assert power without confrontation.">Jen: Okay, that's not funny. That's him trying to assert power without confrontation.</div>
         </div>
         <div class="wo-target"></div>
       </div>
@@ -699,7 +716,7 @@
 
     <div class="card" data-task="wordorder" data-id="r4-4">
       <h3>4.4 Put the lines into correct order</h3>
-      <div class="instruction">💡 Drag the lines from the word bank into the empty area in the correct order (or tap a line, then tap the target area). Click a line in the answer area to send it back.</div>
+      <div class="instruction">💡 Drag the lines into the answer area (or tap a line, then tap the answer area / the "＋" strip). To insert a line in the middle, tap it in the bank and then tap the placed line it should stand before. Tap a placed line with nothing selected to send it back.</div>
       <div class="wordorder" data-answer="Jake's &quot;genius&quot; comment sounded like a joke, but it felt like a condescending pet-name.|Yeah, those subtler, more insidious forms of belittling someone often get brushed off.|But if you're always on the receiving end, it can really chip away at you.|Exactly. It can seep into your self-image and even cause psychological wounds.|Why do people do that?|Sometimes to assert power or superiority, or to avoid confrontation directly.|So what should you do?|Reinforce boundaries — otherwise it just becomes embedded and harder to deal with.">
         <span class="wo-num">Dialogue 2</span>
         <div class="bank wo-bank">
@@ -796,6 +813,7 @@ function select(el){
   if(selected)selected.classList.remove('selected');
   selected=el||null;
   if(selected)selected.classList.add('selected');
+  document.body.classList.toggle('has-selection', !!selected);
 }
 function returnChip(chip,sourceZone){
   chip.innerHTML=chip.dataset.word;
@@ -918,8 +936,19 @@ document.addEventListener('click',e=>{
       select(chip.classList.contains('selected')?null:chip);
       return;
     }
-    if(parent.classList.contains('dz')||parent.classList.contains('wo-target')){
+    if(parent.classList.contains('dz')){
       returnChip(chip,parent);
+      return;
+    }
+    if(parent.classList.contains('wo-target')){
+      /* если выбрана реплика из банка — вставляем её ПЕРЕД этой; иначе возвращаем эту в банк */
+      if(selected&&selected!==chip&&selected.classList.contains('chip')&&selected.parentElement.classList.contains('wo-bank')){
+        parent.insertBefore(selected,chip);
+        selected.innerHTML=selected.dataset.word;
+        select(null);
+      }else{
+        returnChip(chip,parent);
+      }
       return;
     }
   }
@@ -942,7 +971,7 @@ const cardResults={};
 function clearCard(card){
   card.querySelectorAll('.dz,.hint-input,.match-target,.chip,.blank,.wordorder,.wo-target,.select-wrap select').forEach(el=>el.classList.remove('correct','incorrect','answer-revealed'));
   card.querySelectorAll('.chip.selected,.match-item.selected').forEach(el=>el.classList.remove('selected'));
-  if(selected&&card.contains(selected))selected=null;
+  if(selected&&card.contains(selected))select(null);
   card.querySelectorAll('.answer-key').forEach(el=>el.remove());
   card.classList.remove('correct','incorrect','show-answers');
   const btn=card.querySelector('.btn-showanswers');
