@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotionally Intelligent People — Interactive Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7c6bb8; --purple-dark: #5f4fa1; --purple-light: #e3def5;
+    --teal: #3f9d9a; --teal-dark: #2d7c79; --teal-light: #d4ebea;
+    --coral: #e8705f; --coral-dark: #c55444; --coral-light: #fae0dc;
+    --ink: #2b2b3a; --soft: #f4f6f9; --bg: #f8f9fc;
+    --success: #5cb85c; --error: #d9534f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', 'Segoe UI', -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; padding-bottom: 150px; -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal); text-decoration: none; }
+
+  .header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(124,107,184,0.1); padding: 12px 24px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 20px rgba(124,107,184,0.04); }
+  .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .brand .logo { width: 44px; height: 44px; }
+  .brand .brand-text { line-height: 1.2; }
+  .brand .brand-text b { display: block; color: var(--purple); font-size: 18px; font-weight: 800; }
+  .brand .brand-text span { display: block; color: var(--teal); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; flex: 1 1 auto; }
+  .nav a { padding: 6px 14px; border-radius: 999px; background: var(--soft); color: var(--purple); font-weight: 600; font-size: 13px; transition: all 0.2s ease; white-space: nowrap; }
+  .nav a:hover { background: var(--purple); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,107,184,0.2); }
+  .nav a.links-btn { background: var(--teal-light); color: var(--teal-dark); }
+  .nav a.links-btn:hover { background: var(--teal); color: #fff; }
+  .progress-wrap { display: flex; align-items: center; gap: 12px; flex-shrink: 0; margin-left: auto; }
+  .progress-bar { width: 140px; height: 8px; background: var(--purple-light); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--teal)); width: 0%; transition: width 0.5s ease; }
+  .score-badge { background: var(--purple); color: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+  .cover-wrap { padding: 24px 24px 12px; }
+  .cover-card { max-width: 880px; margin: 0 auto; background: #fff; border-radius: 24px; overflow: hidden; border: 1px solid rgba(124,107,184,0.08); box-shadow: 0 12px 40px rgba(124,107,184,0.08); height: 400px; display: flex; flex-direction: column; }
+  .cover-img { height: 62%; background: #eae6f7; flex: 0 0 62%; }
+  .cover-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 50%; display: block; }
+  .cover-text { height: 38%; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 16px 32px; text-align: center; background: #fff; }
+  .cover-brand { color: var(--teal); font-weight: 800; font-size: 14px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .cover-text h1 { color: var(--purple); font-size: 36px; font-weight: 800; line-height: 1.12; margin: 0; letter-spacing: -0.02em; }
+  .cover-text p { color: #6b7280; font-size: 16px; margin: 0; font-weight: 500; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 24px; }
+  .section { margin-bottom: 48px; scroll-margin-top: 100px; position: relative; }
+  .section-title { font-size: 24px; font-weight: 800; color: var(--purple); margin-bottom: 20px; display: flex; align-items: center; gap: 14px; letter-spacing: -0.02em; }
+  .section-title .num { background: var(--purple); color: #fff; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; flex-shrink: 0; }
+  .section-banner { margin: 16px 0 20px; }
+  .banner, svg.banner { width: 100%; height: auto; display: block; border-radius: 20px; }
+  .instruction { background: var(--teal-light); border-left: 4px solid var(--teal); padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-size: 15px; color: var(--teal-dark); font-weight: 500; }
+
+  .card { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 24px rgba(124,107,184,0.06); margin-bottom: 24px; border: 1px solid rgba(124,107,184,0.08); }
+  .card.warm { border-left: 5px solid var(--coral); }
+  .card h3 { color: var(--teal); font-size: 19px; font-weight: 700; margin-bottom: 16px; }
+  .card.correct { border-color: var(--success); box-shadow: 0 4px 24px rgba(92,184,92,0.1); }
+  .card.incorrect { border-color: var(--error); box-shadow: 0 4px 24px rgba(217,83,79,0.1); }
+  .card-actions { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed rgba(124,107,184,0.2); flex-wrap: wrap; }
+  .btn { padding: 10px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s ease; font-family: inherit; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-small { padding: 8px 16px; font-size: 13.5px; border-radius: 10px; }
+  .btn-check { background: var(--teal); color: #fff; }
+  .btn-check:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(63,157,154,0.3); }
+  .btn-resetcard { background: var(--coral-light); color: var(--coral-dark); }
+  .btn-resetcard:hover { background: var(--coral); color: #fff; transform: translateY(-2px); }
+  .btn-showanswers { background: var(--soft); color: var(--purple); border: 1px solid rgba(124,107,184,0.15); }
+  .btn-showanswers:hover { background: var(--purple-light); transform: translateY(-2px); }
+  .btn-showanswers.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .card-score { margin-left: auto; font-weight: 700; font-size: 14px; color: var(--purple); }
+  .card-score.good { color: var(--success); }
+  .card-score.bad { color: var(--error); }
+
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  .links a { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 600; font-size: 14px; transition: all 0.2s ease; }
+  .links a:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(63,157,154,0.25); }
+  .links a.alt { background: var(--coral); }
+  .links a.pur { background: var(--purple); }
+
+  .idea-box { width: 100%; min-height: 120px; border: 2px solid var(--purple-light); border-radius: 14px; padding: 14px 16px; font: inherit; font-size: 15px; outline: none; resize: vertical; background: #fff; color: var(--ink); transition: border-color 0.2s; }
+  .idea-box:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(124,107,184,0.1); }
+
+  .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid rgba(124,107,184,0.15); background: #101018; box-shadow: 0 6px 24px rgba(124,107,184,0.10); margin: 0 0 12px; }
+  .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
+  @supports not (aspect-ratio: 16 / 9) { .video-frame { height: 0; padding-bottom: 56.25%; } }
+
+  .bank { border: 2px dashed rgba(63,157,154,0.3); background: var(--teal-light); border-radius: 16px; padding: 16px; margin-bottom: 20px; min-height: 70px; display: flex; flex-wrap: wrap; gap: 10px; transition: background 0.2s; }
+  .bank.drag-over { background: #b8e0df; border-style: solid; }
+  .chip { background: #fff; color: var(--teal); border: 1.5px solid var(--teal); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: grab; user-select: none; transition: all 0.2s ease; touch-action: none; box-shadow: 0 2px 8px rgba(63,157,154,0.08); }
+  .chip:hover { background: var(--teal); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(63,157,154,0.2); }
+  .chip.dragging { opacity: 0.4; }
+  .chip.ghost { position: fixed; pointer-events: none; z-index: 1000; box-shadow: 0 8px 24px rgba(0,0,0,0.15); transform: scale(1.05); }
+  .chip.correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .chip.incorrect { background: var(--error); color: #fff; border-color: var(--error); }
+  .chip .remove { margin-left: 6px; cursor: pointer; opacity: 0.65; font-weight: 900; }
+  .chip .remove:hover { opacity: 1; }
+  .chip.selected { outline: 3px solid var(--coral); outline-offset: 2px; transform: scale(1.05); box-shadow: 0 4px 12px rgba(232,112,95,0.3); }
+
+  .sentence { padding: 14px 18px; margin-bottom: 12px; background: var(--soft); border-radius: 14px; font-size: 16px; line-height: 1.7; overflow-wrap: break-word; }
+  .dz { display: inline-block; min-width: 110px; min-height: 32px; background: rgba(255,255,255,0.8); border: 2px dashed var(--purple); border-radius: 10px; padding: 2px 10px; margin: 0 4px; vertical-align: middle; transition: all 0.2s ease; position: relative; }
+  .dz.drag-over { background: var(--purple-light); border-style: solid; transform: scale(1.05); }
+  .dz .chip { font-size: 13px; padding: 4px 10px; }
+  .dz.correct { background: #e8f5e8; border-color: var(--success); border-style: solid; }
+  .dz.incorrect { background: #fbe9e7; border-color: var(--error); border-style: solid; }
+  .dz.dz-radio { display: none; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .option { background: #fff; border: 1.5px solid rgba(124,107,184,0.15); padding: 12px 18px; border-radius: 12px; cursor: pointer; font-weight: 500; font-size: 15px; transition: all 0.2s ease; display: flex; align-items: center; gap: 12px; position: relative; }
+  .option::before { content: ''; display: inline-block; width: 20px; height: 20px; border: 2px solid rgba(124,107,184,0.3); border-radius: 50%; flex-shrink: 0; transition: all 0.2s; }
+  .option:hover { border-color: var(--purple); background: var(--purple-light); }
+  .option.selected { background: var(--purple-light); border-color: var(--purple); }
+  .option.selected::before { border-color: var(--purple); background: var(--purple); box-shadow: inset 0 0 0 4px #fff; }
+  .option.correct { background: #e8f5e8; border-color: var(--success); }
+  .option.correct::before { border-color: var(--success); background: var(--success); box-shadow: inset 0 0 0 4px #fff; }
+  .option.incorrect { background: #fbe9e7; border-color: var(--error); }
+  .option.incorrect::before { border-color: var(--error); background: var(--error); box-shadow: inset 0 0 0 4px #fff; }
+  .option.answer-revealed { background: #e8f5e8; border-color: var(--success); }
+  .option.answer-revealed::before { border-color: var(--success); background: var(--success); box-shadow: inset 0 0 0 4px #fff; }
+
+  .select-wrap { display: inline-flex; align-items: center; margin: 0 4px; vertical-align: middle; }
+  .select-wrap select { appearance: none; -webkit-appearance: none; -moz-appearance: none; background: #fff; border: 2px solid var(--purple-light); border-radius: 8px; padding: 6px 32px 6px 12px; font-size: 15px; font-family: inherit; font-weight: 600; color: var(--ink); cursor: pointer; outline: none; transition: all 0.2s; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237c6bb8' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+  .select-wrap select:hover { border-color: var(--purple); }
+  .select-wrap select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,107,184,0.15); }
+  .select-wrap select.correct { border-color: var(--success); background-color: #e8f5e8; }
+  .select-wrap select.incorrect { border-color: var(--error); background-color: #fbe9e7; }
+
+  .answer-key { display: inline-block; margin-left: 6px; background: var(--success); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; white-space: nowrap; vertical-align: middle; box-shadow: 0 2px 6px rgba(92,184,92,0.3); animation: popIn 0.25s ease; }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+  .hint-input { display: inline-flex; align-items: stretch; margin: 0 4px; vertical-align: middle; max-width: calc(100% - 8px); }
+  .hint-input .first-letter { background: var(--purple); color: #fff; font-weight: 700; padding: 6px 10px; border-radius: 8px 0 0 8px; font-size: 15px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .hint-input input { border: 2px solid rgba(124,107,184,0.2); border-left: none; border-radius: 0 8px 8px 0; padding: 6px 10px; font-size: 15px; font-family: inherit; font-weight: 600; min-width: 40px; width: auto; flex: 0 1 auto; box-sizing: border-box; outline: none; transition: border-color 0.2s, width 0.15s ease; }
+  .hint-input input:focus { border-color: var(--purple); }
+  .hint-input .answer-key { white-space: normal; }
+  .hint-input.correct input { border-color: var(--success); background: #e8f5e8; }
+  .hint-input.incorrect input { border-color: var(--error); background: #fbe9e7; }
+
+  .col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 900px){ .col-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px){ .col-grid { grid-template-columns: 1fr; } }
+  .col-zone { background: #fff; border: 2px dashed rgba(124,107,184,0.35); border-radius: 14px; padding: 12px; min-height: 150px; transition: all 0.2s; }
+  .col-zone h5 { text-align: center; color: var(--purple); font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+  .col-zone .col-items { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .col-zone .col-items .chip { text-align: center; font-size: 12.5px; padding: 6px 10px; cursor: grab; }
+  .col-zone.drag-over { background: var(--purple-light); border-style: solid; }
+  .col-zone.correct { border-color: var(--success); border-style: solid; background: #e8f5e8; }
+  .col-zone.incorrect { border-color: var(--error); border-style: solid; background: #fbe9e7; }
+  .col-zone .answer-key { display: block; margin: 8px 0 0; white-space: normal; font-size: 12px; }
+
+  details.text-details { background: var(--soft); border-radius: 16px; padding: 8px 20px; border: 1px solid rgba(124,107,184,0.1); }
+  details.text-details summary { cursor: pointer; font-weight: 700; color: var(--purple); padding: 12px 0; font-size: 16px; }
+  details.text-details[open] summary { border-bottom: 1px dashed rgba(124,107,184,0.2); margin-bottom: 16px; }
+  details.text-details p { font-size: 16px; text-align: justify; margin-bottom: 16px; line-height: 1.7; }
+  b.v { color: var(--purple); font-weight: 700; }
+
+  .actions { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 999px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 8px 32px rgba(124,107,184,0.15), 0 2px 8px rgba(124,107,184,0.08); z-index: 100; max-width: calc(100vw - 32px); border: 1px solid rgba(124,107,184,0.1); }
+  .actions .btn { padding: 12px 24px; font-size: 15px; }
+  .actions .ic { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-primary { background: var(--purple); color: #fff; box-shadow: 0 4px 16px rgba(124,107,184,0.3); }
+  .btn-primary:hover { background: var(--purple-dark); transform: translateY(-2px); }
+  .btn-secondary, .btn-tertiary { background: #fff; color: var(--purple); border: 1px solid rgba(124,107,184,0.2); }
+  .btn-secondary:hover, .btn-tertiary:hover { background: var(--soft); transform: translateY(-2px); }
+  .btn-tertiary.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  .result-banner { display: none; padding: 20px; border-radius: 16px; margin: 0 0 24px; text-align: center; font-weight: 700; font-size: 18px; }
+  .result-banner.show { display: block; animation: slideIn 0.5s ease; }
+  .result-banner.excellent { background: linear-gradient(135deg, var(--success), #4cae4c); color: #fff; }
+  .result-banner.good { background: linear-gradient(135deg, var(--teal), var(--purple)); color: #fff; }
+  .result-banner.try-again { background: linear-gradient(135deg, var(--coral), var(--coral-dark)); color: #fff; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .footer { text-align: center; padding: 16px 24px 40px; }
+  .footer .foot-emblem { height: 160px; width: auto; margin: 0 auto 12px; display: block; opacity: 0.9; }
+  .footer .copy { font-size: 14px; color: #9a93b5; font-weight: 500; }
+
+  @media (pointer: coarse){
+    .chip { padding: 12px 18px; font-size: 15px; }
+    .dz { min-width: 120px; min-height: 40px; }
+    .dz .chip { font-size: 14px; }
+    .option { padding: 14px 18px; font-size: 15px; }
+    .hint-input input { min-width: 50px; font-size: 16px; padding: 7px 10px; }
+    .hint-input .first-letter { font-size: 16px; padding: 7px 10px; }
+    .btn { padding: 14px 24px; font-size: 15px; }
+    .btn-small { padding: 12px 18px; font-size: 14px; }
+    .section-title { font-size: 22px; }
+    .card h3 { font-size: 18px; }
+    .sentence { font-size: 15.5px; line-height: 1.7; }
+    .instruction { font-size: 15px; }
+    .cover-card { height: auto; min-height: 280px; }
+    .cover-img { height: 200px; flex: 0 0 200px; }
+    .cover-text { height: auto; flex: 1 1 auto; padding: 14px 20px 18px; gap: 6px; }
+    .cover-brand { font-size: 12px; letter-spacing: 0.15em; }
+    .cover-text h1 { font-size: 24px; }
+    .cover-text p { font-size: 14px; }
+    .select-wrap select { font-size: 16px; padding: 8px 36px 8px 12px; }
+    .col-zone { min-height: 170px; }
+    .video-frame { border-radius: 12px; }
+  }
+
+  @media (max-width: 760px){
+    .header { padding: 10px 12px; gap: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .header::-webkit-scrollbar { display: none; }
+    .brand { flex-shrink: 0; }
+    .brand .brand-text span { display: none; }
+    .brand .logo { width: 36px; height: 36px; }
+    .brand .brand-text b { font-size: 15px; }
+    .progress-wrap { flex-shrink: 0; }
+    .progress-bar { width: 60px; }
+    .nav { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; }
+    .nav a { font-size: 12px; padding: 6px 12px; white-space: nowrap; }
+    .actions { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: calc(100vw - 24px); padding: 8px; gap: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .actions::-webkit-scrollbar { display: none; }
+    .actions .btn { flex: 0 0 auto; padding: 10px 14px; font-size: 12px; white-space: nowrap; }
+    .actions .ic { width: 14px; height: 14px; }
+    .cover-card { height: auto; min-height: 300px; }
+    .cover-img { height: 180px; flex: 0 0 180px; }
+    .cover-text { height: auto; flex: 1 1 auto; padding: 14px 22px 20px; gap: 6px; }
+    .cover-text h1 { font-size: 24px; }
+    .cover-text p { font-size: 14px; }
+    .hint-input { max-width: calc(100% - 4px); }
+    .hint-input input { min-width: 40px; font-size: 15px; padding: 6px 8px; }
+    .hint-input .first-letter { font-size: 14px; padding: 6px 8px; }
+    .sentence { word-break: break-word; overflow-wrap: anywhere; }
+    .links a { font-size: 13px; padding: 9px 14px; }
+    .video-frame { aspect-ratio: 4 / 3; min-height: 300px; }
+    .video-frame iframe { width: 160%; height: 160%; transform: scale(0.625); transform-origin: top left; }
+  }
+
+  @media (max-width: 480px){
+    .video-frame { aspect-ratio: auto; height: 340px; min-height: 0; }
+    .video-frame iframe { width: 200%; height: 200%; transform: scale(0.5); transform-origin: top left; }
+  }
+
+  @media (max-height: 520px) and (orientation: landscape){
+    body { padding-bottom: 90px; }
+    .header { padding: 6px 12px; gap: 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .header::-webkit-scrollbar { display: none; }
+    .brand { flex-shrink: 0; }
+    .brand .brand-text span { display: none; }
+    .brand .logo { width: 32px; height: 32px; }
+    .brand .brand-text b { font-size: 14px; }
+    .nav { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; }
+    .nav a { font-size: 11.5px; padding: 5px 10px; white-space: nowrap; }
+    .progress-wrap { flex-shrink: 0; }
+    .progress-bar { width: 60px; }
+    .score-badge { font-size: 11.5px; padding: 4px 10px; }
+    .actions { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: calc(100vw - 24px); padding: 6px; gap: 8px; bottom: 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .actions::-webkit-scrollbar { display: none; }
+    .actions .btn { flex: 0 0 auto; padding: 8px 14px; font-size: 12px; white-space: nowrap; }
+    .actions .ic { width: 14px; height: 14px; }
+    .video-frame { aspect-ratio: 16 / 9; min-height: 0; height: auto; }
+    .video-frame iframe { width: 100%; height: 100%; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <g id="footerArt">
+    <path d="M170 30 C100 30 30 75 30 130 C30 190 95 232 175 232 C230 232 260 205 300 205 C340 205 370 230 425 230 C505 230 570 185 570 130 C570 75 505 30 428 30 C370 30 340 55 300 55 C260 55 230 30 170 30 Z" fill="#7263b3"/>
+    <circle cx="170" cy="130" r="78" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M170 78 C182 90 188 106 188 120 C188 132 184 142 178 150 L162 150 C156 142 152 132 152 120 C152 106 158 90 170 78 Z"/>
+      <circle cx="170" cy="112" r="9"/>
+      <path d="M152 132 L138 150 L152 150"/><path d="M188 132 L202 150 L188 150"/><path d="M148 158 q11 10 22 0 q11 10 22 0"/>
+    </g>
+    <path id="fArc" d="M100 152 A78 78 0 0 0 240 152" fill="none"/>
+    <text fill="#ffffff" font-size="17" font-weight="700" letter-spacing="1" font-family="Inter, Segoe UI, Arial, sans-serif">
+      <textPath href="#fArc" startOffset="50%" text-anchor="middle">Advanced Booster</textPath>
+    </text>
+    <g fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="29">
+      <text x="305" y="108">@daria_talanova</text>
+      <text x="305" y="148">© Daria Talanova</text>
+      <text x="305" y="188">dariatalanova.com</text>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-width="3.5">
+      <circle cx="515" cy="62" r="13"/><ellipse cx="515" cy="62" rx="23" ry="6.5" transform="rotate(-18 515 62)"/>
+    </g>
+    <g fill="#ffffff"><circle cx="262" cy="95" r="3.5"/><circle cx="282" cy="170" r="3.5"/><circle cx="520" cy="122" r="3.5"/><circle cx="430" cy="202" r="3.5"/></g>
+  </g>
+</svg>
+
+<header class="header">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-label="Advanced Booster logo">
+      <circle cx="50" cy="50" r="48" fill="#7c6bb8"/>
+      <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 20 C59 29 63 40 63 49 C63 57 60 64 55 69 L45 69 C40 64 37 57 37 49 C37 40 41 29 50 20 Z"/>
+        <circle cx="50" cy="45" r="6"/>
+        <path d="M37 53 L27 65 L37 65"/><path d="M63 53 L73 65 L63 65"/>
+        <path d="M42 76 q4 4 8 0 q4 4 8 0"/>
+      </g>
+    </svg>
+    <div class="brand-text"><b>Advanced Booster</b><span>by Daria Talanova</span></div>
+  </div>
+  <nav class="nav">
+    <a class="links-btn" href="#links">🔗 Links</a>
+    <a href="#video">Video</a>
+    <a href="#text">Text</a>
+    <a href="#vocabulary">Vocabulary</a>
+    <a href="#revision">Revision</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="score-badge" id="scoreBadge">0 / 0</div>
+  </div>
+</header>
+
+<div class="cover-wrap">
+  <div class="cover-card">
+    <div class="cover-img"><img src="img-cover.png" alt="Emotionally Intelligent People — cover"></div>
+    <div class="cover-text">
+      <span class="cover-brand">Advanced Booster</span>
+      <h1>Emotionally Intelligent People</h1>
+      <p>Why EQ matters — four domains, twelve competencies, one human skill</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <section class="section" id="links" style="margin-bottom:26px">
+    <div class="card">
+      <h3>Lesson links</h3>
+      <div class="links">
+        <a href="https://drive.google.com/file/d/1P-nQUaMpOUNalCqN3U5xYbDjaD4C9JhX/preview" target="_blank">▶ Lesson video</a>
+        <a class="pur" href="https://drive.google.com/file/d/1nifo7xSWJM3scUcMF_rmbiLBmS74ZIDD/view" target="_blank">📄 Vocabulary PDF</a>
+        <a class="alt" href="https://quizlet.com/nl/1194327671/12-traits-emotionally-intelligent-people-share-flash-cards/?i=zxpms&x=1jqt" target="_blank">🃏 Quizlet</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="result-banner" id="resultBanner"></div>
+
+  <section class="section" id="video">
+    <div class="section-title"><span class="num">1</span> Video</div>
+    <div class="card">
+      <h3>1.1 Watch the video</h3>
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1P-nQUaMpOUNalCqN3U5xYbDjaD4C9JhX/preview" loading="lazy" allow="autoplay; fullscreen" allowfullscreen title="Lesson video"></iframe>
+      </div>
+      <div class="links" style="margin:0;">
+        <a class="pur" href="https://drive.google.com/file/d/1P-nQUaMpOUNalCqN3U5xYbDjaD4C9JhX/view" target="_blank">🎬 Open the video in a new tab</a>
+        <a class="alt" href="https://www.youtube.com/watch?v=cr8sLxde1m8" target="_blank">▶ Watch on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="text">
+    <div class="section-title"><span class="num">2</span> Text</div>
+    <div class="card">
+      <h3>2.1 Look through the text to make sure you got everything</h3>
+      <details class="text-details">
+        <summary>📖 Daniel Goleman on Emotional Intelligence (click to expand)</summary>
+        <p>You know, in the future, I think emotional intelligence will be one of several abilities that we need. Another, of course, is cognitive ability, IQ, and maybe AI will <b class="v">take over</b> more and more of that. However, emotional intelligence is a human ability and will always remain so. IQ predicts how well you'll do in your school years and how much salary you can make over the course of a career because it says what job you can get into, like being a business executive or a doctor or a lawyer. But once you're in those professions, everybody else is about as smart as you are. That's where emotional intelligence <b class="v">kicks in</b>. People who emerge as outstanding performers or the best leaders have high emotional intelligence, and their IQ is not that relevant at that point. I'm Daniel Goleman. I've written many books, mostly on emotional intelligence. That's really my favorite topic. The book Emotional Intelligence, many years ago, was an international bestseller. I've written now five books on the topic. My most recent is Optimal: How to Sustain Personal and Organizational Excellence Every Day.</p>
+        <p>Emotional intelligence is a set of personal skills that we learn in life. It's a combination of self-awareness, managing your emotions well, empathy, <b class="v">tuning into other people</b>, and putting that all together to have harmonious or effective relationships. Emotional intelligence has been talked about for centuries. Philosophers were talking about know thyself. That's self-awareness. But when I wrote the Emotional Intelligence book in 'ninety-five, it was the first time that, for a popular audience, emotional intelligence had become well known. I was a science journalist at The New York Times back then, and I'd been covering a decade of research on the brain and emotion. And in doing so, I came across a very obscure article called Emotional Intelligence, and I loved the title. It was by Peter Salovey, who was just <b class="v">stepping down</b> as the president of Yale University, and his then graduate student, John Mayer. And I thought, Wow, what a great phrase. It seems like an oxymoron. You don't put emotions together with intelligence. But actually, it's being intelligent about emotions. When I wrote Emotional Intelligence, I was actually thinking of bringing it to schools. It seemed to me that kids should learn <b class="v">from the get-go</b> how to manage themselves, how to <b class="v">tune into</b> themselves, how to tune into other people, how to get along, how to behave well, and so on. I was a big <b class="v">advocate of</b> what's now called social-emotional learning. And from early on, my view of emotional intelligence hasn't really changed much, but I integrated it with findings from research on outstanding performers. And I saw that different abilities of high performers, like being able to manage your emotions, fit well in the model. And now I talk about <u>four domains</u> of emotional intelligence and then twelve particular competencies of people who <b class="v">are high in</b> emotional intelligence.</p>
+        <p><u>Self-awareness</u> means you know what you're feeling, you know how it shapes your perceptions and your thoughts and your impulse to act. We find in our research that people low in self-awareness are unable to develop strengths very well in other parts of emotional intelligence. People who are high in self-awareness, however, are able to <b class="v">develop excellence across the board</b>.</p>
+        <p><u>Self-management</u> means when you're upset, when you're angry, when you're anxious, can you manage your emotions? Can you keep them from disrupting your focus on what you have to do right now? We're having more instances of road rage, of shootings, of people <b class="v">blowing up at</b> other people. There's a growing need for people in general to get better at this ability.</p> 
+        <p>The third part is <u>social awareness</u>, which, in one sense, means practicing empathy. You not only know how the person thinks and how they feel, you care about them. This is what you want in your parents. This is what you want in your spouse. This is what you want in your lover. This is what you want in your friends. And this is what you want in your teachers, doctors, leaders of any kind, people who have influence.</p> 
+        <p>The fourth part of <u>emotional intelligence</u> is relationship management. Can you handle conflicts well? Can you keep yourself calm and listen to the other person? Are you being an effective communicator? Full <b class="v">rapport</b> means that you feel close, you feel you can work with this person, you can trust them.</p>
+        <p>Unlike IQ, which barely budges over the course of our life, emotional intelligence can change. It's learned and learnable. And it's learned and learnable at any point in life. Emotional intelligence is not one thing. It's like going to a doctor for a physical. You get your lipids and your good cholesterol, bad cholesterol. You get fifteen data points. Emotional intelligence is a set of abilities, and each of us has strengths and limitations <b class="v">across that spectrum</b>. So if you want to improve your emotional intelligence, see where you need to improve first. One of the common colds of emotional intelligence is poor listening. You know, we think about what we want to say and we don't really listen to the other person. We <b class="v">cut them off</b>. We interrupt. Let's say you wanted to change that. This is a basic of empathy, listening well. So if you want to learn to be better at empathy, you might say, "My habit is cutting people off and interrupting. I'm going to make the effort to do it differently. I'm going to listen to the person out, say what I think they mean, and then say what I think." That is a different behavioral sequence. And it comes down to the basics of what we call neuroplasticity, how the brain changes with repeated experience, and that's what underlies habit change. It's a little like crossing your arms in a new way. Cross your arms in the old way, please. Now cross them with the other arm on top. That feels uncomfortable. That's what it's like to change a habit. So with listening, you have to, at first, make an intentional effort. It might feel uncomfortable. But as you persist, it gets more and more comfortable until finally, it's an automatic habit that will stay with you for years.</p>
+        <p>You know, I've gone around the world talking to different audiences, and one of the things I love to ask is, tell me about a leader you've loved and a leader you hate, and tell me one quality that makes a leader so good or so bad. Basically, the leader you hate is low in emotional intelligence. They don't manage their emotions very well. They <b class="v">blow up at</b> people, don't empathize, they don't tune in, they don't understand how clueless they are. The leader you love is high in it. Having a boss with high emotional intelligence means you feel not only inspired, not only motivated, you feel supported, you feel guided, you feel you have clarity about what's expected from you. You give your best in your best state, in the optimal state, not in a desperate, stressed-out state.</p>
+        <p>Research at the Yale School of Management has found that emotions are <b class="v">contagious</b>, and they're most contagious from the leader <b class="v">outward</b>. The leader is most often the center of strong emotions, either negative or positive. And this very research by Sigal Barsade has shown that if the leader is in a negative mood, very anxious, for example, people on that team will catch that mood and performance goes down. If the leader is in a very positive mood, I feel really good, I feel enthusiastic, then people catch that positive mood, and their performance as a team or as a group goes up. So the leader's state is actually much more important on the ability of people to do good work than many people realize, particularly many leaders, actually. But if you have a leader that you hate, for example, and sadly, too many people do, then you really don't give your best. In fact, you're more likely to leave as soon as you can, particularly if you're talented. So a leader with low emotional intelligence is actually <b class="v">draining</b> the organization <b class="v">in the long term</b>. They may get results for the quarter by driving people, by stressing them out, but they're burning them out and they're going to lose good people. So in the short term, they may look good. In the long term, it's a disaster.</p>
+        <p>I once took a bus up Madison Avenue in New York City on a very hot, humid day. People had a kind of <b class="v">bubble around them</b>, like, don't touch me, don't talk to me, and I had the bubble too. I got on the bus, and the bus driver shocked me. He looked at me and very warmly said, "Welcome to the bus. How's your day going?" And then I realized sitting on the bus that he was carrying on a conversation with everyone on the bus. "You're looking for suits, are you? Well, there's a great sale up here on the right at this department store." "Did you see the exhibit in the museum on the left?" On and on and on. Then people would get off that bus, and they'd been transformed from kind of <b class="v">grumpy</b> to pretty upbeat. It was kind of magical. And years later, I saw an article in the New York Times about that bus driver. His name, it turned out, was Govan Brown. He had fans. People would wait for his bus. He got three thousand letters saying what a great bus driver he was, not one complaint. And he, it turned out, was the pastor of a church, and he saw the people on his bus as part of his <b class="v">flock</b>. He was tending to his flock. He had a purpose that was far greater than that of the New York Transit Authority, which is something like getting as many people to where they want to go on time as we can. He had a <b class="v">splendid sense</b> of what he was doing. It gave a greater meaning to what he did, and he did it superbly.</p>
+        <p>I've always felt that the more emotional intelligence in society, the better. I think we would have parents who are more effective in raising kids, who are kinder. We'd have more compassion for each other in our interactions with friends and loved ones as well as with strangers. I think we would care more about the environment, which is why I've been happy to be a kind of <b class="v">evangelist for</b> emotional intelligence, if you will. I'm not the originator of the phrase. I think I made it more famous. I just think it would make a better world.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="vocabulary">
+    <div class="section-title"><span class="num">3</span> Vocabulary</div>
+    <div class="section-banner">
+      <svg class="banner" viewBox="0 0 1600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vocabulary">
+        <rect width="1600" height="320" fill="#f4f2fb"/>
+        <ellipse cx="300" cy="60" rx="260" ry="70" fill="#e3def5" opacity=".9"/>
+        <ellipse cx="1250" cy="270" rx="300" ry="80" fill="#d4ebea" opacity=".9"/>
+        <ellipse cx="800" cy="300" rx="240" ry="60" fill="#fae0dc" opacity=".8"/>
+        <g transform="translate(120,110)"><rect x="0" y="60" width="150" height="26" rx="6" fill="#7c6bb8"/><rect x="10" y="32" width="150" height="26" rx="6" fill="#3f9d9a"/><rect x="4" y="4" width="150" height="26" rx="6" fill="#e8705f"/></g>
+        <g transform="translate(360,90)" stroke="#5f4fa1" stroke-width="6" fill="#fff" stroke-linejoin="round"><path d="M0 40 q60 -26 110 0 l0 90 q-50 -26 -110 0 z"/><path d="M220 40 q-60 -26 -110 0 l0 90 q50 -26 110 0 z"/><line x1="110" y1="40" x2="110" y2="128"/></g>
+        <g transform="translate(640,80)"><rect x="0" y="0" width="26" height="150" rx="12" fill="#e8705f" transform="rotate(18 13 75)"/><path d="M60 150 l14 -34 l20 20 z" fill="#f4c37a"/></g>
+        <g transform="translate(820,90)" fill="#7c6bb8"><path d="M60 0 q50 0 60 40 q30 6 30 34 q0 30 -34 34 l-8 26 l-16 -26 q-40 -2 -48 -34 q-8 -34 16 -74z" opacity=".9"/><path d="M40 60 q20 -18 40 0 M40 84 q20 18 40 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+        <g transform="translate(1060,90)" fill="#3f9d9a"><circle cx="60" cy="52" r="44"/><rect x="52" y="92" width="16" height="34" rx="8"/><path d="M60 20 q-16 20 0 34 q16 -14 0 -34z" fill="#fff"/></g>
+        <g transform="translate(1280,100)" fill="#e8705f"><path d="M0 40 q0 -40 50 -40 q50 0 50 40 q0 34 -50 34 l-16 14 l2 -14 q-36 -6 -36 -34z"/><path d="M120 70 q0 -30 38 -30 q38 0 38 30 q0 26 -38 26 l-12 11 l1 -11 q-27 -5 -27 -26z" fill="#7c6bb8"/></g>
+        <g fill="#3f9d9a"><path d="M520 40 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1180 250 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+        <g fill="#e8705f"><path d="M980 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M240 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/></g>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h3>3.1 Study the vocabulary (link to PDF file)</h3>
+      <div class="links"><a href="https://drive.google.com/file/d/1nifo7xSWJM3scUcMF_rmbiLBmS74ZIDD/view" target="_blank">Follow the link</a></div>
+      <h3 style="margin-top:20px">3.2 Quizlet</h3>
+      <div class="links"><a class="alt" href="https://quizlet.com/nl/1194327671/12-traits-emotionally-intelligent-people-share-flash-cards/?i=zxpms&x=1jqt" target="_blank">Follow the link</a></div>
+    </div>
+
+    <div class="card" data-task="dragfill" data-id="v3-3">
+      <h3>3.3 Fill in the gaps</h3>
+      <div class="instruction">💡 Drag each word or phrase from the word bank into the correct gap (or tap the item, then tap the gap). To return an item to the word bank, click or tap × next to it.</div>
+      <div class="bank">
+        <div class="chip" data-word="high in">high in</div>
+        <div class="chip" data-word="in the long term">in the long term</div>
+        <div class="chip" data-word="advocate of">advocate of</div>
+        <div class="chip" data-word="rapport">rapport</div>
+        <div class="chip" data-word="took over">took over</div>
+        <div class="chip" data-word="tune into">tune into</div>
+        <div class="chip" data-word="empathy">empathy</div>
+        <div class="chip" data-word="from the get-go">from the get-go</div>
+        <div class="chip" data-word="cutting me off">cutting me off</div>
+        <div class="chip" data-word="across the spectrum">across the spectrum</div>
+        <div class="chip" data-word="budge over">budge over</div>
+      </div>
+      <ul style="list-style:none; padding-left:0;">
+        <li class="sentence">• After the manager retired, Sarah <span class="dz" data-answer="took over"></span> the entire department without any problems.</li>
+        <li class="sentence">• The best leaders know how to <span class="dz" data-answer="tune into"></span> their team's emotions before making important decisions.</li>
+        <li class="sentence">• A good teacher shows <span class="dz" data-answer="empathy"></span> when students are struggling with a difficult task.</li>
+        <li class="sentence">• Exercising regularly benefits both your physical and mental health <span class="dz" data-answer="in the long term"></span>.</li>
+        <li class="sentence">• We trusted each other <span class="dz" data-answer="from the get-go"></span>, which made working together much easier.</li>
+        <li class="sentence">• My professor is a strong <span class="dz" data-answer="advocate of"></span> project-based learning.</li>
+        <li class="sentence">• Blueberries are <span class="dz" data-answer="high in"></span> antioxidants and other beneficial nutrients.</li>
+        <li class="sentence">• The therapist quickly built a strong <span class="dz" data-answer="rapport"></span> with her clients.</li>
+        <li class="sentence">• Could you <span class="dz" data-answer="budge over"></span> a little so everyone can fit on the bench?</li>
+        <li class="sentence">• People <span class="dz" data-answer="across the spectrum"></span> agreed that the changes were necessary.</li>
+        <li class="sentence">• He kept <span class="dz" data-answer="cutting me off"></span> whenever I tried to explain my point.</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-3">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-3">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-3">↻ Reset</button>
+        <span class="card-score" data-score="v3-3"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="radio" data-id="v3-4">
+      <h3>3.4 Choose the correct answer</h3>
+      <div class="instruction">💡 Click the correct option, then press Check.</div>
+      <div class="sentence">1. Someone who is an <b>advocate of</b> recycling… <span class="dz dz-radio" data-answer="supports it"></span>
+        <div class="options"><div class="option" data-value="criticizes it">criticizes it</div><div class="option" data-value="supports it">supports it</div><div class="option" data-value="ignores it">ignores it</div></div></div>
+      <div class="sentence">2. If food is <b>high in</b> protein, it… <span class="dz dz-radio" data-answer="contains a lot of protein"></span>
+        <div class="options"><div class="option" data-value="contains a lot of protein">contains a lot of protein</div><div class="option" data-value="contains no protein">contains no protein</div><div class="option" data-value="tastes like protein">tastes like protein</div></div></div>
+      <div class="sentence">3. If someone's excitement is <b>contagious</b>, it… <span class="dz dz-radio" data-answer="spreads to other people"></span>
+        <div class="options"><div class="option" data-value="spreads to other people">spreads to other people</div><div class="option" data-value="disappears quickly">disappears quickly</div><div class="option" data-value="makes people uncomfortable">makes people uncomfortable</div></div></div>
+      <div class="sentence">4. <b>Empathy</b> is the ability to… <span class="dz dz-radio" data-answer="understand another person's feelings"></span>
+        <div class="options"><div class="option" data-value="remember facts">remember facts</div><div class="option" data-value="understand another person's feelings">understand another person's feelings</div><div class="option" data-value="solve difficult problems">solve difficult problems</div></div></div>
+      <div class="sentence">5. If you <b>blow up at</b> someone, you… <span class="dz dz-radio" data-answer="suddenly become very angry with them"></span>
+        <div class="options"><div class="option" data-value="praise them">praise them</div><div class="option" data-value="suddenly become very angry with them">suddenly become very angry with them</div><div class="option" data-value="avoid talking to them">avoid talking to them</div></div></div>
+      <div class="sentence">6. A <b>flock</b> usually refers to… <span class="dz dz-radio" data-answer="a group of birds"></span>
+        <div class="options"><div class="option" data-value="a group of birds">a group of birds</div><div class="option" data-value="a type of building">a type of building</div><div class="option" data-value="a family dinner">a family dinner</div></div></div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-4">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-4">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-4">↻ Reset</button>
+        <span class="card-score" data-score="v3-4"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="typehint" data-id="v3-5">
+      <h3>3.5 Complete the collocations</h3>
+      <div class="instruction">💡 Type the complete word in each gap. The purple letter is a hint. Remember to include it in your answer.</div>
+      <div class="sentence">1. <span class="hint-input"><span class="first-letter">t</span><input type="text" data-answer="take"></span> <b>over</b> a company</div>
+      <div class="sentence">2. <span class="hint-input"><span class="first-letter">t</span><input type="text" data-answer="tune"></span> <b>into</b> someone's emotions</div>
+      <div class="sentence">3. <span class="hint-input"><span class="first-letter">h</span><input type="text" data-answer="high"></span> <b>in</b> vitamin C</div>
+      <div class="sentence">4. build good <span class="hint-input"><span class="first-letter">r</span><input type="text" data-answer="rapport"></span></div>
+      <div class="sentence">5. show <span class="hint-input"><span class="first-letter">c</span><input type="text" data-answer="compassion"></span></div>
+      <div class="sentence">6. <span class="hint-input"><span class="first-letter">c</span><input type="text" data-answer="cut"></span> <b>someone off</b></div>
+      <div class="sentence">7. <span class="hint-input"><span class="first-letter">b</span><input type="text" data-answer="blow"></span> <b>up at</b> someone</div>
+      <div class="sentence">8. <span class="hint-input"><span class="first-letter">d</span><input type="text" data-answer="drain"></span> your energy</div>
+      <div class="sentence">9. <span class="hint-input"><span class="first-letter">a</span><input type="text" data-answer="across"></span> <b>the spectrum</b></div>
+      <div class="sentence">10. <span class="hint-input"><span class="first-letter">f</span><input type="text" data-answer="flock"></span> <b>of</b> birds</div>
+      <div class="sentence">11. <span class="hint-input"><span class="first-letter">s</span><input type="text" data-answer="splendid"></span> <b>sense of</b> humor</div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-5">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-5">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-5">↻ Reset</button>
+        <span class="card-score" data-score="v3-5"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="dragfill" data-id="v3-6">
+      <h3>3.6 Fill in the gaps</h3>
+      <div class="instruction">💡 Drag each word or phrase from the word bank into the correct gap (or tap the item, then tap the gap). To return an item to the word bank, click or tap × next to it.</div>
+      <div class="bank">
+        <div class="chip" data-word="compassion">compassion</div>
+        <div class="chip" data-word="blew up at">blew up at</div>
+        <div class="chip" data-word="a protective bubble around him">a protective bubble around him</div>
+        <div class="chip" data-word="contagious">contagious</div>
+        <div class="chip" data-word="develop excellence across the board">develop excellence across the board</div>
+        <div class="chip" data-word="evangelist for">evangelist for</div>
+        <div class="chip" data-word="outwardly">outwardly</div>
+        <div class="chip" data-word="flock">flock</div>
+        <div class="chip" data-word="drain">drain</div>
+        <div class="chip" data-word="kicked in">kicked in</div>
+        <div class="chip" data-word="a splendid sense of humor">a splendid sense of humor</div>
+      </div>
+      <ul style="list-style:none; padding-left:0;">
+        <li class="sentence">• She <span class="dz" data-answer="blew up at"></span> her colleague after weeks of unnecessary criticism.</li>
+        <li class="sentence">• Her enthusiasm for learning was <span class="dz" data-answer="contagious"></span>, and soon everyone wanted to participate.</li>
+        <li class="sentence">• About twenty minutes after I started exercising, my energy finally <span class="dz" data-answer="kicked in"></span>.</li>
+        <li class="sentence">• Although he appeared calm <span class="dz" data-answer="outwardly"></span>, he was extremely nervous inside.</li>
+        <li class="sentence">• Constant negativity can <span class="dz" data-answer="drain"></span> your motivation and confidence.</li>
+        <li class="sentence">• He's become an <span class="dz" data-answer="evangelist for"></span> electric vehicles and encourages everyone to switch to them.</li>
+        <li class="sentence">• His parents created <span class="dz" data-answer="a protective bubble around him"></span>, shielding him from every possible disappointment.</li>
+        <li class="sentence">• A <span class="dz" data-answer="flock"></span> of birds circled above the lake before landing on the water.</li>
+        <li class="sentence">• She has <span class="dz" data-answer="a splendid sense of humor"></span>, which makes everyone feel comfortable around her.</li>
+        <li class="sentence">• The new training program helped the company <span class="dz" data-answer="develop excellence across the board"></span>, from customer service to management.</li>
+        <li class="sentence">• Showing <span class="dz" data-answer="compassion"></span> to people who are going through difficult times can make a huge difference.</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="v3-6">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="v3-6">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="v3-6">↻ Reset</button>
+        <span class="card-score" data-score="v3-6"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3.7 Write your own sentences using vocabulary you liked <i>(Optional)</i></h3>
+      <textarea class="idea-box" placeholder="Write your sentences here..."></textarea>
+    </div>
+  </section>
+
+  <section class="section" id="revision">
+    <div class="section-title"><span class="num">4</span> Revision</div>
+
+    <div class="card" data-task="colsort" data-id="r4-1">
+      <h3>4.1 Drag phrases into the correct column</h3>
+      <div class="instruction">💡 Drag each phrase into the column with the matching meaning (or tap the phrase, then tap the column). Click × on a chip to return it.</div>
+      <div class="bank">
+        <div class="chip" data-word="to be full of">to be full of</div>
+        <div class="chip" data-word="connection">connection</div>
+        <div class="chip" data-word="to be rich in">to be rich in</div>
+        <div class="chip" data-word="trust">trust</div>
+        <div class="chip" data-word="to be a passionate supporter of">to be a passionate supporter of</div>
+        <div class="chip" data-word="to interrupt">to interrupt</div>
+        <div class="chip" data-word="good relationship">good relationship</div>
+        <div class="chip" data-word="to stop someone from speaking">to stop someone from speaking</div>
+        <div class="chip" data-word="to contain a lot of">to contain a lot of</div>
+        <div class="chip" data-word="from the beginning">from the beginning</div>
+        <div class="chip" data-word="to yell at someone">to yell at someone</div>
+        <div class="chip" data-word="mutual understanding">mutual understanding</div>
+        <div class="chip" data-word="to explode at someone">to explode at someone</div>
+        <div class="chip" data-word="to lose your temper with someone">to lose your temper with someone</div>
+        <div class="chip" data-word="from the outset">from the outset</div>
+        <div class="chip" data-word="to champion">to champion</div>
+        <div class="chip" data-word="to snap at someone">to snap at someone</div>
+        <div class="chip" data-word="to talk over someone">to talk over someone</div>
+        <div class="chip" data-word="to break in">to break in</div>
+        <div class="chip" data-word="to be packed with">to be packed with</div>
+        <div class="chip" data-word="to promote enthusiastically">to promote enthusiastically</div>
+        <div class="chip" data-word="to be a strong advocate for">to be a strong advocate for</div>
+      </div>
+      <div class="col-grid">
+        <div class="col-zone" data-answer="from the beginning|from the outset"><h5>from the get-go</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="to be full of|to be rich in|to contain a lot of|to be packed with"><h5>to be high in</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="connection|trust|good relationship|mutual understanding"><h5>rapport</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="to yell at someone|to explode at someone|to lose your temper with someone|to snap at someone"><h5>to blow up at someone</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="to be a passionate supporter of|to champion|to promote enthusiastically|to be a strong advocate for"><h5>to be an evangelist for something</h5><div class="col-items"></div></div>
+        <div class="col-zone" data-answer="to interrupt|to stop someone from speaking|to talk over someone|to break in"><h5>to cut someone off</h5><div class="col-items"></div></div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="r4-1">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="r4-1">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="r4-1">↻ Reset</button>
+        <span class="card-score" data-score="r4-1"></span>
+      </div>
+    </div>
+
+    <div class="card" data-task="select" data-id="r4-2">
+      <h3>4.2 Choose the correct phrase</h3>
+      <div class="instruction">💡 Select the correct option from the dropdown menu.</div>
+      <div class="sentence">1. When the team leader became ill, Maria had to <span class="select-wrap"><select data-answer="take over"><option value="">Choose...</option><option value="take over">take over</option><option value="budge over">budge over</option><option value="cut someone off">cut someone off</option></select></span> and manage the project herself.</div>
+      <div class="sentence">2. The painkillers didn't <span class="select-wrap"><select data-answer="kick in"><option value="">Choose...</option><option value="kick in">kick in</option><option value="tune into">tune into</option><option value="blow up at someone">blow up at someone</option></select></span> until about twenty minutes after I took them.</div>
+      <div class="sentence">3. A good therapist should always show <span class="select-wrap"><select data-answer="empathy"><option value="">Choose...</option><option value="rapport">rapport</option><option value="flock">flock</option><option value="empathy">empathy</option></select></span> towards their clients.</div>
+      <div class="sentence">4. The best teachers know how to <span class="select-wrap"><select data-answer="tune into"><option value="">Choose...</option><option value="tune into">tune into</option><option value="drain">drain</option><option value="take over">take over</option></select></span> their students' emotions and adjust the lesson accordingly.</div>
+      <div class="sentence">5. We trusted each other <span class="select-wrap"><select data-answer="from the get-go"><option value="">Choose...</option><option value="from the get-go">from the get-go</option><option value="across the spectrum">across the spectrum</option><option value="in the long term">in the long term</option></select></span>, so working together felt natural.</div>
+      <div class="sentence">6. My grandmother has always been <span class="select-wrap"><select data-answer="an advocate of"><option value="">Choose...</option><option value="contagious">contagious</option><option value="outward">outward</option><option value="an advocate of">an advocate of</option></select></span> eating fresh, home-cooked food.</div>
+      <div class="sentence">7. We built a strong <span class="select-wrap"><select data-answer="rapport"><option value="">Choose...</option><option value="rapport">rapport</option><option value="compassion">compassion</option><option value="bubble">bubble</option></select></span> after working on the same project for several months.</div>
+      <div class="sentence">8. Could you <span class="select-wrap"><select data-answer="budge over"><option value="">Choose...</option><option value="take over">take over</option><option value="kick in">kick in</option><option value="budge over">budge over</option></select></span> a little? I'd like to sit next to my friend.</div>
+      <div class="sentence">9. Artificial intelligence is transforming industries <span class="select-wrap"><select data-answer="across the spectrum"><option value="">Choose...</option><option value="from the get-go">from the get-go</option><option value="across the spectrum">across the spectrum</option><option value="outward">outward</option></select></span>, from healthcare to finance.</div>
+      <div class="sentence">10. It's rude to <span class="select-wrap"><select data-answer="cut someone off"><option value="">Choose...</option><option value="cut someone off">cut someone off</option><option value="tune into them">tune into them</option><option value="take them over">take them over</option></select></span> while they're still speaking.</div>
+      <div class="sentence">11. Her positive attitude is so <span class="select-wrap"><select data-answer="contagious"><option value="">Choose...</option><option value="outward">outward</option><option value="drained">drained</option><option value="contagious">contagious</option></select></span> that everyone feels happier around her.</div>
+      <div class="sentence">12. Working night shifts for several weeks can really <span class="select-wrap"><select data-answer="drain"><option value="">Choose...</option><option value="tune into">tune into</option><option value="drain">drain</option><option value="advocate of">advocate of</option></select></span> both your body and your mind.</div>
+      <div class="sentence">13. Exercising regularly may not produce immediate results, but it pays off <span class="select-wrap"><select data-answer="in the long term"><option value="">Choose...</option><option value="in the long term">in the long term</option><option value="from the get-go">from the get-go</option><option value="across the spectrum">across the spectrum</option></select></span>.</div>
+      <div class="sentence">14. She has <span class="select-wrap"><select data-answer="a splendid sense of"><option value="">Choose...</option><option value="empathy for">empathy for</option><option value="a splendid sense of">a splendid sense of</option><option value="an advocate of">an advocate of</option></select></span> humour and can make almost anyone laugh.</div>
+      <div class="sentence">15. The nurse treated every patient with genuine <span class="select-wrap"><select data-answer="compassion"><option value="">Choose...</option><option value="compassion">compassion</option><option value="rapport">rapport</option><option value="flock">flock</option></select></span>.</div>
+      <div class="card-actions">
+        <button class="btn btn-check btn-small" data-card="r4-2">✓ Check</button>
+        <button class="btn btn-showanswers btn-small" data-card="r4-2">👁 Show answers</button>
+        <button class="btn btn-resetcard btn-small" data-card="r4-2">↻ Reset</button>
+        <span class="card-score" data-score="r4-2"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4.3 Complete the sentences with your own ideas. You can also do the task with your Study Buddy. <i>(Optional)</i></h3>
+      <p class="sentence">1. I had to <b class="v">take over</b> when …</p>
+      <p class="sentence">2. It usually takes a while before … <b class="v">kicks in</b>.</p>
+      <p class="sentence">3. I admire people who show <b class="v">empathy</b> when …</p>
+      <p class="sentence">4. It's easier to <b class="v">tune into</b> someone's feelings if …</p>
+      <p class="sentence">5. We got along <b class="v">from the get-go</b> because …</p>
+      <p class="sentence">6. It's easy to build <b class="v">rapport</b> with people who …</p>
+      <p class="sentence">7. I don't like it when people <b class="v">cut me off</b> because …</p>
+      <p class="sentence">8. The last time someone <b class="v">blew up at</b> me was when …</p>
+      <p class="sentence">9. I think … is <b class="v">contagious</b> because …</p>
+      <p class="sentence">10. Someone's outward confidence doesn't always mean …</p>
+      <p class="sentence">11. … really <b class="v">drains</b> me.</p>
+      <p class="sentence">12. I think … will help me <b class="v">in the long term</b>.</p>
+      <p class="sentence">13. Some parents create a <b class="v">bubble</b> around their children by …</p>
+      <p class="sentence">14. Someone with <b class="v">a splendid sense of</b> humour usually …</p>
+      <p class="sentence">15. I feel the most <b class="v">compassion</b> for people who …</p>
+      <p class="sentence">16. I know someone who is an <b class="v">evangelist for</b> …</p>
+      <textarea class="idea-box" style="margin-top:12px;" placeholder="Write your answers here..."></textarea>
+    </div>
+  </section>
+
+  <section class="section" id="questions">
+    <div class="section-title"><span class="num">5</span> Questions</div>
+    <div class="section-banner">
+      <svg class="banner" viewBox="0 0 1600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Speaking">
+        <rect width="1600" height="320" fill="#eef7f6"/>
+        <ellipse cx="350" cy="70" rx="280" ry="70" fill="#d4ebea" opacity=".9"/>
+        <ellipse cx="1200" cy="260" rx="300" ry="80" fill="#e3def5" opacity=".9"/>
+        <ellipse cx="800" cy="40" rx="220" ry="50" fill="#fae0dc" opacity=".8"/>
+        <g transform="translate(140,90)"><path d="M0 60 q0 -60 80 -60 q80 0 80 60 q0 60 -80 60 l-30 26 l4 -26 q-54 -10 -54 -60z" fill="#7c6bb8"/><circle cx="50" cy="60" r="8" fill="#fff"/><circle cx="80" cy="60" r="8" fill="#fff"/><circle cx="110" cy="60" r="8" fill="#fff"/></g>
+        <g transform="translate(380,120)"><path d="M0 50 q0 -50 66 -50 q66 0 66 50 q0 50 -66 50 l-24 22 l3 -22 q-45 -8 -45 -50z" fill="#3f9d9a"/><circle cx="42" cy="50" r="7" fill="#fff"/><circle cx="66" cy="50" r="7" fill="#fff"/><circle cx="90" cy="50" r="7" fill="#fff"/></g>
+        <g transform="translate(620,80)" fill="#e8705f"><rect x="40" y="0" width="36" height="80" rx="18"/><path d="M20 60 q0 40 38 40 q38 0 38 -40" fill="none" stroke="#e8705f" stroke-width="10" stroke-linecap="round"/><line x1="58" y1="100" x2="58" y2="140" stroke="#e8705f" stroke-width="10" stroke-linecap="round"/></g>
+        <g transform="translate(840,110)"><circle cx="50" cy="40" r="34" fill="#b9a6e0"/><path d="M10 120 q40 -40 80 0 l0 20 l-80 0z" fill="#b9a6e0"/></g>
+        <g transform="translate(980,110)"><circle cx="50" cy="40" r="34" fill="#8fd0c8"/><path d="M10 120 q40 -40 80 0 l0 20 l-80 0z" fill="#8fd0c8"/></g>
+        <g transform="translate(1160,90)" fill="#d9cdef"><path d="M0 50 q0 -50 70 -50 q70 0 70 50 q0 50 -70 50 l-26 22 l3 -22 q-47 -9 -47 -50z"/></g>
+        <g transform="translate(1360,130)" fill="#bfe3e0"><path d="M0 40 q0 -40 56 -40 q56 0 56 40 q0 40 -56 40 l-20 18 l2 -18 q-38 -7 -38 -40z"/></g>
+        <g fill="#e8705f"><path d="M560 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1120 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+        <g fill="#7c6bb8"><path d="M300 250 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z"/><path d="M1480 60 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/></g>
+      </svg>
+    </div>
+
+    <div class="card warm">
+      <h3>Thursday</h3>
+      <p class="sentence">What did you learn from the speaker about emotional intelligence, its four domains, and its impact on people's lives?</p>
+      <h3>Friday</h3>
+      <p class="sentence">Which area of emotional intelligence would you like to improve?<br>
+      <b>or</b><br>
+      Do you agree that emotional intelligence is more important than IQ in many jobs? Why or why not?</p>
+    </div>
+
+    <div class="card">
+      <h3>Study Buddy</h3>
+      <p class="sentence">1. What are you a strong <b class="v">advocate of</b>, and why do you think more people should support it?</p>
+      <p class="sentence">2. Which skills or personal qualities do you think you are <b class="v">high in</b>, and which ones would you like to improve?</p>
+      <p class="sentence">3. Can you remember a time when you <b class="v">blew up at someone</b>? What happened, and how did you feel afterwards?</p>
+      <p class="sentence">4. Do you think positive emotions are as <b class="v">contagious</b> as negative ones? Can you give an example?</p>
+      <p class="sentence">5. What kinds of people or situations usually <b class="v">drain</b> your energy, and how do you recover afterwards?</p>
+      <p class="sentence">6. What do you think you have <b class="v">a splendid sense of</b> — for example, humour, style, or responsibility? Can you give an example?</p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <svg class="foot-emblem" viewBox="0 0 600 260" role="img" aria-label="Advanced Booster — Daria Talanova"><use href="#footerArt"/></svg>
+  <div class="copy">© Daria Talanova · Advanced Booster · dariatalanova.com</div>
+</footer>
+
+<div class="actions">
+  <button class="btn btn-primary" id="checkBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M3 8.5 L6.5 12 L13 4.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Check all answers
+  </button>
+  <button class="btn btn-tertiary" id="showAllBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M1 8 q7 -7 14 0 q-7 7 -14 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.6" fill="currentColor"/></svg>
+    <span class="lbl">Show all answers</span>
+  </button>
+  <button class="btn btn-secondary" id="resetBtn">
+    <svg class="ic" viewBox="0 0 16 16"><path d="M13 8 a5 5 0 1 1 -2 -4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 1.5 v3 h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Reset all
+  </button>
+</div>
+
+<script>
+const norm=s=>(s||'').trim().toLowerCase();
+const isCoarse=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches;
+let selected=null;
+function select(el){
+  if(selected)selected.classList.remove('selected');
+  selected=el||null;
+  if(selected)selected.classList.add('selected');
+}
+function returnChip(chip,sourceZone){
+  chip.innerHTML=chip.dataset.word;
+  chip.classList.remove('correct','incorrect','selected','matched');
+  chip.style.display='';
+  let bank;
+  if(sourceZone&&sourceZone.classList.contains('col-zone'))bank=sourceZone.closest('.card').querySelector('.bank');
+  else bank=chip.closest('.card').querySelector('.bank');
+  bank.appendChild(chip);
+  if(selected===chip)select(null);
+}
+function placeChip(dz,chip){
+  const existing=dz.querySelector('.chip');
+  if(existing&&existing!==chip)returnChip(existing,dz);
+  dz.appendChild(chip);
+  chip.innerHTML=chip.dataset.word+' <span class="remove">×</span>';
+  select(null);
+}
+function placeColChip(zone,chip){
+  zone.querySelector('.col-items').appendChild(chip);
+  chip.innerHTML=chip.dataset.word+' <span class="remove">×</span>';
+  select(null);
+}
+
+const state={dragging:null,ghost:null,offsetX:0,offsetY:0,currentOver:null,isDragging:false,startX:0,startY:0};
+function pointerPos(e){return{x:e.clientX,y:e.clientY};}
+function makeDraggable(el,type){
+  if(isCoarse)return;
+  const start=e=>{
+    state.startX=e.clientX;state.startY=e.clientY;state.isDragging=false;
+    const pos=pointerPos(e),rect=el.getBoundingClientRect();
+    state.offsetX=pos.x-rect.left;state.offsetY=pos.y-rect.top;
+    state.dragging={el,type,origin:el.parentElement};
+    el.classList.add('dragging');
+    const ghost=el.cloneNode(true);
+    ghost.classList.add('ghost');ghost.style.width=rect.width+'px';
+    ghost.style.left=(pos.x-state.offsetX)+'px';ghost.style.top=(pos.y-state.offsetY)+'px';
+    document.body.appendChild(ghost);state.ghost=ghost;
+    select(null);
+  };
+  el.addEventListener('mousedown',start);
+}
+function onMove(e){
+  if(!state.dragging)return;
+  if(!state.isDragging&&(Math.abs(e.clientX-state.startX)>5||Math.abs(e.clientY-state.startY)>5)){state.isDragging=true;}
+  if(state.isDragging){
+    e.preventDefault();
+    const pos=pointerPos(e);
+    if(state.ghost){state.ghost.style.left=(pos.x-state.offsetX)+'px';state.ghost.style.top=(pos.y-state.offsetY)+'px';state.ghost.style.display='none';}
+    const target=document.elementFromPoint(pos.x,pos.y);
+    if(state.ghost)state.ghost.style.display='';
+    if(state.currentOver)state.currentOver.classList.remove('drag-over');
+    const drop=target&&target.closest?target.closest('.dz,.bank,.col-zone'):null;
+    if(drop&&!drop.classList.contains('dz-radio')){drop.classList.add('drag-over');state.currentOver=drop;}else state.currentOver=null;
+  }
+}
+function onEnd(e){
+  if(!state.dragging)return;
+  if(!state.isDragging){
+    if(state.ghost){state.ghost.remove();state.ghost=null;}
+    state.dragging.el.classList.remove('dragging');
+    state.dragging=null;
+    return;
+  }
+  const pos=pointerPos(e);
+  if(state.ghost)state.ghost.style.display='none';
+  const target=document.elementFromPoint(pos.x,pos.y);
+  if(state.ghost){state.ghost.remove();state.ghost=null;}
+  state.dragging.el.classList.remove('dragging');
+  if(state.currentOver)state.currentOver.classList.remove('drag-over');
+  const drop=target&&target.closest?target.closest('.dz,.bank,.col-zone'):null;
+  const{el,type,origin}=state.dragging;
+  if(type==='chip'){
+    if(drop&&drop.classList.contains('dz')&&!drop.classList.contains('dz-radio'))placeChip(drop,el);
+    else if(drop&&drop.classList.contains('col-zone'))placeColChip(drop,el);
+    else if(drop&&drop.classList.contains('bank')){drop.appendChild(el);el.innerHTML=el.dataset.word;}
+    else{origin.appendChild(el);el.innerHTML=el.dataset.word;}
+  }
+  state.dragging=null;state.currentOver=null;
+}
+document.addEventListener('mousemove',onMove);
+document.addEventListener('mouseup',onEnd);
+document.querySelectorAll('.chip').forEach(el=>makeDraggable(el,'chip'));
+
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('remove')){
+    const chip=e.target.closest('.chip');
+    const cz=chip.parentElement.closest('.col-zone');
+    returnChip(chip,cz||chip.parentElement);
+    return;
+  }
+  if(e.target.classList.contains('option')){
+    const opt=e.target,sent=opt.closest('.sentence');
+    sent.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+    opt.classList.add('selected');
+    sent.querySelector('.dz-radio').dataset.selected=opt.dataset.value;
+    return;
+  }
+  const chip=e.target.closest('.chip');
+  if(chip){
+    const parent=chip.parentElement;
+    if(parent.classList.contains('bank')){
+      select(chip.classList.contains('selected')?null:chip);
+      return;
+    }
+    if(parent.classList.contains('dz')||parent.classList.contains('col-items')){
+      returnChip(chip,parent.classList.contains('col-items')?parent.closest('.col-zone'):parent);
+      return;
+    }
+  }
+  if(selected){
+    const dz=e.target.closest('.dz');
+    if(dz&&!dz.classList.contains('dz-radio')&&selected.classList.contains('chip')){placeChip(dz,selected);return;}
+    const cz=e.target.closest('.col-zone');
+    if(cz&&selected.classList.contains('chip')){placeColChip(cz,selected);return;}
+  }
+});
+
+const cardResults={};
+function clearCard(card){
+  card.querySelectorAll('.dz,.hint-input,.option,.chip,.col-zone,.select-wrap select').forEach(el=>el.classList.remove('correct','incorrect','answer-revealed'));
+  card.querySelectorAll('.chip.selected').forEach(el=>el.classList.remove('selected'));
+  if(selected&&card.contains(selected))selected=null;
+  card.querySelectorAll('.answer-key').forEach(el=>el.remove());
+  card.classList.remove('correct','incorrect','show-answers');
+  const btn=card.querySelector('.btn-showanswers');
+  if(btn){btn.classList.remove('active');btn.textContent='👁 Show answers';}
+}
+function evaluateCard(card){
+  clearCard(card);
+  let correct=0,total=0;
+  const task=card.dataset.task;
+  if(task==='dragfill'){
+    card.querySelectorAll('.dz[data-answer]').forEach(dz=>{
+      total++;
+      const chip=dz.querySelector('.chip');
+      if(chip&&chip.dataset.word===dz.dataset.answer){dz.classList.add('correct');chip.classList.add('correct');correct++;}
+      else{dz.classList.add('incorrect');if(chip)chip.classList.add('incorrect');}
+    });
+  }else if(task==='radio'){
+    card.querySelectorAll('.dz-radio[data-answer]').forEach(dz=>{
+      total++;
+      const sent=dz.closest('.sentence');
+      if(dz.dataset.selected===dz.dataset.answer){
+        correct++;
+        sent.querySelector('.option[data-value="'+dz.dataset.selected+'"]')?.classList.add('correct');
+      }else{
+        if(dz.dataset.selected)sent.querySelector('.option[data-value="'+dz.dataset.selected+'"]')?.classList.add('incorrect');
+      }
+    });
+  }else if(task==='select'){
+    card.querySelectorAll('.select-wrap select[data-answer]').forEach(sel=>{
+      total++;
+      if(sel.value===sel.dataset.answer){sel.classList.add('correct');correct++;}
+      else sel.classList.add('incorrect');
+    });
+  }else if(task==='colsort'){
+    card.querySelectorAll('.col-zone[data-answer]').forEach(zone=>{
+      total++;
+      const got=[...zone.querySelectorAll('.col-items .chip')].map(c=>c.dataset.word).sort().join('|');
+      const want=zone.dataset.answer.split('|').sort().join('|');
+      if(got===want){zone.classList.add('correct');zone.querySelectorAll('.chip').forEach(c=>c.classList.add('correct'));correct++;}
+      else{zone.classList.add('incorrect');zone.querySelectorAll('.chip').forEach(c=>{if(!want.split('|').includes(c.dataset.word))c.classList.add('incorrect');});}
+    });
+  }else if(task==='typehint'){
+    card.querySelectorAll('.hint-input input[data-answer]').forEach(inp=>{
+      total++;
+      const wrap=inp.closest('.hint-input');
+      if(norm(inp.value)===norm(inp.dataset.answer)){wrap.classList.add('correct');correct++;}
+      else wrap.classList.add('incorrect');
+    });
+  }
+  cardResults[card.dataset.id]={correct,total};
+  card.classList.add(correct===total?'correct':'incorrect');
+  const sc=card.querySelector('.card-score');
+  if(sc){sc.textContent='✓ '+correct+' / '+total;sc.className='card-score '+(correct===total?'good':'bad');}
+  updateGlobal();
+}
+function showAnswers(card){
+  hideAnswers(card);
+  const task=card.dataset.task;
+  if(task==='dragfill'){
+    card.querySelectorAll('.dz[data-answer]').forEach(dz=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+dz.dataset.answer;
+      dz.appendChild(exp);
+    });
+  }else if(task==='radio'){
+    card.querySelectorAll('.dz-radio[data-answer]').forEach(dz=>{
+      const sent=dz.closest('.sentence');
+      const correctOpt=sent.querySelector('.option[data-value="'+dz.dataset.answer+'"]');
+      if(correctOpt)correctOpt.classList.add('answer-revealed');
+    });
+  }else if(task==='select'){
+    card.querySelectorAll('.select-wrap select[data-answer]').forEach(sel=>{
+      sel.value=sel.dataset.answer;
+      sel.classList.add('correct');
+    });
+  }else if(task==='colsort'){
+    card.querySelectorAll('.col-zone[data-answer]').forEach(zone=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';
+      exp.textContent='✓ '+zone.dataset.answer.split('|').join(', ');
+      zone.appendChild(exp);
+    });
+  }else if(task==='typehint'){
+    card.querySelectorAll('.hint-input input[data-answer]').forEach(inp=>{
+      const exp=document.createElement('span');
+      exp.className='answer-key';exp.textContent='✓ '+inp.dataset.answer;
+      inp.closest('.hint-input').appendChild(exp);
+    });
+  }
+  card.classList.add('show-answers');
+}
+function hideAnswers(card){
+  card.querySelectorAll('.answer-key').forEach(el=>el.remove());
+  card.querySelectorAll('.answer-revealed').forEach(el=>el.classList.remove('answer-revealed'));
+  card.querySelectorAll('.select-wrap select').forEach(sel=>sel.classList.remove('correct','incorrect'));
+  card.classList.remove('show-answers');
+}
+function resetCard(card){
+  clearCard(card);
+  card.querySelectorAll('.dz .chip').forEach(chip=>returnChip(chip,chip.parentElement));
+  card.querySelectorAll('.col-items .chip').forEach(chip=>returnChip(chip,chip.closest('.col-zone')));
+  card.querySelectorAll('.select-wrap select').forEach(sel=>{sel.value='';});
+  card.querySelectorAll('.dz-radio').forEach(dz=>{delete dz.dataset.selected;});
+  card.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  card.querySelectorAll('.hint-input input').forEach(i=>{i.value='';});
+  delete cardResults[card.dataset.id];
+  const sc=card.querySelector('.card-score');if(sc){sc.textContent='';sc.className='card-score';}
+  updateGlobal();
+  setTimeout(sizeAllInputs,0);
+}
+function updateGlobal(){
+  let c=0,t=0;
+  Object.values(cardResults).forEach(r=>{c+=r.correct;t+=r.total;});
+  document.getElementById('scoreBadge').textContent=c+' / '+t;
+  document.getElementById('progressFill').style.width=(t?Math.round(c/t*100):0)+'%';
+}
+function getCard(id){return document.querySelector('.card[data-id="'+id+'"]');}
+document.querySelectorAll('.btn-check').forEach(b=>b.addEventListener('click',()=>evaluateCard(getCard(b.dataset.card))));
+document.querySelectorAll('.btn-resetcard').forEach(b=>b.addEventListener('click',()=>resetCard(getCard(b.dataset.card))));
+document.querySelectorAll('.btn-showanswers').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const card=getCard(b.dataset.card);
+    if(card.classList.contains('show-answers')){
+      hideAnswers(card);
+      b.classList.remove('active');
+      b.textContent='👁 Show answers';
+    }else{
+      showAnswers(card);
+      b.classList.add('active');
+      b.textContent='👁 Hide answers';
+    }
+  });
+});
+
+const banner=document.getElementById('resultBanner');
+document.getElementById('checkBtn').addEventListener('click',()=>{
+  let c=0,t=0;
+  document.querySelectorAll('.card[data-task]').forEach(card=>{
+    evaluateCard(card);
+    c+=cardResults[card.dataset.id].correct;t+=cardResults[card.dataset.id].total;
+  });
+  const pct=t?Math.round(c/t*100):0;
+  banner.className='result-banner show '+(pct>=90?'excellent':pct>=60?'good':'try-again');
+  banner.innerHTML=pct>=90?'🎉 Excellent! '+c+'/'+t+' — high EQ confirmed!'
+    :pct>=60?'👍 Good job! '+c+'/'+t+' — use "Show answers" to see the correct ones.'
+    :'💪 Keep going! '+c+'/'+t+' — use "Show answers" to check the correct ones.';
+  banner.scrollIntoView({behavior:'smooth',block:'center'});
+});
+const showAllBtn=document.getElementById('showAllBtn');
+const showAllLbl=showAllBtn.querySelector('.lbl');
+showAllBtn.addEventListener('click',()=>{
+  const anyShown=[...document.querySelectorAll('.card.show-answers')].length>0;
+  document.querySelectorAll('.card[data-task]').forEach(card=>{
+    const btn=card.querySelector('.btn-showanswers');
+    if(anyShown){
+      hideAnswers(card);
+      if(btn){btn.classList.remove('active');btn.textContent='👁 Show answers';}
+    }else{
+      showAnswers(card);
+      if(btn){btn.classList.add('active');btn.textContent='👁 Hide answers';}
+    }
+  });
+  if(anyShown){showAllBtn.classList.remove('active');showAllLbl.textContent='Show all answers';}
+  else{showAllBtn.classList.add('active');showAllLbl.textContent='Hide all answers';}
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Reset all answers?'))return;
+  document.querySelectorAll('.card[data-task]').forEach(resetCard);
+  banner.className='result-banner';
+  showAllBtn.classList.remove('active');
+  showAllLbl.textContent='Show all answers';
+  try { localStorage.removeItem(progressStorageKey); } catch (error) {}
+});
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+}));
+
+/* ==== АВТО-РАСШИРЕНИЕ ПОЛЕЙ ВВОДА ==== */
+function sizeHintInput(inp){
+  const len=(inp.value||'').length;
+  inp.style.width=Math.max(9,len+2)+'ch';
+}
+function sizeAllInputs(){
+  document.querySelectorAll('.hint-input input').forEach(sizeHintInput);
+}
+document.addEventListener('input',e=>{
+  if(e.target&&e.target.matches&&e.target.matches('.hint-input input'))sizeHintInput(e.target);
+});
+window.addEventListener('load',sizeAllInputs);
+sizeAllInputs();
+document.querySelectorAll('.btn-resetcard, #resetBtn').forEach(b=>b.addEventListener('click',()=>setTimeout(sizeAllInputs,0)));
+
+/* ==== СОХРАНЕНИЕ ПРОГРЕССА В БРАУЗЕРЕ ==== */
+const progressStorageKey = 'advancedBoosterProgress:' + location.pathname;
+
+function collectProgress() {
+  const cards = {};
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const task = card.dataset.task;
+    const data = {};
+
+    // Чипы (dragfill / colsort / wordorder / match — все через .chip[data-word])
+    const chips = [...card.querySelectorAll('.chip[data-word]')].map(chip => {
+      const parent = chip.parentElement;
+      const type = ['dz', 'set-dz', 'col-items', 'wo-target', 'bank', 'wo-bank']
+        .find(cls => parent.classList.contains(cls));
+      const targets = [...card.querySelectorAll('.' + (type || 'bank'))];
+      return {
+        word: chip.dataset.word,
+        parentType: type || 'bank',
+        parentIndex: Math.max(0, targets.indexOf(parent))
+      };
+    });
+    if (chips.length) data.chips = chips;
+
+    // Match (collocations / halves)
+    const matches = [...card.querySelectorAll('.match-target')].map(target => {
+      const label = target.querySelector('.matched-label');
+      return label?.dataset.word || '';
+    });
+    if (matches.some(Boolean)) data.matches = matches;
+
+    // PicMatch (картинка + слово)
+    const pics = [...card.querySelectorAll('.pic-match-item')].map(pm => {
+      const label = pm.querySelector('.pic-label');
+      return label?.dataset.word || '';
+    });
+    if (pics.some(Boolean)) data.pics = pics;
+
+    // Radio
+    const radios = [...card.querySelectorAll('.dz-radio')].map(dz => dz.dataset.selected || '');
+    if (radios.some(Boolean)) data.radios = radios;
+
+    // Select / input / textarea
+    const inputs = [...card.querySelectorAll('input, textarea, select')].map(el => el.value);
+    if (inputs.some(v => v !== '')) data.inputs = inputs;
+
+    data.checked = !!cardResults[card.dataset.id];
+    data.showAnswers = card.classList.contains('show-answers');
+
+    cards[card.dataset.id] = data;
+  });
+
+  return {
+    cards,
+    textareas: [...document.querySelectorAll('textarea:not(.card textarea)')].map(el => el.value),
+    showAll: typeof showAllBtn !== 'undefined' ? showAllBtn.classList.contains('active') : false
+  };
+}
+
+let saveProgressTimer;
+function saveProgress() {
+  clearTimeout(saveProgressTimer);
+  saveProgressTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(progressStorageKey, JSON.stringify(collectProgress()));
+    } catch (e) {
+      console.warn('Could not save lesson progress:', e);
+    }
+  }, 120);
+}
+
+function restoreProgress() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(progressStorageKey) || 'null'); }
+  catch (e) { return; }
+  if (!saved) return;
+
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const data = saved.cards?.[card.dataset.id];
+    if (!data) return;
+
+    // 1. Чипы (dragfill / setfill / wordorder / colsort)
+    (data.chips || []).forEach(item => {
+      const chip = [...card.querySelectorAll('.chip[data-word]')]
+        .find(el => el.dataset.word === item.word);
+      if (!chip) return;
+      const targets = [...card.querySelectorAll('.' + item.parentType)];
+      const parent = targets[item.parentIndex];
+      if (parent) {
+        parent.appendChild(chip);
+        chip.innerHTML = (item.parentType === 'dz' || item.parentType === 'set-dz')
+          ? chip.dataset.word + ' <span class="remove">×</span>'
+          : chip.dataset.word;
+        chip.style.display = '';
+      }
+    });
+
+    // 2. Match (text)
+    (data.matches || []).forEach((word, index) => {
+      if (!word) return;
+      const target = card.querySelectorAll('.match-target')[index];
+      const item = [...card.querySelectorAll('.match-item')]
+        .find(el => el.dataset.word === word && !el.classList.contains('matched'));
+      if (target && item && typeof assignMatch === 'function') assignMatch(target, item);
+    });
+
+    // 3. PicMatch
+    (data.pics || []).forEach((word, index) => {
+      if (!word) return;
+      const pm = card.querySelectorAll('.pic-match-item')[index];
+      if (!pm) return;
+      const item = [...card.querySelectorAll('.bank .chip[data-word]')]
+        .find(el => el.dataset.word === word && !el.classList.contains('matched'));
+      if (item) {
+        const label = pm.querySelector('.pic-label');
+        label.dataset.word = item.dataset.word;
+        label.innerHTML = '<span class="user-word">' + item.dataset.word + '</span>';
+        pm.classList.add('filled');
+        item.classList.add('matched');
+        item.style.display = 'none';
+      }
+    });
+
+    // 4. Radio
+    (data.radios || []).forEach((selected, index) => {
+      if (!selected) return;
+      const dz = card.querySelectorAll('.dz-radio')[index];
+      if (!dz) return;
+      const sent = dz.closest('.sentence');
+      if (sent) {
+        sent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        const opt = sent.querySelector('.option[data-value="' + CSS.escape(selected) + '"]');
+        if (opt) { opt.classList.add('selected'); dz.dataset.selected = selected; }
+      }
+    });
+
+    // 5. Inputs / selects / textareas внутри карточки
+    const controls = [...card.querySelectorAll('input, textarea, select')];
+    (data.inputs || []).forEach((value, index) => {
+      if (controls[index] && value) controls[index].value = value;
+    });
+
+    // 6. Проверка и показ ответов
+    if (data.checked && typeof evaluateCard === 'function') evaluateCard(card);
+    if (data.showAnswers && typeof showAnswers === 'function') {
+      showAnswers(card);
+      const button = card.querySelector('.btn-showanswers');
+      if (button) { button.classList.add('active'); button.textContent = '👁 Hide answers'; }
+    }
+  });
+
+  // Textareas вне карточек
+  const textareas = [...document.querySelectorAll('textarea:not(.card textarea)')];
+  (saved.textareas || []).forEach((value, index) => {
+    if (textareas[index] && value) textareas[index].value = value;
+  });
+
+  if (saved.showAll && typeof showAllBtn !== 'undefined') {
+    showAllBtn.classList.add('active');
+    if (typeof showAllLbl !== 'undefined') showAllLbl.textContent = 'Hide all answers';
+  }
+
+  if (typeof updateGlobal === 'function') updateGlobal();
+  if (typeof sizeAllInputs === 'function') sizeAllInputs();
+}
+
+// Автосохранение
+document.addEventListener('input', saveProgress);
+document.addEventListener('change', saveProgress);
+
+const progressObserver = new MutationObserver(saveProgress);
+document.querySelectorAll('.card[data-id]').forEach(card => {
+  progressObserver.observe(card, {
+    subtree: true, childList: true, characterData: true, attributes: true,
+    attributeFilter: ['class', 'style', 'value', 'data-word', 'data-selected']
+  });
+});
+
+restoreProgress();
+window.addEventListener('beforeunload', saveProgress);
+
+</script>
+</body>
+</html>
